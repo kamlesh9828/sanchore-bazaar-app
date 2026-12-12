@@ -71,7 +71,7 @@ class _MarketOrbPainter extends CustomPainter {
     for(var i=0;i<3;i++){final x=shop.left+shop.width*(.18+i*.32);c.drawRect(Rect.fromLTWH(x,shop.top+29,shop.width*.14,shop.height*.28),Paint()..color=dark?const Color(0xFF7EDFC0):const Color(0xFFB9EBD0));}
     // Floating gold particles.
     for(var i=0;i<12;i++){final a=i*2.4+progress*math.pi*2;final rr=orbR*(1.8+(i%3)*.25);final p=center+Offset(math.cos(a)*rr,math.sin(a)*rr*.55);c.drawCircle(p,1.4+(i%2),Paint()..color=const Color(0xFFFFC96A).withValues(alpha:.35+.35*(.5+.5*pulse)));}
-    if(success){c.drawCircle(Offset(w*.84,h*.22),15,Paint()..color=const Color(0xFF18B77B));final path=Path()..moveTo(w*.84-7,h*.22)..lineTo(w*.84-2,h*.22+5)..lineTo(w*.84+8,h*.22-7);c.drawPath(path,Paint()..color=Colors.white..strokeWidth:2.6..style=PaintingStyle.stroke..strokeCap=StrokeCap.round);}
+    if(success){c.drawCircle(Offset(w*.84,h*.22),15,Paint()..color=const Color(0xFF18B77B));final path=Path()..moveTo(w*.84-7,h*.22)..lineTo(w*.84-2,h*.22+5)..lineTo(w*.84+8,h*.22-7);c.drawPath(path,Paint()..color=Colors.white..strokeWidth=2.6..style=PaintingStyle.stroke..strokeCap=StrokeCap.round);}
   }
   @override
   bool shouldRepaint(covariant _MarketOrbPainter old)=>old.progress!=progress||old.dark!=dark||old.passwordActive!=passwordActive||old.success!=success;
