@@ -22,5 +22,5 @@ class DefaultFirebaseOptions {
     storageBucket: 'sanchore-bazaar.firebasestorage.app',
   );
 
-  static const bool isWebConfigured = _webApiKey.isNotEmpty;
+  static final bool isWebConfigured = _webApiKey.isNotEmpty;
 }
