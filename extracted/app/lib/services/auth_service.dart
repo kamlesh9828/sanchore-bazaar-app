@@ -45,11 +45,16 @@ class AuthService {
       throw Exception('खाता नहीं बन सका। कृपया दोबारा प्रयास करें।');
     }
 
-    await WorkerApi.post('/api/registerCustomerProfile', {
-      'name': name.trim(),
-      'phone': phone.trim(),
-      'email': email.trim().toLowerCase(),
-    });
+    await user.reload();
+    await WorkerApi.post(
+      '/api/registerCustomerProfile',
+      {
+        'name': name.trim(),
+        'phone': phone.trim(),
+        'email': email.trim().toLowerCase(),
+      },
+      forceRefreshToken: true,
+    );
 
     return credential;
   }
