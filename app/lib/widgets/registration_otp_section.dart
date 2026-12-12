@@ -198,8 +198,13 @@ class _RegistrationOtpSectionState extends State<RegistrationOtpSection> {
           const SizedBox(height: 8),
           Row(children: [
             Expanded(child: FilledButton(onPressed: _verifying ? null : _verifyOtp, child: Text(_verifying ? 'जाँच हो रही है…' : 'OTP Verify करें'))),
-            const SizedBox(width: 8),
-            TextButton(onPressed: _secondsLeft == 0 && !_sending ? _sendOtp : null, child: Text(_secondsLeft > 0 ? 'Resend (${_secondsLeft}s)' : 'Resend OTP')),
+            if (_secondsLeft > 0) ...[
+              const SizedBox(width: 8),
+              Text('Resend OTP ${_secondsLeft}s', style: const TextStyle(color: Colors.black54)),
+            ] else ...[
+              const SizedBox(width: 8),
+              TextButton(onPressed: _sending ? null : _sendOtp, child: const Text('Resend OTP')),
+            ],
           ]),
         ],
         if (_error != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(_error!, style: const TextStyle(color: Colors.red, fontSize: 12))),
