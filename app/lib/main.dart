@@ -595,6 +595,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
+    email.clear();
+    password.clear();
+    TextInput.finishAutofillContext(shouldSave: false);
     email.dispose();
     password.dispose();
     passwordFocusNode.dispose();
@@ -1623,6 +1626,12 @@ class _CustomerRegistrationScreenState
 
   @override
   void dispose() {
+    name.clear();
+    phone.clear();
+    email.clear();
+    password.clear();
+    confirmPassword.clear();
+    TextInput.finishAutofillContext(shouldSave: false);
     name.dispose();
     phone.dispose();
     email.dispose();
