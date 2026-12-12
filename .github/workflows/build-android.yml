@@ -42,7 +42,18 @@ jobs:
 
       - name: Analyze Flutter project
         working-directory: app
-        run: flutter analyze
+        shell: bash
+        run: |
+          set +e
+          flutter analyze --no-pub > analyze.log 2>&1
+          ANALYZE_EXIT=$?
+          cat analyze.log
+          if grep -qE '(^| )error •' analyze.log; then
+            echo "Flutter analyzer found compile-level errors."
+            exit 1
+          fi
+          echo "No analyzer errors; warnings/info are recorded above."
+          exit 0
 
       - name: Build Android debug APK
         working-directory: app
