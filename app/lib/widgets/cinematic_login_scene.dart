@@ -49,9 +49,6 @@ class _CinematicBazaarPainter extends CustomPainter {
   @override
   void paint(Canvas canvas,Size size){
     final w=size.width,h=size.height,rect=Offset.zero&size;
-    final sky=dark
-      ?const [Color(0xFF071B30),Color(0xFF15565A),Color(0xFFB86F43)]
-      :const [Color(0xFF123B57),Color(0xFF38877A),Color(0xFFF0B76C)];
     canvas.drawRect(rect,Paint()..shader=const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFF0B2943),Color(0xFF17645F),Color(0xFFE99B4C)]).createShader(rect));
     final sun=Offset(w*.5,h*.25);
     canvas.drawCircle(sun,math.min(w*.2,65),Paint()..shader=RadialGradient(colors:[const Color(0xFFFFE7A8).withValues(alpha:.75),const Color(0xFFFFD17B).withValues(alpha:0)]).createShader(Rect.fromCircle(center:sun,radius:math.min(w*.2,65))));
@@ -89,7 +86,7 @@ class _CinematicBazaarPainter extends CustomPainter {
     final sealR=math.min(22,w*.07);
     canvas.drawCircle(center,sealR+7,Paint()..color=const Color(0xFFFFD47B).withValues(alpha:.13+.12*pulse)..maskFilter=const MaskFilter.blur(BlurStyle.normal,12));
     canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center:center,width:sealR*2.25,height:sealR*2.25),const Radius.circular(11)),Paint()..shader=const LinearGradient(colors:[Color(0xFFFFF1C9),Color(0xFFE7A943)]).createShader(Rect.fromCircle(center:center,radius:sealR)));
-    final icon=TextPainter(text:const TextSpan(text:'🏪',style:TextStyle(fontSize:sealR*1.35)),textDirection:TextDirection.ltr)..layout();
+    final icon=TextPainter(text:TextSpan(text:'🏪',style:TextStyle(fontSize:sealR*1.35)),textDirection:TextDirection.ltr)..layout();
     icon.paint(canvas,center-Offset(icon.width/2,icon.height/2));
     final title=TextPainter(text:const TextSpan(text:'SANCHORE BAZAAR',style:TextStyle(color:Colors.white,fontSize:15,fontWeight:FontWeight.w900,letterSpacing:.5,shadows:[Shadow(color:Colors.black87,blurRadius:8)])),textDirection:TextDirection.ltr)..layout(maxWidth:w-24);
     title.paint(canvas,Offset((w-title.width)/2,center.dy+sealR+5));
@@ -98,7 +95,7 @@ class _CinematicBazaarPainter extends CustomPainter {
     // Animated hanging lanterns.
     for(var i=0;i<5;i++){
       final x=w*(.12+i*.19);
-      final y=h*(.18+(i.isEven?.12:.24));
+      final y=h*(.18+(i.isEven ? .12 : .24));
       final glow=.45+.5*(.5+.5*math.sin(progress*math.pi*4+i));
       canvas.drawCircle(Offset(x,y),2.2,Paint()..color=const Color(0xFFFFE2A0).withValues(alpha:glow)..maskFilter=const MaskFilter.blur(BlurStyle.normal,5));
     }
