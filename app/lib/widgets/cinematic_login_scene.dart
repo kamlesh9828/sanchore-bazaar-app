@@ -13,7 +13,7 @@ class CinematicLoginScene extends StatefulWidget {
 class _CinematicLoginSceneState extends State<CinematicLoginScene> with SingleTickerProviderStateMixin {
   late final AnimationController _motion;
   @override
-  void initState(){super.initState();_motion=AnimationController(vsync:this,duration:const Duration(seconds:16))..repeat();}
+  void initState(){super.initState();_motion=AnimationController(vsync:this,duration:const Duration(seconds:10))..repeat();}
   @override
   void dispose(){_motion.dispose();super.dispose();}
   @override
@@ -92,6 +92,41 @@ class _CinematicBazaarPainter extends CustomPainter {
     title.paint(canvas,Offset((w-title.width)/2,center.dy+sealR+5));
     final sub=TextPainter(text:const TextSpan(text:'APNA BAZAAR  •  APNI PEHCHAAN',style:TextStyle(color:Color(0xFFFFE6B2),fontSize:7,fontWeight:FontWeight.w800,letterSpacing:1.3)),textDirection:TextDirection.ltr)..layout();
     sub.paint(canvas,Offset((w-sub.width)/2,center.dy+sealR+23));
+    // A delivery partner rides a branded scooter across the market street.
+    final rideX=-88+progress*(w+176);
+    final roadY=h*.91;
+    canvas.drawRect(Rect.fromLTWH(0,roadY,w,2),Paint()..color=const Color(0xFFFFDDA0).withValues(alpha:.75));
+    final wheelY=roadY-10;
+    final rear=Offset(rideX+17,wheelY);
+    final front=Offset(rideX+83,wheelY);
+    final wheelPaint=Paint()..color=const Color(0xFF102A34);
+    for(final p in [rear,front]){
+      canvas.drawCircle(p,10,wheelPaint);
+      canvas.drawCircle(p,4,Paint()..color=const Color(0xFFFFD58A));
+    }
+    final scooter=Path()..moveTo(rideX+14,wheelY-9)..quadraticBezierTo(rideX+27,wheelY-21,rideX+47,wheelY-13)..lineTo(rideX+71,wheelY-13)..lineTo(rideX+82,wheelY-5)..lineTo(rideX+25,wheelY-3)..close();
+    canvas.drawPath(scooter,Paint()..shader=const LinearGradient(colors:[Color(0xFFF4B44F),Color(0xFFFFE9B0),Color(0xFF168F72)]).createShader(Rect.fromLTWH(rideX+10,wheelY-22,75,22)));
+    canvas.drawLine(Offset(rideX+72,wheelY-13),Offset(rideX+79,wheelY-30),Paint()..color=const Color(0xFF173B40)..strokeWidth:3..strokeCap=StrokeCap.round);
+    canvas.drawLine(Offset(rideX+72,wheelY-29),Offset(rideX+85,wheelY-29),Paint()..color=const Color(0xFF173B40)..strokeWidth:3..strokeCap=StrokeCap.round);
+    // Rider's legs, torso and helmet.
+    canvas.drawLine(Offset(rideX+49,wheelY-31),Offset(rideX+42,wheelY-10),Paint()..color=const Color(0xFF173D43)..strokeWidth:6..strokeCap=StrokeCap.round);
+    canvas.drawLine(Offset(rideX+50,wheelY-29),Offset(rideX+62,wheelY-12),Paint()..color=const Color(0xFF173D43)..strokeWidth:5..strokeCap=StrokeCap.round);
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+42,wheelY-55,17,27),const Radius.circular(7)),Paint()..color=const Color(0xFF16745B));
+    canvas.drawLine(Offset(rideX+46,wheelY-42),Offset(rideX+75,wheelY-30),Paint()..color=const Color(0xFFE8AD78)..strokeWidth:4..strokeCap:StrokeCap.round);
+    canvas.drawCircle(Offset(rideX+52,wheelY-61),9,Paint()..color=const Color(0xFFE8AD78));
+    canvas.drawArc(Rect.fromCircle(center:Offset(rideX+52,wheelY-63),radius:10),math.pi,math.pi, false,Paint()..color=const Color(0xFFFFD47B)..style=PaintingStyle.stroke..strokeWidth:5);
+    // Clearly branded delivery backpack.
+    final bag=Rect.fromLTWH(rideX+24,wheelY-56,25,28);
+    canvas.drawRRect(RRect.fromRectAndRadius(bag,const Radius.circular(5)),Paint()..color=const Color(0xFFF2B54F));
+    canvas.drawRRect(RRect.fromRectAndRadius(bag.deflate(2),const Radius.circular(3)),Paint()..color=const Color(0xFFFFE7B0));
+    final bagText=TextPainter(text:const TextSpan(text:'SANCHORE\\nBAZAAR',style:TextStyle(color:Color(0xFF164535),fontSize:4.5,fontWeight:FontWeight.w900,height:1.05)),textDirection:TextDirection.ltr,textAlign:TextAlign.center)..layout(maxWidth:23);
+    bagText.paint(canvas,Offset(bag.left+1,bag.top+9));
+    // A small home marker at the delivery end of the street.
+    final home=Offset(w*.91,h*.72);
+    final roof=Path()..moveTo(home.dx-9,home.dy)..lineTo(home.dx,home.dy-9)..lineTo(home.dx+9,home.dy)..close();
+    canvas.drawPath(roof,Paint()..color=const Color(0xFFFFD47B));
+    canvas.drawRect(Rect.fromLTWH(home.dx-6,home.dy,12,12),Paint()..color=const Color(0xFFFFE7B0));
+    canvas.drawRect(Rect.fromLTWH(home.dx-1.5,home.dy+5,3,7),Paint()..color=const Color(0xFF17645F));
     // Animated hanging lanterns.
     for(var i=0;i<5;i++){
       final x=w*(.12+i*.19);
