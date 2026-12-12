@@ -1074,7 +1074,7 @@ class AdminProductApprovalQueue extends StatelessWidget {
           title: Text((proposed['name'] ?? data['name'] ?? 'प्रोडक्ट').toString()),
           subtitle: Text('${isNew ? 'नया प्रोडक्ट' : 'मौजूदा प्रोडक्ट में बदलाव'} • ₹${proposed['price'] ?? data['price'] ?? 0} • स्टॉक ${data['stock'] ?? 0} • ${proposed['category'] ?? data['category'] ?? ''}'),
           isThreeLine: true,
-          trailing: Wrap(children: [
+          trailing: Wrap(mainAxisSize: MainAxisSize.min, children: [
             IconButton(tooltip: 'मंजूर करें', icon: const Icon(Icons.check_circle, color: Colors.green), onPressed: () async {
               try { await AdminService().reviewProduct(doc.id, true); }
               catch (e) { if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e)))); }
@@ -1248,27 +1248,7 @@ class _AdminServiceAreaManagerState extends State<AdminServiceAreaManager> {
       children: [
         TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', userAgentPackageName: 'com.sanchorebazaar.app'),
         if (boundaryPoints.length >= 3) PolygonLayer(polygons: [Polygon(points: boundaryPoints, color: Colors.green.withOpacity(.18), borderColor: Colors.green, borderStrokeWidth: 3)]),
-        MarkerLayer(
-          markers: boundaryPoints.asMap().entries.map((entry) {
-            return Marker(
-              point: entry.value,
-              width: 28,
-              height: 28,
-              child: CircleAvatar(
-                radius: 12,
-                backgroundColor: Colors.green.shade700,
-                child: Text(
-                  '${entry.key + 1}',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 11,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            );
-          }).toList(),
-        ),
+        MarkerLayer(markers: boundaryPoints.asMap().entries.map((e) => Marker(point: e.value, width: 28, height: 28, child: CircleAvatar(radius: 12, backgroundColor: Colors.green.shade700, child: Text('${e.key + 1}', style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)))).toList()),
       ],
     ))),
     Row(children: [Text('${boundaryPoints.length} boundary points'), const Spacer(), TextButton.icon(onPressed: boundaryPoints.isEmpty ? null : () => setState(() => boundaryPoints.removeLast()), icon: const Icon(Icons.undo), label: const Text('अंतिम हटाएँ')), TextButton.icon(onPressed: boundaryPoints.isEmpty ? null : () => setState(boundaryPoints.clear), icon: const Icon(Icons.delete_outline), label: const Text('साफ करें'))]),
