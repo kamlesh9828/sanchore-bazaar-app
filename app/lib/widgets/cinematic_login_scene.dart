@@ -92,35 +92,52 @@ class _CinematicBazaarPainter extends CustomPainter {
     title.paint(canvas,Offset((w-title.width)/2,center.dy+sealR+5));
     final sub=TextPainter(text:const TextSpan(text:'APNA BAZAAR  •  APNI PEHCHAAN',style:TextStyle(color:Color(0xFFFFE6B2),fontSize:7,fontWeight:FontWeight.w800,letterSpacing:1.3)),textDirection:TextDirection.ltr)..layout();
     sub.paint(canvas,Offset((w-sub.width)/2,center.dy+sealR+23));
-    // A delivery partner rides a branded scooter across the market street.
-    final rideX=-88+progress*(w+176);
+    // A more natural side-view delivery rider on a detailed step-through scooter.
+    final rideX=-155+progress*(w+310);
     final roadY=h*.91;
-    canvas.drawRect(Rect.fromLTWH(0,roadY,w,2),Paint()..color=const Color(0xFFFFDDA0).withValues(alpha:.75));
-    final wheelY=roadY-10;
-    final rear=Offset(rideX+17,wheelY);
-    final front=Offset(rideX+83,wheelY);
-    final wheelPaint=Paint()..color=const Color(0xFF102A34);
+    canvas.drawRect(Rect.fromLTWH(0,roadY,w,2),Paint()..color=const Color(0xFFFFDDA0).withValues(alpha:.8));
+    final wheelY=roadY-14;
+    final rear=Offset(rideX+28,wheelY), front=Offset(rideX+130,wheelY);
+    final tire=Paint()..color=const Color(0xFF17252B);
+    final rim=Paint()..color=const Color(0xFFB8C5C2)..style=PaintingStyle.stroke..strokeWidth:2;
     for(final p in [rear,front]){
-      canvas.drawCircle(p,10,wheelPaint);
-      canvas.drawCircle(p,4,Paint()..color=const Color(0xFFFFD58A));
+      canvas.drawCircle(p,13,tire);
+      canvas.drawCircle(p,8,rim);
+      canvas.drawCircle(p,3,Paint()..color=const Color(0xFFFFD58A));
     }
-    final scooter=Path()..moveTo(rideX+14,wheelY-9)..quadraticBezierTo(rideX+27,wheelY-21,rideX+47,wheelY-13)..lineTo(rideX+71,wheelY-13)..lineTo(rideX+82,wheelY-5)..lineTo(rideX+25,wheelY-3)..close();
-    canvas.drawPath(scooter,Paint()..shader=const LinearGradient(colors:[Color(0xFFF4B44F),Color(0xFFFFE9B0),Color(0xFF168F72)]).createShader(Rect.fromLTWH(rideX+10,wheelY-22,75,22)));
-    canvas.drawLine(Offset(rideX+72,wheelY-13),Offset(rideX+79,wheelY-30),Paint()..color=const Color(0xFF173B40)..strokeWidth:3..strokeCap=StrokeCap.round);
-    canvas.drawLine(Offset(rideX+72,wheelY-29),Offset(rideX+85,wheelY-29),Paint()..color=const Color(0xFF173B40)..strokeWidth:3..strokeCap=StrokeCap.round);
-    // Rider's legs, torso and helmet.
-    canvas.drawLine(Offset(rideX+49,wheelY-31),Offset(rideX+42,wheelY-10),Paint()..color=const Color(0xFF173D43)..strokeWidth:6..strokeCap=StrokeCap.round);
-    canvas.drawLine(Offset(rideX+50,wheelY-29),Offset(rideX+62,wheelY-12),Paint()..color=const Color(0xFF173D43)..strokeWidth:5..strokeCap=StrokeCap.round);
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+42,wheelY-55,17,27),const Radius.circular(7)),Paint()..color=const Color(0xFF16745B));
-    canvas.drawLine(Offset(rideX+46,wheelY-42),Offset(rideX+75,wheelY-30),Paint()..color=const Color(0xFFE8AD78)..strokeWidth:4..strokeCap:StrokeCap.round);
-    canvas.drawCircle(Offset(rideX+52,wheelY-61),9,Paint()..color=const Color(0xFFE8AD78));
-    canvas.drawArc(Rect.fromCircle(center:Offset(rideX+52,wheelY-63),radius:10),math.pi,math.pi, false,Paint()..color=const Color(0xFFFFD47B)..style=PaintingStyle.stroke..strokeWidth:5);
-    // Clearly branded delivery backpack.
-    final bag=Rect.fromLTWH(rideX+24,wheelY-56,25,28);
+    // Rear mudguard, chassis, floorboard and engine casing.
+    final frame=Paint()..color=const Color(0xFF243D43)..style=PaintingStyle.stroke..strokeWidth:4..strokeCap=StrokeCap.round;
+    canvas.drawLine(Offset(rideX+28,wheelY-3),Offset(rideX+66,wheelY-24),frame);
+    canvas.drawLine(Offset(rideX+66,wheelY-24),Offset(rideX+116,wheelY-4),frame);
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+54,wheelY-13,37,8),const Radius.circular(4)),Paint()..color=const Color(0xFF43565A));
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+49,wheelY-23,24,14),const Radius.circular(6)),Paint()..color=const Color(0xFF68787A));
+    // Scooter body panels and front apron.
+    final body=Path()..moveTo(rideX+16,wheelY-12)..quadraticBezierTo(rideX+27,wheelY-34,rideX+49,wheelY-32)..lineTo(rideX+83,wheelY-29)..quadraticBezierTo(rideX+105,wheelY-28,rideX+119,wheelY-12)..lineTo(rideX+127,wheelY-5)..lineTo(rideX+103,wheelY-3)..lineTo(rideX+91,wheelY-13)..lineTo(rideX+47,wheelY-12)..lineTo(rideX+35,wheelY-3)..lineTo(rideX+22,wheelY-3)..close();
+    canvas.drawPath(body,Paint()..shader=const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFFFFE8B4),Color(0xFFE7A43D),Color(0xFF16745B)]).createShader(Rect.fromLTWH(rideX+15,wheelY-34,113,32)));
+    canvas.drawPath(body,Paint()..color=const Color(0xFF24434A)..style=PaintingStyle.stroke..strokeWidth:1.5);
+    // Front fork, handlebar, mirror and headlamp.
+    canvas.drawLine(Offset(rideX+119,wheelY-13),Offset(rideX+130,wheelY-43),Paint()..color=const Color(0xFF33484C)..strokeWidth:4..strokeCap=StrokeCap.round);
+    canvas.drawLine(Offset(rideX+119,wheelY-43),Offset(rideX+139,wheelY-43),Paint()..color=const Color(0xFF263D43)..strokeWidth:3..strokeCap=StrokeCap.round);
+    canvas.drawLine(Offset(rideX+124,wheelY-43),Offset(rideX+132,wheelY-56),Paint()..color=const Color(0xFF263D43)..strokeWidth:2);
+    canvas.drawCircle(Offset(rideX+132,wheelY-58),3,Paint()..color=const Color(0xFF263D43));
+    canvas.drawCircle(Offset(rideX+126,wheelY-27),4,Paint()..color=const Color(0xFFFFF0B5));
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+19,wheelY-23,17,5),const Radius.circular(2)),Paint()..color=const Color(0xFF5C6D6F));
+    // Seat and rider's legs.
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+42,wheelY-42,35,7),const Radius.circular(4)),Paint()..color=const Color(0xFF25383D));
+    canvas.drawLine(Offset(rideX+68,wheelY-27),Offset(rideX+57,wheelY-8),Paint()..color=const Color(0xFF263D43)..strokeWidth:7..strokeCap=StrokeCap.round);
+    canvas.drawLine(Offset(rideX+69,wheelY-27),Offset(rideX+88,wheelY-13),Paint()..color=const Color(0xFF263D43)..strokeWidth:6..strokeCap=StrokeCap.round);
+    // Jacket, arm reaching the handlebar, neck and helmet.
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+59,wheelY-75,24,34),const Radius.circular(9)),Paint()..color=const Color(0xFF176D58));
+    canvas.drawLine(Offset(rideX+76,wheelY-62),Offset(rideX+119,wheelY-43),Paint()..color=const Color(0xFFDDA477)..strokeWidth:6..strokeCap=StrokeCap.round);
+    canvas.drawCircle(Offset(rideX+75,wheelY-83),11,Paint()..color=const Color(0xFFE8B58B));
+    canvas.drawArc(Rect.fromCircle(center:Offset(rideX+75,wheelY-85),radius:12),math.pi,math.pi, false,Paint()..color=const Color(0xFFFFD47B)..style=PaintingStyle.fill);
+    canvas.drawLine(Offset(rideX+64,wheelY-84),Offset(rideX+87,wheelY-84),Paint()..color=const Color(0xFF293D42)..strokeWidth:3);
+    // Delivery backpack sits behind the rider, with a visible brand panel.
+    final bag=Rect.fromLTWH(rideX+36,wheelY-75,24,31);
     canvas.drawRRect(RRect.fromRectAndRadius(bag,const Radius.circular(5)),Paint()..color=const Color(0xFFF2B54F));
     canvas.drawRRect(RRect.fromRectAndRadius(bag.deflate(2),const Radius.circular(3)),Paint()..color=const Color(0xFFFFE7B0));
-    final bagText=TextPainter(text:const TextSpan(text:'SANCHORE\\nBAZAAR',style:TextStyle(color:Color(0xFF164535),fontSize:4.5,fontWeight:FontWeight.w900,height:1.05)),textDirection:TextDirection.ltr,textAlign:TextAlign.center)..layout(maxWidth:23);
-    bagText.paint(canvas,Offset(bag.left+1,bag.top+9));
+    final bagText=TextPainter(text:const TextSpan(text:'SANCHORE\\nBAZAAR',style:TextStyle(color:Color(0xFF164535),fontSize:4.5,fontWeight:FontWeight.w900,height:1.05)),textDirection:TextDirection.ltr,textAlign:TextAlign.center)..layout(maxWidth:22);
+    bagText.paint(canvas,Offset(bag.left+1,bag.top+10));
     // A small home marker at the delivery end of the street.
     final home=Offset(w*.91,h*.72);
     final roof=Path()..moveTo(home.dx-9,home.dy)..lineTo(home.dx,home.dy-9)..lineTo(home.dx+9,home.dy)..close();
