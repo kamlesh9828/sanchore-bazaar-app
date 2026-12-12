@@ -118,7 +118,7 @@ class _RegistrationOtpSectionState extends State<RegistrationOtpSection> {
       setState(() => _error = 'पहले सही ईमेल पता भरें।');
       return;
     }
-    if (_secondsLeft > 0 || _sending) return;
+    if (_secondsLeft > 0 || _sending || _verifying) return;
     setState(() { _sending = true; _error = null; });
     try {
       await WorkerApi.postPublic('/api/sendRegistrationOtp', {'email': _email});
@@ -137,6 +137,7 @@ class _RegistrationOtpSectionState extends State<RegistrationOtpSection> {
   }
 
   Future<void> _verifyOtp() async {
+    if (_verifying || _sending || !_hasSent) return;
     final code = _otp.text.trim();
     if (!RegExp(r'^\d{6}$').hasMatch(code)) {
       setState(() => _error = '6 अंकों का OTP डालें।');
@@ -144,9 +145,12 @@ class _RegistrationOtpSectionState extends State<RegistrationOtpSection> {
     }
     setState(() { _verifying = true; _error = null; });
     try {
-      await WorkerApi.postPublic('/api/verifyRegistrationOtp', {'email': _email, 'otp': code});
-      RegistrationOtpSection._verifiedUntil[_email] = RegistrationOtpSection._otpExpiresAt[_email] ?? DateTime.now();
-      if (mounted) setState(() {});
+      final result = await WorkerApi.postPublic('/api/verifyRegistrationOtp', {'email': _email, 'otp': code});
+      if (result['verified'] != true) {
+        throw Exception('सर्वर ने OTP सत्यापन की पुष्टि नहीं की। कृपया दोबारा प्रयास करें।');
+      }
+      RegistrationOtpSection._verifiedUntil[_email] = RegistrationOtpSection._otpExpiresAt[_email] ?? DateTime.now().add(const Duration(minutes: 5));
+      if (mounted) setState(() => _error = null);
     } catch (e) {
       if (mounted) setState(() => _error = e.toString().replaceFirst('Exception: ', ''));
     } finally {
@@ -197,13 +201,13 @@ class _RegistrationOtpSectionState extends State<RegistrationOtpSection> {
           ),
           const SizedBox(height: 8),
           Row(children: [
-            Expanded(child: FilledButton(onPressed: _verifying ? null : _verifyOtp, child: Text(_verifying ? 'जाँच हो रही है…' : 'OTP Verify करें'))),
+            Expanded(child: FilledButton(onPressed: (_verifying || _sending) ? null : _verifyOtp, child: Text(_verifying ? 'जाँच हो रही है…' : 'OTP Verify करें'))),
             if (_secondsLeft > 0) ...[
               const SizedBox(width: 8),
               Text('Resend OTP ${_secondsLeft}s', style: const TextStyle(color: Colors.black54)),
             ] else ...[
               const SizedBox(width: 8),
-              TextButton(onPressed: _sending ? null : _sendOtp, child: const Text('Resend OTP')),
+              TextButton(onPressed: (_sending || _verifying) ? null : _sendOtp, child: const Text('Resend OTP')),
             ],
           ]),
         ],
