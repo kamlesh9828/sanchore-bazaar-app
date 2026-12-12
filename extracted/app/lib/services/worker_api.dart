@@ -43,11 +43,12 @@ class WorkerApi {
     String endpoint,
     Map<String, dynamic> body, {
     Duration timeout = const Duration(seconds: 45),
+    bool forceRefreshToken = false,
   }) async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) throw Exception('लॉगिन जरूरी है।');
 
-    final idToken = await user.getIdToken();
+    final idToken = await user.getIdToken(forceRefreshToken);
     if (idToken == null || idToken.isEmpty) {
       throw Exception('लॉगिन टोकन नहीं मिला। दोबारा लॉगिन करें।');
     }
