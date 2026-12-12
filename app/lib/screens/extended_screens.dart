@@ -1610,6 +1610,7 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
   final couponMaximum = TextEditingController(text: '100');
   String couponType = 'percentage';
   bool saving = false;
+  String? editingAddressId;
   double? addressLatitude;
   double? addressLongitude;
 
@@ -1661,14 +1662,89 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
     }
   }
 
+  Future<void> changeEmail() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+    final controller = TextEditingController();
+    final nextEmail = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('ईमेल बदलें'),
+        content: TextField(
+          controller: controller,
+          keyboardType: TextInputType.emailAddress,
+          decoration: const InputDecoration(labelText: 'नया ईमेल पता'),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('रद्द करें')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, controller.text.trim()), child: const Text('सत्यापन लिंक भेजें')),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (nextEmail == null || nextEmail.isEmpty) return;
+    try {
+      await user.verifyBeforeUpdateEmail(nextEmail);
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('नए ईमेल पर सत्यापन लिंक भेज दिया है। लिंक खोलने के बाद ईमेल अपडेट होगा।')),
+      );
+    } on FirebaseAuthException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.code == 'requires-recent-login'
+          ? 'सुरक्षा के लिए दोबारा लॉगिन करें, फिर ईमेल बदलें।'
+          : (e.message ?? 'ईमेल बदलने का अनुरोध पूरा नहीं हुआ।'))),
+      );
+    }
+  }
+
+  void startAddressEdit(String id, Map<String, dynamic> data) {
+    setState(() {
+      editingAddressId = id;
+      label.text = (data['label'] ?? 'Home').toString();
+      house.text = (data['house'] ?? '').toString();
+      street.text = (data['street'] ?? '').toString();
+      area.text = (data['area'] ?? '').toString();
+      landmark.text = (data['landmark'] ?? '').toString();
+      city.text = (data['city'] ?? '').toString();
+      district.text = (data['district'] ?? '').toString();
+      stateName.text = (data['state'] ?? 'Rajasthan').toString();
+      pinCode.text = (data['pinCode'] ?? '').toString();
+      final loc = data['location'];
+      if (loc is GeoPoint) {
+        addressLatitude = loc.latitude;
+        addressLongitude = loc.longitude;
+      } else {
+        final lat = data['latitude'], lon = data['longitude'];
+        addressLatitude = lat is num ? lat.toDouble() : null;
+        addressLongitude = lon is num ? lon.toDouble() : null;
+      }
+    });
+  }
+
+  void cancelAddressEdit() {
+    setState(() {
+      editingAddressId = null;
+      label.text = 'Home';
+      house.clear(); street.clear(); area.clear(); landmark.clear();
+      city.clear(); district.clear(); pinCode.clear();
+      addressLatitude = null; addressLongitude = null;
+    });
+  }
+
   Future<void> addAddress() async {
     try {
       final parts = [house.text, street.text, area.text, city.text, district.text, stateName.text, pinCode.text].where((v) => v.trim().isNotEmpty).toList();
       if (!RegExp(r'^\d{6}$').hasMatch(pinCode.text.trim())) throw Exception('6 अंकों का PIN कोड भरें।');
-      await AddressService().addAddress(label: label.text, address: [house.text, street.text, area.text, landmark.text, city.text, district.text, stateName.text, pinCode.text].where((v) => v.trim().isNotEmpty).join(', '), customerName: name.text, phone: phone.text, pinCode: pinCode.text.trim(), house: house.text, street: street.text, area: area.text, landmark: landmark.text, city: city.text, district: district.text, state: stateName.text, latitude: addressLatitude, longitude: addressLongitude);
+      final fullAddress = [house.text, street.text, area.text, landmark.text, city.text, district.text, stateName.text, pinCode.text].where((v) => v.trim().isNotEmpty).join(', ');
+      final service = AddressService();
+      if (editingAddressId == null) {
+        await service.addAddress(label: label.text, address: fullAddress, customerName: name.text, phone: phone.text, pinCode: pinCode.text.trim(), house: house.text, street: street.text, area: area.text, landmark: landmark.text, city: city.text, district: district.text, state: stateName.text, latitude: addressLatitude, longitude: addressLongitude);
+      } else {
+        await service.updateAddress(editingAddressId!, label: label.text, address: fullAddress, customerName: name.text, phone: phone.text, pinCode: pinCode.text.trim(), house: house.text, street: street.text, area: area.text, landmark: landmark.text, city: city.text, district: district.text, state: stateName.text, latitude: addressLatitude, longitude: addressLongitude);
+      }
       final user = FirebaseAuth.instance.currentUser;
       if (user != null) await WorkerApi.post('/api/updateCustomerProfile', {'name': name.text.trim(), 'phone': phone.text.trim(), 'defaultAddress': {'house': house.text.trim(), 'street': street.text.trim(), 'area': area.text.trim(), 'landmark': landmark.text.trim(), 'city': city.text.trim(), 'district': district.text.trim(), 'state': stateName.text.trim(), 'pinCode': pinCode.text.trim(), 'latitude': addressLatitude, 'longitude': addressLongitude, 'fullAddress': [house.text, street.text, area.text, landmark.text, city.text, district.text, stateName.text, pinCode.text].where((v) => v.trim().isNotEmpty).join(', ')}});
-      house.clear(); street.clear(); area.clear(); landmark.clear(); city.clear(); district.clear(); pinCode.clear(); addressLatitude = null; addressLongitude = null;
+      cancelAddressEdit();
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -1708,6 +1784,7 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
               leading: const CircleAvatar(child: Icon(Icons.person_outline)),
               title: const Text('ईमेल'),
               subtitle: Text(FirebaseAuth.instance.currentUser?.email ?? 'उपलब्ध नहीं'),
+              trailing: TextButton(onPressed: changeEmail, child: const Text('ईमेल बदलें')),
             ),
             Card(child: ListTile(
               leading: const Icon(Icons.receipt_long_outlined),
@@ -1783,8 +1860,10 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
             const SizedBox(height: 8),
             FilledButton(
               onPressed: addAddress,
-              child: const Text('नया पता जोड़ें'),
+              child: Text(editingAddressId == null ? 'नया पता जोड़ें' : 'पता अपडेट करें'),
             ),
+            if (editingAddressId != null)
+              TextButton(onPressed: cancelAddressEdit, child: const Text('संपादन रद्द करें')),
             const Divider(height: 30),
             const Text(
               'Saved Addresses',
@@ -1815,19 +1894,29 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
                       subtitle: Text(
                         '${x['address'] ?? ''}',
                       ),
-                      trailing: IconButton(
-                        icon: const Icon(Icons.delete_outline),
-                        onPressed: () async {
-                          try {
-                            await AddressService().deleteAddress(d.id);
-                          } catch (e) {
-                            if (context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(AppLabels.serverError(e))),
-                              );
-                            }
-                          }
-                        },
+                      trailing: Wrap(
+                        spacing: 0,
+                        children: [
+                          IconButton(
+                            tooltip: 'पता संपादित करें',
+                            icon: const Icon(Icons.edit_outlined),
+                            onPressed: () => startAddressEdit(d.id, x),
+                          ),
+                          IconButton(
+                            tooltip: 'पता हटाएँ',
+                            icon: const Icon(Icons.delete_outline),
+                            onPressed: () async {
+                              try {
+                                await AddressService().deleteAddress(d.id);
+                                if (editingAddressId == d.id) cancelAddressEdit();
+                              } catch (e) {
+                                if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text(AppLabels.serverError(e))),
+                                );
+                              }
+                            },
+                          ),
+                        ],
                       ),
                     );
                   }).toList(),
