@@ -81,7 +81,7 @@ class _CinematicBazaarPainter extends CustomPainter {
       canvas.drawRect(Rect.fromLTWH(x+5,base+15,shopW/5-11,h*.12),Paint()..color=const Color(0xFF77D7B2).withValues(alpha:.7));
     }
     // Brand seal rises above the animated market.
-    final center=Offset(w*.5,h*.43);
+    final center=Offset(w*.5,h*.30);
     final pulse=.5+.5*math.sin(progress*math.pi*2);
     final sealR=math.min(22,w*.07);
     canvas.drawCircle(center,sealR+7,Paint()..color=const Color(0xFFFFD47B).withValues(alpha:.13+.12*pulse)..maskFilter=const MaskFilter.blur(BlurStyle.normal,12));
