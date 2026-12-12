@@ -1587,7 +1587,7 @@ class _CustomerRegistrationScreenState
         await auth.signOut();
         throw Exception('ग्राहक प्रोफाइल सत्यापित नहीं हो सकी। सहायता से संपर्क करें।');
       }
-      TextInput.finishAutofillContext(shouldSave: true);
+      TextInput.finishAutofillContext(shouldSave: false);
       if (!mounted) return;
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(builder: (_) => CustomerAccountScreen(onHome: () => Navigator.of(context).pushAndRemoveUntil(
@@ -3123,7 +3123,7 @@ class _StaffRegistrationScreenState extends State<StaffRegistrationScreen> {
             password: password.text);
       }
 
-      TextInput.finishAutofillContext(shouldSave: true);
+      TextInput.finishAutofillContext(shouldSave: false);
       await auth.signOut();
 
       if (!mounted) return;
