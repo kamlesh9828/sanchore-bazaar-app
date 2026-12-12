@@ -1599,7 +1599,7 @@ class _CustomerRegistrationScreenState
     } on FirebaseAuthException catch (e) {
       if (mounted) _msg(e.message ?? 'Google से पंजीकरण नहीं हो पाया।');
     } catch (e) {
-      if (mounted) _msg('Google पंजीकरण: \${AppLabels.serverError(e)}');
+      if (mounted) _msg('Google पंजीकरण: ${AppLabels.serverError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
