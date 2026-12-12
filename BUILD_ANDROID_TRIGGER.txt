@@ -1,1 +1,2 @@
 Trigger extraction of the newly uploaded Sanchore-Bazaar.zip archive. Source of truth: this ZIP only.
+Analyzer fixes committed to app/: Firebase const evaluation, Wrap constructor, and map marker list syntax. Rebuild Android APK.
