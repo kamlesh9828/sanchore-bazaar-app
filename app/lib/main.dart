@@ -655,7 +655,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     controller: password,
                     focusNode: passwordFocusNode,
                     obscureText: !_showPassword,
-                    autofillHints: const [AutofillHints.password],
+                    autofillHints: const [],
                     textInputAction: TextInputAction.done,
                     onSubmitted: (_) => loading ? null : login(),
                     onChanged: (_) { if (passwordError != null) setState(() => passwordError = null); },
@@ -1684,7 +1684,7 @@ class _CustomerRegistrationScreenState
               controller: password,
               onChanged: (_) { if (passwordError != null) setState(() => passwordError = null); },
               obscureText: hidePassword,
-              autofillHints: const [AutofillHints.newPassword],
+              autofillHints: const [],
               decoration: InputDecoration(
                   labelText: 'पासवर्ड (कम से कम 6 अक्षर)',
                   errorText: passwordError,
@@ -1700,7 +1700,7 @@ class _CustomerRegistrationScreenState
               controller: confirmPassword,
               onChanged: (_) { if (confirmPasswordError != null) setState(() => confirmPasswordError = null); },
               obscureText: hideConfirmPassword,
-              autofillHints: const [AutofillHints.newPassword],
+              autofillHints: const [],
               decoration: InputDecoration(
                   labelText: 'पासवर्ड दोबारा भरें',
                   errorText: confirmPasswordError,
@@ -3223,7 +3223,7 @@ class _StaffRegistrationScreenState extends State<StaffRegistrationScreen> {
               controller: password,
               onChanged: (_) { if (passwordError != null) setState(() => passwordError = null); },
               obscureText: hidePassword,
-              autofillHints: const [AutofillHints.newPassword],
+              autofillHints: const [],
               decoration: InputDecoration(
                   labelText: 'पासवर्ड (कम से कम 6 अक्षर)',
                   errorText: passwordError,
@@ -3239,7 +3239,7 @@ class _StaffRegistrationScreenState extends State<StaffRegistrationScreen> {
               controller: confirmPassword,
               onChanged: (_) { if (confirmPasswordError != null) setState(() => confirmPasswordError = null); },
               obscureText: hideConfirmPassword,
-              autofillHints: const [AutofillHints.newPassword],
+              autofillHints: const [],
               decoration: InputDecoration(
                   labelText: 'पासवर्ड दोबारा भरें',
                   errorText: confirmPasswordError,
