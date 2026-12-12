@@ -1709,6 +1709,13 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
               title: const Text('ईमेल'),
               subtitle: Text(FirebaseAuth.instance.currentUser?.email ?? 'उपलब्ध नहीं'),
             ),
+            Card(child: ListTile(
+              leading: const Icon(Icons.receipt_long_outlined),
+              title: const Text('मेरे ऑर्डर'),
+              subtitle: const Text('अपने सभी ऑर्डर और उनकी स्थिति देखें'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerOrdersScreen())),
+            )),
             StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
               stream: CustomerService().customerProfile(),
               builder: (context, snap) {
