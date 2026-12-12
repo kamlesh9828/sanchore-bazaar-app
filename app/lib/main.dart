@@ -476,10 +476,10 @@ class _LoginScreenState extends State<LoginScreen> {
       } else if (role == 'delivery') {
         page = const DeliveryPanel();
       } else {
-        page = const CustomerHome();
+        page = const CustomerAccountScreen();
       }
 
-      TextInput.finishAutofillContext(shouldSave: true);
+      TextInput.finishAutofillContext(shouldSave: false);
       await _navigateWithWelcome(page);
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
@@ -542,7 +542,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (profile['active'] == false) throw Exception('आपका खाता निष्क्रिय है। सहायता से संपर्क करें।');
       if (role != 'customer' && approved != true) throw Exception('आपके खाते को अभी मंजूरी नहीं मिली है।');
       if (!mounted) return;
-      final Widget page = role == 'admin' ? const AdminPanel() : role == 'shopkeeper' ? const ShopkeeperPanel() : role == 'delivery' ? const DeliveryPanel() : const CustomerHome();
+      final Widget page = role == 'admin' ? const AdminPanel() : role == 'shopkeeper' ? const ShopkeeperPanel() : role == 'delivery' ? const DeliveryPanel() : const CustomerAccountScreen();
       await _navigateWithWelcome(page);
     } on FirebaseAuthException catch (e) {
       if (mounted) message(e.message ?? 'लॉगिन नहीं हो पाया।');
@@ -1584,7 +1584,7 @@ class _CustomerRegistrationScreenState
       TextInput.finishAutofillContext(shouldSave: true);
       if (!mounted) return;
       Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => const CustomerHome()),
+        MaterialPageRoute(builder: (_) => const CustomerAccountScreen()),
         (route) => false,
       );
     } on FirebaseAuthException catch (e) {
