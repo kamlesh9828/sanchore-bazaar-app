@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /firebase-config.js
+Disallow: /sw.js
+Disallow: /offline.html
+Sitemap: https://sanchorebazaar.bg5.net/sitemap.xml

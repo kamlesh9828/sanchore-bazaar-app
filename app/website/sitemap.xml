@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://sanchorebazaar.bg5.net/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://sanchorebazaar.bg5.net/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sanchorebazaar.bg5.net/contact</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://sanchorebazaar.bg5.net/privacy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://sanchorebazaar.bg5.net/terms</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://sanchorebazaar.bg5.net/refund</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://sanchorebazaar.bg5.net/shipping</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+</urlset>

@@ -1,0 +1,27 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata.tmp
+
+# Android local build and signing material
+.gradle/
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+
+# Cloudflare local secrets / generated state
+cloudflare-worker/.dev.vars
+.wrangler/
+
+# Local environment and logs
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

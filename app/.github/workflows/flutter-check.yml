@@ -1,0 +1,111 @@
+name: Sanchore Bazaar build checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Generate missing Android Gradle wrapper
+        run: |
+          echo "flutter.sdk=$FLUTTER_ROOT" > android/local.properties
+          cd android
+          gradle wrapper --gradle-version 8.11.1
+
+      - name: Validate Worker and website JavaScript
+        run: |
+          node --check cloudflare-worker/worker.js
+          node scripts/test_worker_logic.mjs
+          node scripts/test_worker_security.mjs
+          node --check website/firebase-config.js
+          node --check website/sw.js
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.active=False; self.buf=[]; self.items=[]
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'script': self.active=dict(attrs).get('type') != 'application/ld+json'; self.buf=[]
+              def handle_endtag(self, tag):
+                  if tag == 'script' and self.active:
+                      value=''.join(self.buf).strip()
+                      if value: self.items.append(value)
+                      self.active=False
+              def handle_data(self, data):
+                  if self.active: self.buf.append(data)
+          parser=Scripts(); parser.feed(Path('website/index.html').read_text())
+          for index, source in enumerate(parser.items):
+              Path(f'/tmp/site-{index}.js').write_text(source)
+          PY
+          for file in /tmp/site-*.js; do node --check "$file"; done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          site=Path('website')
+          manifest=json.loads((site/'manifest.webmanifest').read_text())
+          assert len(manifest['icons']) >= 4
+          for name in ['_redirects','_headers','faq.html','contact.html','offline.html','404.html','email-logo.png']:
+              assert (site/name).is_file(), name
+          assert 'syncFavoritesForUser' in (site/'index.html').read_text()
+          assert 'syncCartForUser' in (site/'index.html').read_text()
+          assert 'activeAccountUid' in (site/'index.html').read_text()
+          print('PWA and Cloudflare Pages website checks passed.')
+          PY
+
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart source
+        run: flutter analyze
+
+      - name: Build Android debug APK
+        run: flutter build apk --debug
+
+      - name: Build Flutter Web (only when Browser API key is configured)
+        id: web_build
+        env:
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
+        run: |
+          if [ -z "$FIREBASE_WEB_API_KEY" ]; then
+            echo "built=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping Flutter Web build: configure the FIREBASE_WEB_API_KEY repository secret first. An empty-key web build would not be usable."
+          else
+            flutter build web --release --dart-define="FIREBASE_WEB_API_KEY=$FIREBASE_WEB_API_KEY"
+            echo "built=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanchore-bazaar-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+
+      - name: Upload Flutter Web build
+        if: steps.web_build.outputs.built == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanchore-bazaar-flutter-web
+          path: build/web/

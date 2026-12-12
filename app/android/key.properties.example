@@ -1,0 +1,6 @@
+# Copy this file to android/key.properties and fill in your own signing values.
+# Never commit key.properties or upload your keystore to a public repository.
+storeFile=../upload-keystore.jks
+storePassword=REPLACE_WITH_YOUR_STORE_PASSWORD
+keyAlias=REPLACE_WITH_YOUR_KEY_ALIAS
+keyPassword=REPLACE_WITH_YOUR_KEY_PASSWORD
