@@ -701,11 +701,17 @@ class _LoginScreenState extends State<LoginScreen> {
               TextButton(
                 onPressed: loading
                     ? null
-                    : () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) =>
-                                const CustomerRegistrationScreen())),
+                    : () {
+                        email.clear();
+                        password.clear();
+                        TextInput.finishAutofillContext(shouldSave: false);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const CustomerRegistrationScreen(),
+                          ),
+                        );
+                      },
                 child: const Text('नए ग्राहक हैं? खाता बनाएँ'),
               ),
               TextButton(
