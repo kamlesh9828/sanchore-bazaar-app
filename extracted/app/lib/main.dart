@@ -396,7 +396,7 @@ class _BazaarAuthAnimationState extends State<BazaarAuthAnimation>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) => Opacity(
-        opacity: _controller.value.clamp(0.0, 1.0),
+        opacity: _controller.value,
         child: Transform.translate(
           offset: Offset(0, 18 * (1 - entrance.value)),
           child: Transform.scale(scale: 0.86 + 0.14 * entrance.value, child: child),
@@ -414,7 +414,7 @@ class _BazaarAuthAnimationState extends State<BazaarAuthAnimation>
           borderRadius: BorderRadius.circular(32),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF087E58).withValues(alpha: 0.13),
+              color: const Color(0xFF087E58).withOpacity(0.13),
               blurRadius: 24,
               offset: const Offset(0, 10),
             ),
