@@ -1685,13 +1685,28 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('मेरा खाता और पते')),
+        appBar: AppBar(
+          title: const Text('मेरा खाता और पते'),
+          actions: [IconButton(
+            tooltip: 'होम',
+            icon: const Icon(Icons.home_outlined),
+            onPressed: () => Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (_) => const CustomerHome()),
+              (route) => false,
+            ),
+          )],
+        ),
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: [
             const Text(
               'Profile',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            ListTile(
+              leading: const CircleAvatar(child: Icon(Icons.person_outline)),
+              title: const Text('ईमेल'),
+              subtitle: Text(FirebaseAuth.instance.currentUser?.email ?? 'उपलब्ध नहीं'),
             ),
             StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
               stream: CustomerService().customerProfile(),
