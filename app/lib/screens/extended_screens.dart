@@ -1585,7 +1585,8 @@ class AdminOperationsScreen extends StatelessWidget {
 }
 
 class CustomerAccountScreen extends StatefulWidget {
-  const CustomerAccountScreen({super.key});
+  final VoidCallback? onHome;
+  const CustomerAccountScreen({super.key, this.onHome});
 
   @override
   State<CustomerAccountScreen> createState() => _CustomerAccountScreenState();
@@ -1687,14 +1688,14 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
           title: const Text('मेरा खाता और पते'),
-          actions: [IconButton(
-            tooltip: 'होम',
-            icon: const Icon(Icons.home_outlined),
-            onPressed: () => Navigator.of(context).pushAndRemoveUntil(
-              MaterialPageRoute(builder: (_) => const CustomerHome()),
-              (route) => false,
-            ),
-          )],
+          actions: [
+            if (widget.onHome != null)
+              IconButton(
+                tooltip: 'होम',
+                icon: const Icon(Icons.home_outlined),
+                onPressed: widget.onHome,
+              ),
+          ],
         ),
         body: ListView(
           padding: const EdgeInsets.all(16),
