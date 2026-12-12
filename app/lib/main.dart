@@ -476,7 +476,10 @@ class _LoginScreenState extends State<LoginScreen> {
       } else if (role == 'delivery') {
         page = const DeliveryPanel();
       } else {
-        page = const CustomerAccountScreen();
+        page = CustomerAccountScreen(onHome: () => Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (_) => const CustomerHome()),
+          (route) => false,
+        ));
       }
 
       TextInput.finishAutofillContext(shouldSave: false);
@@ -542,7 +545,10 @@ class _LoginScreenState extends State<LoginScreen> {
       if (profile['active'] == false) throw Exception('आपका खाता निष्क्रिय है। सहायता से संपर्क करें।');
       if (role != 'customer' && approved != true) throw Exception('आपके खाते को अभी मंजूरी नहीं मिली है।');
       if (!mounted) return;
-      final Widget page = role == 'admin' ? const AdminPanel() : role == 'shopkeeper' ? const ShopkeeperPanel() : role == 'delivery' ? const DeliveryPanel() : const CustomerAccountScreen();
+      final Widget page = role == 'admin' ? const AdminPanel() : role == 'shopkeeper' ? const ShopkeeperPanel() : role == 'delivery' ? const DeliveryPanel() : CustomerAccountScreen(onHome: () => Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (_) => const CustomerHome()),
+          (route) => false,
+        ));
       await _navigateWithWelcome(page);
     } on FirebaseAuthException catch (e) {
       if (mounted) message(e.message ?? 'लॉगिन नहीं हो पाया।');
@@ -755,7 +761,7 @@ class CustomerHome extends StatelessWidget {
           IconButton(tooltip: 'मेरा कार्ट', icon: const Icon(Icons.shopping_cart_outlined), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CartCheckoutScreen()))),
           IconButton(tooltip: 'मेरे ऑर्डर', icon: const Icon(Icons.receipt_long), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerOrdersScreen()))),
           IconButton(tooltip: 'सहायता और संपर्क', icon: const Icon(Icons.support_agent), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerSupportScreen()))),
-          IconButton(tooltip: 'मेरा खाता', icon: const Icon(Icons.person_outline), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerAccountScreen()))),
+          IconButton(tooltip: 'मेरा खाता', icon: const Icon(Icons.person_outline), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CustomerAccountScreen(onHome: () => Navigator.of(context).pop())))),
           IconButton(tooltip: 'लॉगआउट', onPressed: () async {
             try {
               await auth.signOut();
@@ -1584,7 +1590,10 @@ class _CustomerRegistrationScreenState
       TextInput.finishAutofillContext(shouldSave: true);
       if (!mounted) return;
       Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => const CustomerAccountScreen()),
+        MaterialPageRoute(builder: (_) => CustomerAccountScreen(onHome: () => Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (_) => const CustomerHome()),
+          (route) => false,
+        ))),
         (route) => false,
       );
     } on FirebaseAuthException catch (e) {
