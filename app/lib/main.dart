@@ -644,7 +644,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   TextField(
                     controller: email,
                     keyboardType: TextInputType.emailAddress,
-                    autofillHints: const [AutofillHints.username, AutofillHints.email],
+                    autofillHints: const [],
                     textInputAction: TextInputAction.next,
                     onChanged: (_) { if (emailError != null) setState(() => emailError = null); },
                     decoration: InputDecoration(
@@ -1690,7 +1690,7 @@ class _CustomerRegistrationScreenState
               controller: email,
               onChanged: (_) { setState(() { emailError = null; }); },
               keyboardType: TextInputType.emailAddress,
-              autofillHints: const [AutofillHints.email, AutofillHints.username],
+              autofillHints: const [],
               decoration: InputDecoration(
                   labelText: 'ईमेल पता', errorText: emailError, border: const OutlineInputBorder())),
           RegistrationOtpSection(email: email.text),
@@ -3229,7 +3229,7 @@ class _StaffRegistrationScreenState extends State<StaffRegistrationScreen> {
               controller: email,
               onChanged: (_) { setState(() { emailError = null; }); },
               keyboardType: TextInputType.emailAddress,
-              autofillHints: const [AutofillHints.email, AutofillHints.username],
+              autofillHints: const [],
               decoration: InputDecoration(
                   labelText: 'ईमेल पता', errorText: emailError, border: const OutlineInputBorder())),
           RegistrationOtpSection(email: email.text),
