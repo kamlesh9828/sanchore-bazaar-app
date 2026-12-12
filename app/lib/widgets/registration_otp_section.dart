@@ -173,7 +173,7 @@ class _RegistrationOtpSectionState extends State<RegistrationOtpSection> {
     if (_verified) {
       return const Padding(
         padding: EdgeInsets.only(top: 10),
-        child: Row(children: [Icon(Icons.verified, color: Colors.green), SizedBox(width: 8), Text('ईमेल OTP सत्यापित है।', style: TextStyle(color: Colors.green, fontWeight: FontWeight.w600))]),
+        child: Row(children: [Icon(Icons.verified, color: Colors.green), SizedBox(width: 8), Text('ईमेल OTP सत्यापित है। अब नीचे दिया गया बटन दबाकर पंजीकरण पूरा करें।', style: TextStyle(color: Colors.green, fontWeight: FontWeight.w600))]),
       );
     }
     return Padding(
@@ -183,7 +183,7 @@ class _RegistrationOtpSectionState extends State<RegistrationOtpSection> {
           OutlinedButton.icon(
             onPressed: _sending ? null : _sendOtp,
             icon: _sending ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.mark_email_read_outlined),
-            label: Text(_sending ? 'OTP भेजा जा रहा है…' : 'ईमेल पर OTP भेजें'),
+            label: Text(_sending ? 'OTP भेजा जा रहा है…' : 'Send OTP'),
           )
         else ...[
           TextField(
