@@ -1,0 +1,61 @@
+name: Build Sanchore Bazaar Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout uploaded project
+        uses: actions/checkout@v4
+
+      - name: Verify uploaded ZIP
+        run: |
+          test -f Sanchore-Bazaar.zip
+          unzip -l Sanchore-Bazaar.zip | head -40
+
+      - name: Extract project
+        run: |
+          mkdir -p extracted-project
+          unzip -q Sanchore-Bazaar.zip -d extracted-project
+          PUBSPEC=$(find extracted-project -name pubspec.yaml -print -quit)
+          test -n "$PUBSPEC"
+          echo "PROJECT_DIR=$(dirname "$PUBSPEC")" >> "$GITHUB_ENV"
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get Flutter dependencies
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: flutter pub get
+
+      - name: Analyze Flutter project
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: flutter analyze
+
+      - name: Build Android debug APK
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: flutter build apk --debug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanchore-bazaar-android-debug-apk
+          path: ${{ env.PROJECT_DIR }}/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
