@@ -367,6 +367,90 @@ class _AdMobLifecycleState extends State<AdMobLifecycle>
   Widget build(BuildContext context) => widget.child;
 }
 
+class BazaarAuthAnimation extends StatefulWidget {
+  const BazaarAuthAnimation({super.key});
+
+  @override
+  State<BazaarAuthAnimation> createState() => _BazaarAuthAnimationState();
+}
+
+class _BazaarAuthAnimationState extends State<BazaarAuthAnimation>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  )..forward();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final entrance = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutBack,
+    );
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) => Opacity(
+        opacity: _controller.value.clamp(0.0, 1.0),
+        child: Transform.translate(
+          offset: Offset(0, 18 * (1 - entrance.value)),
+          child: Transform.scale(scale: 0.86 + 0.14 * entrance.value, child: child),
+        ),
+      ),
+      child: Container(
+        width: 112,
+        height: 112,
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFFE7F6EC), Color(0xFFFFF1D8)],
+          ),
+          borderRadius: BorderRadius.circular(32),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF087E58).withValues(alpha: 0.13),
+              blurRadius: 24,
+              offset: const Offset(0, 10),
+            ),
+          ],
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            const Icon(Icons.storefront_rounded, size: 65, color: Color(0xFF087E58)),
+            Positioned(
+              right: 10,
+              top: 9,
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: -0.16, end: 0),
+                duration: const Duration(milliseconds: 800),
+                curve: Curves.elasticOut,
+                builder: (context, angle, child) =>
+                    Transform.rotate(angle: angle, child: child),
+                child: Container(
+                  padding: const EdgeInsets.all(7),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFFFB547),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.shopping_bag_rounded,
+                      size: 19, color: Colors.white),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -575,13 +659,7 @@ class _LoginScreenState extends State<LoginScreen> {
           padding: const EdgeInsets.all(24),
           child: Column(
             children: [
-              Container(
-                width: 112, height: 112,
-                decoration: BoxDecoration(color: const Color(0xFFE3F3EB), borderRadius: BorderRadius.circular(32)),
-                padding: const EdgeInsets.all(13),
-                child: Image.asset('assets/branding/sanchore_bazaar_app_icon.png', fit: BoxFit.contain,
-                  errorBuilder: (_, __, ___) => const Icon(Icons.storefront_rounded, size: 72, color: Color(0xFF087E58))),
-              ),
+              const BazaarAuthAnimation(),
               const SizedBox(height: 16),
               InkWell(
                 onTap: () => launchUrl(Uri.parse('https://sanchorebazaar.bg5.net/'), mode: LaunchMode.externalApplication),
@@ -1467,11 +1545,13 @@ class _CustomerRegistrationScreenState
         password: password.text,
       );
       TextInput.finishAutofillContext(shouldSave: true);
-      await auth.signOut();
 
       if (!mounted) return;
-      _msg('आपका अकाउंट बन गया है। अब लॉगिन करें।');
-      Navigator.pop(context);
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => const CustomerHome()),
+        (_) => false,
+      );
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       if (e.code == 'email-already-in-use') {
@@ -1511,15 +1591,7 @@ class _CustomerRegistrationScreenState
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('ग्राहक पंजीकरण')),
         body: ListView(padding: const EdgeInsets.fromLTRB(20, 18, 20, 28), children: [
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              color: const Color(0xFFE8F4EE),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: const Icon(Icons.person_add_alt_1_rounded, size: 32, color: Color(0xFF087E58)),
-          ),
+          const Center(child: BazaarAuthAnimation()),
           const SizedBox(height: 14),
           const Text('अपना ग्राहक खाता बनाएँ', textAlign: TextAlign.center,
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
