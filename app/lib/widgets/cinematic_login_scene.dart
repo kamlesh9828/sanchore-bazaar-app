@@ -123,9 +123,9 @@ class _CinematicBazaarPainter extends CustomPainter {
     canvas.drawLine(Offset(rideX+121,wheelY-10),Offset(rideX+141,wheelY-42),Paint()..color=const Color(0xFF53666A)..strokeWidth=2);
     // Black/red Hero commuter body with fuel tank and side cover.
     final tank=Path()..moveTo(rideX+55,wheelY-36)..quadraticBezierTo(rideX+65,wheelY-48,rideX+83,wheelY-42)..lineTo(rideX+98,wheelY-31)..lineTo(rideX+89,wheelY-23)..lineTo(rideX+61,wheelY-24)..quadraticBezierTo(rideX+51,wheelY-27,rideX+55,wheelY-36)..close();
-    canvas.drawPath(tank,Paint()..shader=const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFF37474F),Color(0xFF11191D),Color(0xFF202A30)]).createShader(Rect.fromLTWH(rideX+52,wheelY-48,48,25)));
-    canvas.drawPath(tank,Paint()..color=const Color(0xFF9AB7AA)..style=PaintingStyle.stroke..strokeWidth=.8);
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+43,wheelY-25,25,11),const Radius.circular(3)),Paint()..color=const Color(0xFF263238));
+    canvas.drawPath(tank,Paint()..shader=const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFFE54B43),Color(0xFF9D2029),Color(0xFF252F35)]).createShader(Rect.fromLTWH(rideX+52,wheelY-48,48,25)));
+    canvas.drawPath(tank,Paint()..color=const Color(0xFFFFB4A5)..style=PaintingStyle.stroke..strokeWidth=.8);
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+43,wheelY-25,25,11),const Radius.circular(3)),Paint()..color=const Color(0xFFB72D32));
     canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+40,wheelY-42,47,6),const Radius.circular(3)),Paint()..color=const Color(0xFF171F24));
     canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+42,wheelY-43,42,3),const Radius.circular(2)),Paint()..color=const Color(0xFF505B5F));
     // Engine block, cooling fins, footrest, exhaust silencer and kick lever.
@@ -136,31 +136,31 @@ class _CinematicBazaarPainter extends CustomPainter {
     canvas.drawCircle(Offset(rideX+109,wheelY-8),2,Paint()..color=const Color(0xFFBBC2BE));
     canvas.drawLine(Offset(rideX+68,wheelY-5),Offset(rideX+58,wheelY-2),Paint()..color=const Color(0xFFB8C0BE)..strokeWidth=2);
     // Front cowl, round headlamp, indicators, handlebar and rear-view mirror.
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+117,wheelY-43,19,15),const Radius.circular(7)),Paint()..color=const Color(0xFF263238));
-    canvas.drawCircle(Offset(rideX+130,wheelY-36),5,Paint()..color=const Color(0xFFFFF1C9));
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+117,wheelY-43,19,15),const Radius.circular(7)),Paint()..color=const Color(0xFFB92B32));
+    canvas.drawCircle(Offset(rideX+130,wheelY-36),5,Paint()..color=const Color(0xFFFFE9B4));
     canvas.drawCircle(Offset(rideX+130,wheelY-36),3,Paint()..color=const Color(0xFFFFFFFF));
     canvas.drawCircle(Offset(rideX+119,wheelY-26),2,Paint()..color=const Color(0xFFFFD16D));
     canvas.drawLine(Offset(rideX+119,wheelY-45),Offset(rideX+139,wheelY-48),Paint()..color=const Color(0xFF26383D)..strokeWidth=2.5..strokeCap=StrokeCap.round);
     canvas.drawLine(Offset(rideX+133,wheelY-48),Offset(rideX+139,wheelY-61),Paint()..color=const Color(0xFF293A3E)..strokeWidth=1.5);
     canvas.drawOval(Rect.fromCenter(center:Offset(rideX+140,wheelY-63),width:5,height:7),Paint()..color=const Color(0xFF9EAFB0));
     // Realistic rider silhouette: helmet, neck, jacket, bent elbows, gloves and legs.
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+46,wheelY-79,24,31),const Radius.circular(7)),Paint()..color=const Color(0xFF16734E));
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+48,wheelY-75,20,23),const Radius.circular(4)),Paint()..color=const Color(0xFF1B8057));
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+46,wheelY-79,24,31),const Radius.circular(7)),Paint()..color=const Color(0xFFF0B34D));
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+48,wheelY-75,20,23),const Radius.circular(4)),Paint()..color=const Color(0xFFFFE6B1));
     final bagLabel=TextPainter(text:const TextSpan(text:'SANCHORE',style:TextStyle(color:Color(0xFF173E35),fontSize:3.8,fontWeight:FontWeight.w900)),textDirection:TextDirection.ltr)..layout(maxWidth:19);
     bagLabel.paint(canvas,Offset(rideX+48,wheelY-66));
     // Jacket torso leans forward naturally over the tank.
     final torso=Path()..moveTo(rideX+70,wheelY-84)..quadraticBezierTo(rideX+82,wheelY-88,rideX+91,wheelY-78)..lineTo(rideX+99,wheelY-55)..lineTo(rideX+81,wheelY-47)..lineTo(rideX+66,wheelY-60)..close();
-    canvas.drawPath(torso,Paint()..color=const Color(0xFF176B4D));
-    canvas.drawPath(torso,Paint()..color=const Color(0xFF8ED5A9)..style=PaintingStyle.stroke..strokeWidth=1);
+    canvas.drawPath(torso,Paint()..color=const Color(0xFF174E49));
+    canvas.drawPath(torso,Paint()..color=const Color(0xFF62A99A)..style=PaintingStyle.stroke..strokeWidth=1);
     // Neck and full-face helmet with visor.
     canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+82,wheelY-96,8,12),const Radius.circular(3)),Paint()..color=const Color(0xFFB87956));
-    canvas.drawCircle(Offset(rideX+86,wheelY-103),12,Paint()..color=const Color(0xFF263238));
-    canvas.drawArc(Rect.fromCircle(center:Offset(rideX+86,wheelY-104),radius:12),math.pi,math.pi,false,Paint()..color=const Color(0xFF1B6B4A)..style=PaintingStyle.fill);
+    canvas.drawCircle(Offset(rideX+86,wheelY-103),12,Paint()..color=const Color(0xFF17252B));
+    canvas.drawArc(Rect.fromCircle(center:Offset(rideX+86,wheelY-104),radius:12),math.pi,math.pi,false,Paint()..color=const Color(0xFFDE393A)..style=PaintingStyle.fill);
     canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(rideX+87,wheelY-106,10,5),const Radius.circular(2)),Paint()..color=const Color(0xFF9EC5C9));
     canvas.drawLine(Offset(rideX+76,wheelY-103),Offset(rideX+96,wheelY-103),Paint()..color=const Color(0xFF10191E)..strokeWidth=2);
     // Arms reach the bars; hands grip the controls.
     final skin=Paint()..color=const Color(0xFFB87956)..strokeWidth=5..strokeCap=StrokeCap.round;
-    canvas.drawLine(Offset(rideX+91,wheelY-76),Offset(rideX+111,wheelY-64),Paint()..color=const Color(0xFF176B4D)..strokeWidth=7..strokeCap=StrokeCap.round);
+    canvas.drawLine(Offset(rideX+91,wheelY-76),Offset(rideX+111,wheelY-64),Paint()..color=const Color(0xFF174E49)..strokeWidth=7..strokeCap=StrokeCap.round);
     canvas.drawLine(Offset(rideX+111,wheelY-64),Offset(rideX+134,wheelY-48),skin);
     canvas.drawCircle(Offset(rideX+135,wheelY-48),3,Paint()..color=const Color(0xFF202B30));
     // Bent riding legs, dark trousers and shoes on foot pegs.
