@@ -52,7 +52,7 @@ class _MarketOrbPainter extends CustomPainter {
     final orbR=math.min(w*.19,h*.36);
     c.drawCircle(center,orbR*1.75,Paint()..color=const Color(0xFF2BD6A2).withValues(alpha:dark ? .12 : .18)..maskFilter=const MaskFilter.blur(BlurStyle.normal,22));
     c.drawCircle(center,orbR,Paint()..shader=RadialGradient(colors:dark?[const Color(0xFF8CFFE0),const Color(0xFF159B79),const Color(0xFF07534F)]:[const Color(0xFFFFFFFF),const Color(0xFF9DEBC4),const Color(0xFF24986C)],stops:const [0,.55,1]).createShader(Rect.fromCircle(center:center,radius:orbR)));
-    c.drawCircle(center,orbR*1.12,Paint()..color=const Color(0xFFFFC96A).withValues(alpha:.65)..style=PaintingStyle.stroke..strokeWidth:1.3);
+    c.drawCircle(center,orbR*1.12,Paint()..color=const Color(0xFFFFC96A).withValues(alpha:.65)..style=PaintingStyle.stroke..strokeWidth=1.3);
     // Orbiting market symbols.
     const symbols=['🛍️','🥬','🏪','📦','🛒'];
     for(var i=0;i<symbols.length;i++){
