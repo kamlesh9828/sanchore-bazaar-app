@@ -1622,7 +1622,8 @@ class _CustomerRegistrationScreenState
           return;
         }
         if (details[0].length < 2 ||
-            !RegExp(r'^\d{10}
+            details[1].length != 10 ||
+            !RegExp(r'^[0-9]+').hasMatch(details[1])) {
           await auth.signOut();
           throw Exception('सही नाम और 10 अंकों का मोबाइल नंबर भरें।');
         }
