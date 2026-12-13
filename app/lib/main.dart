@@ -1602,7 +1602,7 @@ class _CustomerRegistrationScreenState
                 onPressed: () {
                   final enteredName = nameController.text.trim();
                   final enteredPhone = phoneController.text.replaceAll(RegExp(r'\D'), '');
-                  if (enteredName.length < 2 || !RegExp(r'^\d{10}).hasMatch(enteredPhone)) return;
+                  if (enteredName.length < 2 || !RegExp(r'^\d{10}$').hasMatch(enteredPhone)) return;
                   Navigator.pop(ctx, [enteredName, enteredPhone]);
                 },
                 child: const Text('प्रोफाइल सेव करें'),
