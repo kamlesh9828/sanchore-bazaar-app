@@ -1565,41 +1565,99 @@ class _CustomerRegistrationScreenState
 
   Future<void> continueWithGoogle() async {
     if (busy) return;
-    if (!RegExp(r'^\d{10}$').hasMatch(phone.text.replaceAll(RegExp(r'\D'), ''))) {
-      _msg('Google से जारी रखने से पहले 10 अंकों का मोबाइल नंबर भरें।');
-      return;
-    }
     setState(() => busy = true);
     try {
       final credential = await AuthService().loginWithGoogle();
       final user = credential.user;
       if (user == null) throw Exception('Google खाता पहचान नहीं मिली।');
+
+      // Existing Google customers go straight to their existing profile.
       var profile = await db.collection('users').doc(user.uid).get();
       if (!profile.exists) {
+        final nameController = TextEditingController(
+          text: (user.displayName ?? name.text).trim(),
+        );
+        final phoneController = TextEditingController(text: phone.text.trim());
+        final details = await showDialog<List<String>>(
+          context: context,
+          barrierDismissible: false,
+          builder: (ctx) => AlertDialog(
+            title: const Text('ग्राहक प्रोफाइल पूरा करें'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: nameController,
+                  textCapitalization: TextCapitalization.words,
+                  decoration: const InputDecoration(labelText: 'पूरा नाम'),
+                ),
+                TextField(
+                  controller: phoneController,
+                  keyboardType: TextInputType.phone,
+                  maxLength: 10,
+                  decoration: const InputDecoration(labelText: 'मोबाइल नंबर'),
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('रद्द करें'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, [
+                  nameController.text.trim(),
+                  phoneController.text.replaceAll(RegExp(r'\\D'), ''),
+                ]),
+                child: const Text('खाता बनाएँ'),
+              ),
+            ],
+          ),
+        );
+        nameController.dispose();
+        phoneController.dispose();
+
+        if (details == null) {
+          await auth.signOut();
+          return;
+        }
+        if (details[0].length < 2 ||
+            !RegExp(r'^\\d{10}$').hasMatch(details[1])) {
+          await auth.signOut();
+          throw Exception('सही नाम और 10 अंकों का मोबाइल नंबर भरें।');
+        }
+
         await WorkerApi.post('/api/registerCustomerProfile', {
-          'name': (user.displayName ?? name.text).trim(),
-          'phone': phone.text.trim(),
+          'name': details[0],
+          'phone': details[1],
           'email': user.email ?? '',
         });
         profile = await db.collection('users').doc(user.uid).get();
       }
+
       final data = profile.data() ?? <String, dynamic>{};
-      if (!profile.exists || (data['role'] ?? 'customer') != 'customer' || data['active'] == false) {
+      if (!profile.exists ||
+          (data['role'] ?? 'customer') != 'customer' ||
+          data['active'] == false) {
         await auth.signOut();
         throw Exception('ग्राहक प्रोफाइल सत्यापित नहीं हो सकी।');
       }
       if (!mounted) return;
       Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => CustomerAccountScreen(onHome: () => Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (_) => const CustomerHome()),
-          (route) => false,
-        ))),
+        MaterialPageRoute(
+          builder: (_) => CustomerAccountScreen(
+            onHome: () => Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (_) => const CustomerHome()),
+              (route) => false,
+            ),
+          ),
+        ),
         (route) => false,
       );
     } on FirebaseAuthException catch (e) {
-      if (mounted) _msg(e.message ?? 'Google से पंजीकरण नहीं हो पाया।');
+      if (mounted) _msg(e.message ?? 'Google से लॉगिन नहीं हो पाया।');
     } catch (e) {
-      if (mounted) _msg('Google पंजीकरण: ${AppLabels.serverError(e)}');
+      if (mounted) _msg('Google लॉगिन: ${AppLabels.serverError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
