@@ -1618,9 +1618,9 @@ class _CustomerRegistrationScreenState
         (route) => false,
       );
     } on FirebaseAuthException catch (e) {
-      if (mounted) _msg('Google Login: \${e.message ?? e.code}');
+      if (mounted) _msg('Google Login: ${e.message ?? e.code}');
     } catch (e) {
-      if (mounted) _msg('Google Login: \${AppLabels.serverError(e)}');
+      if (mounted) _msg('Google Login: ${AppLabels.serverError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
