@@ -510,9 +510,15 @@ class _LoginScreenState extends State<LoginScreen> {
     if (loading) return;
     setState(() => loading = true);
     try {
-      final service = AuthService();
-      final credential = await service.loginWithGoogle();
-      final user = credential.user;
+      // If profile setup was cancelled earlier, resume the existing Google
+      // Firebase session instead of launching the Google picker a second time.
+      final pendingGoogleUser = auth.currentUser;
+      final hasPendingGoogleSession = pendingGoogleUser?.providerData
+              .any((provider) => provider.providerId == 'google.com') ??
+          false;
+      final user = hasPendingGoogleSession
+          ? pendingGoogleUser
+          : (await AuthService().loginWithGoogle()).user;
       if (user == null) throw Exception('खाता पहचान नहीं मिली।');
       var doc = await db.collection('users').doc(user.uid).get();
       if (!doc.exists) {
@@ -532,7 +538,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         );
         nameController.dispose(); phoneController.dispose();
-        if (details == null) { await auth.signOut(); return; }
+        if (details == null) { return; }
         await WorkerApi.post('/api/registerCustomerProfile', {
           'name': details[0], 'phone': details[1], 'email': user.email ?? '',
         });
@@ -1567,8 +1573,15 @@ class _CustomerRegistrationScreenState
     if (busy) return;
     setState(() => busy = true);
     try {
-      final credential = await AuthService().loginWithGoogle();
-      final user = credential.user;
+      // Resume an existing Google session after the first-time profile form
+      // was cancelled; otherwise start a fresh Google sign-in.
+      final pendingGoogleUser = auth.currentUser;
+      final hasPendingGoogleSession = pendingGoogleUser?.providerData
+              .any((provider) => provider.providerId == 'google.com') ??
+          false;
+      final user = hasPendingGoogleSession
+          ? pendingGoogleUser
+          : (await AuthService().loginWithGoogle()).user;
       if (user == null) throw Exception('Google खाता पहचान नहीं मिली।');
       var profile = await db.collection('users').doc(user.uid).get();
       if (!profile.exists) {
@@ -1599,7 +1612,7 @@ class _CustomerRegistrationScreenState
         );
         nameController.dispose();
         phoneController.dispose();
-        if (details == null) { await auth.signOut(); return; }
+        if (details == null) { return; }
         await WorkerApi.post('/api/registerCustomerProfile', {
           'name': details[0], 'phone': details[1], 'email': user.email ?? '',
         });
