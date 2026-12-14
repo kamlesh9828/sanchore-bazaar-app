@@ -14,27 +14,37 @@ class AuthService {
   Stream<User?> get authStateChanges => auth.authStateChanges();
 
   Future<UserCredential> loginWithGoogle() async {
-    // Firebase's web SDK owns the popup/redirect flow. The google_sign_in
-    // plugin is used only on native platforms.
+    // Firebase handles web sign-in; the native plugin handles Android/iOS.
     if (kIsWeb) {
-      return auth.signInWithPopup(GoogleAuthProvider());
+      return auth.signInWithPopup(GoogleAuthProvider()).timeout(
+        const Duration(seconds: 45),
+        onTimeout: () => throw Exception(
+          'Google Login में 45 सेकंड से अधिक समय लगा। पेज दोबारा खोलकर प्रयास करें।',
+        ),
+      );
     }
-
-    final GoogleSignIn googleSignIn = GoogleSignIn();
-    final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
-    if (googleUser == null) {
-      throw Exception('Google Sign-In रद्द किया गया।');
-    }
-
+    final GoogleSignIn googleSignIn = GoogleSignIn(scopes: const ['email']);
+    final GoogleSignInAccount? googleUser = await googleSignIn.signIn().timeout(
+      const Duration(seconds: 45),
+      onTimeout: () => throw Exception(
+        'Google खाता चयन पूरा नहीं हुआ। इंटरनेट और Google Play Services जाँचकर फिर प्रयास करें।',
+      ),
+    );
+    if (googleUser == null) throw Exception('Google Sign-In रद्द किया गया।');
     final GoogleSignInAuthentication googleAuth =
-        await googleUser.authentication;
+        await googleUser.authentication.timeout(
+      const Duration(seconds: 30),
+      onTimeout: () => throw Exception('Google से पहचान प्राप्त नहीं हुई। दोबारा प्रयास करें।'),
+    );
     final credential = GoogleAuthProvider.credential(
       accessToken: googleAuth.accessToken,
       idToken: googleAuth.idToken,
     );
-    return auth.signInWithCredential(credential);
+    return auth.signInWithCredential(credential).timeout(
+      const Duration(seconds: 30),
+      onTimeout: () => throw Exception('Firebase Login का जवाब नहीं मिला। इंटरनेट कनेक्शन जाँचें।'),
+    );
   }
-
   Future<UserCredential> login({
     required String email,
     required String password,
