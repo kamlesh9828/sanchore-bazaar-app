@@ -670,7 +670,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     autofillHints: const [],
                     textInputAction: TextInputAction.done,
                     onSubmitted: (_) => loading ? null : login(),
-                    onChanged: (_) { if (passwordError != null) setState(() => passwordError = null); },
+                    onChanged: (_) { if (passwordError != null || _loginError) setState(() { passwordError = null; _loginError = false; }); },
                     decoration: InputDecoration(
                       labelText: 'पासवर्ड',
                       errorText: passwordError,
