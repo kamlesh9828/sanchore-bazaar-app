@@ -1732,31 +1732,25 @@ class _CustomerRegistrationScreenState
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('ग्राहक पंजीकरण')),
-        body: ListView(padding: const EdgeInsets.fromLTRB(20, 18, 20, 28), children: [
-          CinematicLoginScene(),
-          const SizedBox(height: 18),
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              color: const Color(0xFFE8F4EE),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: const Icon(Icons.person_add_alt_1_rounded, size: 32, color: Color(0xFF087E58)),
-          ),
-          const SizedBox(height: 14),
-          const Text('अपना ग्राहक खाता बनाएँ', textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 6),
-          const Text('सांचौर बाज़ार से जुड़ें और अपने आसपास की दुकानों से खरीदारी करें।',
-              textAlign: TextAlign.center, style: TextStyle(color: Colors.black54, height: 1.4)),
-          const SizedBox(height: 22),
-          Card(
-            elevation: 1,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: AutofillGroup(child: Column(children: [
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
+          children: [
+            Card(
+              elevation: 12,
+              clipBehavior: Clip.antiAlias,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+                child: Column(children: [
+                  CinematicLoginScene(),
+                  const SizedBox(height: 14),
+                  const Text('अपना ग्राहक खाता बनाएँ', textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 6),
+                  const Text('सांचोर बाज़ार से जुड़ें और अपने आसपास की दुकानों से खरीदारी करें।',
+                      textAlign: TextAlign.center, style: TextStyle(color: Colors.black54, height: 1.4)),
+                  const SizedBox(height: 18),
+                  AutofillGroup(child: Column(children: [
           TextField(
               controller: name,
               onChanged: (_) { if (nameError != null) setState(() => nameError = null); },
@@ -1817,8 +1811,12 @@ class _CustomerRegistrationScreenState
               child: ElevatedButton(
                   onPressed: busy ? null : submit,
                   child: Text(busy ? 'खाता बनाया जा रहा है…' : 'खाता बनाएँ'))),
-          ])))),
-        ]),
+          ])),
+                ]),
+              ),
+            ),
+          ],
+        ),
       );
 }
 
