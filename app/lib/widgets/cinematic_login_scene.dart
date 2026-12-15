@@ -6,10 +6,12 @@ import 'package:flutter/material.dart';
 class CinematicLoginScene extends StatefulWidget {
   final bool passwordActive;
   final bool success;
+  final bool compact;
   const CinematicLoginScene({
     super.key,
     this.passwordActive = false,
     this.success = false,
+    this.compact = false,
   });
 
   @override
@@ -38,6 +40,24 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 700;
+    if (widget.compact) {
+      return SizedBox(
+        width: 118,
+        height: 142,
+        child: AnimatedBuilder(
+          animation: _motion,
+          builder: (context, _) => Transform.translate(
+            offset: Offset(0, math.sin(_motion.value * math.pi * 2) * 3),
+            child: Image.network(
+              'https://raw.githubusercontent.com/kamlesh9828/sanchore-bazaar/main/mascot.PNG',
+              fit: BoxFit.contain,
+              alignment: Alignment.bottomCenter,
+              errorBuilder: (_, __, ___) => const Icon(Icons.storefront_rounded, size: 72, color: Color(0xFF087E58)),
+            ),
+          ),
+        ),
+      );
+    }
     return ClipRRect(
       borderRadius: BorderRadius.circular(24),
       child: SizedBox(
