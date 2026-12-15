@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-/// Aurora-inspired animated Sanchore Bazaar login header.
-/// Visual-only: authentication and navigation remain in LoginScreen.
+/// Animated blue 3D-inspired Sanchore Bazaar character scene.
+/// Purely visual: Firebase authentication remains in the calling screens.
 class CinematicLoginScene extends StatefulWidget {
   final bool passwordActive;
   final bool success;
@@ -25,7 +25,7 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
     super.initState();
     _motion = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 13),
+      duration: const Duration(seconds: 7),
     )..repeat();
   }
 
@@ -39,14 +39,14 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 700;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(25),
+      borderRadius: BorderRadius.circular(24),
       child: SizedBox(
-        height: wide ? 238 : 190,
+        height: wide ? 310 : 225,
         width: double.infinity,
         child: AnimatedBuilder(
           animation: _motion,
           builder: (context, _) => CustomPaint(
-            painter: _AuroraBazaarPainter(
+            painter: _CinematicBazaarPainter(
               progress: _motion.value,
               passwordActive: widget.passwordActive,
               success: widget.success,
@@ -58,12 +58,12 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
   }
 }
 
-class _AuroraBazaarPainter extends CustomPainter {
+class _CinematicBazaarPainter extends CustomPainter {
   final double progress;
   final bool passwordActive;
   final bool success;
 
-  const _AuroraBazaarPainter({
+  const _CinematicBazaarPainter({
     required this.progress,
     required this.passwordActive,
     required this.success,
@@ -71,237 +71,227 @@ class _AuroraBazaarPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final bounds = Offset.zero & size;
-
+    final w = size.width, h = size.height;
+    final rect = Offset.zero & size;
     canvas.drawRect(
-      bounds,
+      rect,
       Paint()
         ..shader = const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF07182D),
-            Color(0xFF103B4A),
-            Color(0xFF14594F),
-          ],
-        ).createShader(bounds),
+          colors: [Color(0xFF06265F), Color(0xFF0756B8), Color(0xFF087FE0)],
+        ).createShader(rect),
     );
 
-    // Fine star field.
-    final stars = <Offset>[
-      Offset(w * .09, h * .19),
-      Offset(w * .18, h * .38),
-      Offset(w * .31, h * .14),
-      Offset(w * .43, h * .29),
-      Offset(w * .59, h * .12),
-      Offset(w * .73, h * .31),
-      Offset(w * .86, h * .16),
-      Offset(w * .94, h * .42),
-    ];
-    for (var i = 0; i < stars.length; i++) {
-      final pulse = .45 + .45 * math.sin(progress * math.pi * 2 + i);
-      canvas.drawCircle(
-        stars[i],
-        i.isEven ? 1.5 : 1,
-        Paint()..color = Colors.white.withValues(alpha: pulse.clamp(.15, .9)),
-      );
+    // Neon technology grid and soft light pools.
+    final grid = Paint()
+      ..color = const Color(0xFF78E6FF).withValues(alpha: .12)
+      ..strokeWidth = .7;
+    for (double x = 0; x < w; x += 28) {
+      canvas.drawLine(Offset(x, 0), Offset(x, h), grid);
     }
-
-    // Moving aurora ribbons with soft blurred edges.
-    _drawAurora(canvas, w, h, progress, -0.18, const [
-      Color(0x0019C5A0),
-      Color(0xCC28D6AE),
-      Color(0xAA79E8C8),
-      Color(0x995C83EF),
-      Color(0x001B7CA6),
-    ], 0);
-    _drawAurora(canvas, w, h, progress, 0.13, const [
-      Color(0x003B8DE2),
-      Color(0xAA478EE8),
-      Color(0xAA9CE9C5),
-      Color(0xAA17B99D),
-      Color(0x0016A88F),
-    ], 1);
-    _drawAurora(canvas, w, h, progress, -0.34, const [
-      Color(0x00D2B5FF),
-      Color(0x88C8B5FF),
-      Color(0x8856DCC5),
-      Color(0x0056DCC5),
-    ], 2);
-
-    // Warm glowing horizon/orb.
-    final orb = Offset(w * .82, h * .34);
-    canvas.drawCircle(
-      orb,
-      math.min(w * .18, 75),
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            const Color(0xFFFFE6B7).withValues(alpha: .65),
-            const Color(0xFFF2A66E).withValues(alpha: .23),
-            const Color(0xFF9A73B8).withValues(alpha: .02),
-            Colors.transparent,
-          ],
-        ).createShader(Rect.fromCircle(center: orb, radius: math.min(w * .18, 75))),
-    );
-
-    // Quiet Sanchore town silhouette at the bottom of the scene.
-    final groundY = h * .82;
-    final buildingPaint = Paint()..color = const Color(0xFF071D2A).withValues(alpha: .58);
-    for (var i = 0; i < 11; i++) {
-      final bw = w / 13;
-      final bh = h * (.12 + ((i * 7) % 5) * .025);
-      final x = i * (w / 11) - 2;
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(x, groundY - bh, bw, bh + 12),
-          const Radius.circular(2),
-        ),
-        buildingPaint,
-      );
-      for (var row = 0; row < 2; row++) {
-        canvas.drawRect(
-          Rect.fromLTWH(x + bw * .3, groundY - bh + 8 + row * 10, 3, 4),
-          Paint()..color = const Color(0xFFFFD78A).withValues(alpha: .55),
-        );
-      }
+    for (double y = 0; y < h; y += 28) {
+      canvas.drawLine(Offset(0, y), Offset(w, y), grid);
     }
-    canvas.drawRect(
-      Rect.fromLTWH(0, groundY + 8, w, h - groundY),
-      Paint()..color = const Color(0xFF061724).withValues(alpha: .68),
-    );
-
-    // Brand lockup.
-    final centerY = h * .48;
-    final seal = Offset(w * .5, centerY);
+    final glow = Offset(w * .32, h * .40);
     canvas.drawCircle(
-      seal,
-      22,
+      glow,
+      h * .58,
       Paint()
-        ..shader = const LinearGradient(
-          colors: [Color(0xFFFFE9B8), Color(0xFFE9A94F)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ).createShader(Rect.fromCircle(center: seal, radius: 22)),
+        ..shader = RadialGradient(colors: [
+          const Color(0xFF45CFFF).withValues(alpha: .36),
+          const Color(0xFF087EFF).withValues(alpha: .02),
+          Colors.transparent,
+        ]).createShader(Rect.fromCircle(center: glow, radius: h * .58)),
     );
-    final bag = TextPainter(
-      text: const TextSpan(text: '🛍️', style: TextStyle(fontSize: 22)),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    bag.paint(canvas, seal - Offset(bag.width / 2, bag.height / 2));
 
-    final title = TextPainter(
-      text: const TextSpan(
-        text: 'SANCHORE BAZAAR',
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: 17,
-          fontWeight: FontWeight.w900,
-          letterSpacing: 1.05,
-          shadows: [Shadow(color: Colors.black87, blurRadius: 9)],
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: w - 24);
-    title.paint(canvas, Offset((w - title.width) / 2, centerY + 29));
+    // Animated circuit paths.
+    final circuitPaint = Paint()
+      ..color = const Color(0xFF69E9FF).withValues(alpha: .75)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    final circuit = Path()
+      ..moveTo(w * .48, h * .78)
+      ..lineTo(w * .62, h * .78)
+      ..lineTo(w * .69, h * .56)
+      ..lineTo(w * .91, h * .56)
+      ..moveTo(w * .56, h * .19)
+      ..lineTo(w * .72, h * .19)
+      ..lineTo(w * .81, h * .34)
+      ..lineTo(w, h * .34);
+    canvas.drawPath(circuit, circuitPaint);
+    final pulseX = (progress * 1.35 % 1) * w;
+    canvas.drawCircle(Offset(pulseX, h * .78), 3.2,
+        Paint()..color = const Color(0xFFB9F8FF));
 
-    final tagline = TextPainter(
-      text: const TextSpan(
-        text: 'APNA BAZAAR  •  APNI PEHCHAAN',
-        style: TextStyle(
-          color: Color(0xFFE5FFF5),
-          fontSize: 8,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 1.8,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: w - 20);
-    tagline.paint(canvas, Offset((w - tagline.width) / 2, centerY + 54));
+    // Floating shopping icons.
+    _drawChip(canvas, Offset(w * .78, h * .72), '🛒', 25);
+    _drawChip(canvas, Offset(w * .91, h * .20), '🏪', 23);
+    _drawChip(canvas, Offset(w * .55, h * .31), '✦', 18);
+
+    // Cartoon shop ambassador, with subtle breathing motion.
+    final bob = math.sin(progress * math.pi * 2) * 3.2;
+    canvas.save();
+    canvas.translate(0, bob);
+    _drawBoy(canvas, w, h);
+    canvas.restore();
+
+    // Welcome message on the right.
+    final titleX = w * .48;
+    _drawText(canvas, 'Welcome to', Offset(titleX, h * .18),
+        size: w < 390 ? 15 : 19, color: Colors.white, weight: FontWeight.w600);
+    _drawText(canvas, 'Sanchore Bazaar', Offset(titleX, h * .31),
+        size: w < 390 ? 17 : 23, color: const Color(0xFFFFB13B),
+        weight: FontWeight.w900);
+    _drawText(canvas, 'SHOP  •  SELL  •  CONNECT  •  GROW',
+        Offset(titleX, h * .44), size: w < 390 ? 7 : 9,
+        color: const Color(0xFFBCEEFF), weight: FontWeight.w700);
 
     if (passwordActive || success) {
-      final glow = Offset(w * .91, h * .18);
+      final center = Offset(w * .92, h * .10);
       canvas.drawCircle(
-        glow,
-        success ? 11 : 6,
+        center,
+        success ? 13 : 8,
         Paint()
-          ..color = success ? const Color(0xFF27D69A) : const Color(0xFFFFD78A)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9),
+          ..color = success ? const Color(0xFF47F2B0) : const Color(0xFFFFB13B)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 13),
       );
       if (success) {
         final check = Path()
-          ..moveTo(glow.dx - 5, glow.dy)
-          ..lineTo(glow.dx - 1, glow.dy + 4)
-          ..lineTo(glow.dx + 6, glow.dy - 5);
-        canvas.drawPath(
-          check,
-          Paint()
-            ..color = Colors.white
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2.2
-            ..strokeCap = StrokeCap.round,
-        );
+          ..moveTo(center.dx - 5, center.dy)
+          ..lineTo(center.dx - 1, center.dy + 4)
+          ..lineTo(center.dx + 6, center.dy - 5);
+        canvas.drawPath(check, Paint()
+          ..color = Colors.white
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.4
+          ..strokeCap = StrokeCap.round);
       }
     }
   }
 
-  void _drawAurora(
-    Canvas canvas,
-    double w,
-    double h,
-    double progress,
-    double tilt,
-    List<Color> colors,
-    int layer,
-  ) {
-    final shift = math.sin(progress * math.pi * 2 + layer * 1.7) * w * .07;
-    final path = Path()
-      ..moveTo(-w * .2 + shift, h * (.27 + tilt))
-      ..cubicTo(
-        w * .18 + shift,
-        h * (.02 + tilt),
-        w * .48 - shift,
-        h * (.58 + tilt),
-        w * .72 + shift,
-        h * (.22 + tilt),
-      )
-      ..cubicTo(
-        w * .91 + shift,
-        h * (.02 + tilt),
-        w * 1.08,
-        h * (.43 + tilt),
-        w * 1.2,
-        h * (.19 + tilt),
-      )
-      ..lineTo(w * 1.2, h * (.48 + tilt))
-      ..cubicTo(
-        w * .9,
-        h * (.7 + tilt),
-        w * .45,
-        h * (.38 + tilt),
-        -w * .2 + shift,
-        h * (.55 + tilt),
-      )
-      ..close();
+  void _drawBoy(Canvas canvas, double w, double h) {
+    final scale = math.min(h / 225, w / 500);
+    canvas.save();
+    canvas.translate(w * .035, h * .06);
+    canvas.scale(scale);
+    final shadow = Paint()..color = const Color(0xFF00143D).withValues(alpha: .35);
+    canvas.drawOval(Rect.fromLTWH(8, 197, 132, 13), shadow);
 
-    final rect = Rect.fromLTWH(-w * .1, h * (.02 + tilt), w * 1.2, h * .72);
-    canvas.drawPath(
-      path,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: colors,
-        ).createShader(rect)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 19)
-        ..blendMode = BlendMode.screen,
-    );
+    // Legs and blue hoodie.
+    final jeans = Paint()
+      ..shader = const LinearGradient(colors: [Color(0xFF164A9A), Color(0xFF3985D9)])
+          .createShader(const Rect.fromLTWH(38, 150, 88, 62));
+    canvas.drawRRect(RRect.fromRectAndRadius(
+        const Rect.fromLTWH(42, 150, 36, 57), const Radius.circular(13)), jeans);
+    canvas.drawRRect(RRect.fromRectAndRadius(
+        const Rect.fromLTWH(82, 150, 36, 57), const Radius.circular(13)), jeans);
+    final hoodie = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xFF168CFF), Color(0xFF0750B7), Color(0xFF06377F)],
+      ).createShader(const Rect.fromLTWH(15, 85, 135, 105));
+    canvas.drawRRect(RRect.fromRectAndRadius(
+        const Rect.fromLTWH(17, 86, 130, 104), const Radius.circular(34)), hoodie);
+    // Hood and drawstrings.
+    canvas.drawArc(const Rect.fromLTWH(52, 76, 63, 53), math.pi, math.pi,
+        false, Paint()..color = const Color(0xFF073D91)..style = PaintingStyle.stroke..strokeWidth = 10);
+    final stringPaint = Paint()..color = const Color(0xFFFFD58A)..strokeWidth = 2.2;
+    canvas.drawLine(const Offset(67, 119), const Offset(71, 145), stringPaint);
+    canvas.drawLine(const Offset(94, 119), const Offset(91, 145), stringPaint);
+    _drawText(canvas, 'S', const Offset(82, 153), size: 24,
+        color: const Color(0xFFFFB02E), weight: FontWeight.w900);
+
+    // Arms pointing toward the form.
+    final skin = Paint()..color = const Color(0xFFE8A17E);
+    final sleeve = Paint()..color = const Color(0xFF0962C9);
+    canvas.drawRRect(RRect.fromRectAndRadius(
+        const Rect.fromLTWH(4, 103, 69, 22), const Radius.circular(12)), sleeve);
+    canvas.save();
+    canvas.translate(13, 113);
+    canvas.rotate(.32);
+    canvas.drawRRect(RRect.fromRectAndRadius(
+        const Rect.fromLTWH(0, 0, 76, 17), const Radius.circular(9)), skin);
+    canvas.restore();
+    canvas.drawRRect(RRect.fromRectAndRadius(
+        const Rect.fromLTWH(106, 103, 65, 18), const Radius.circular(10)), sleeve);
+    canvas.save();
+    canvas.translate(150, 105);
+    canvas.rotate(-.22);
+    canvas.drawRRect(RRect.fromRectAndRadius(
+        const Rect.fromLTWH(0, 0, 45, 15), const Radius.circular(8)), skin);
+    canvas.restore();
+
+    // Neck, ears, face.
+    canvas.drawRRect(RRect.fromRectAndRadius(
+        const Rect.fromLTWH(67, 65, 31, 28), const Radius.circular(9)), skin);
+    canvas.drawCircle(const Offset(38, 53), 13, skin);
+    canvas.drawCircle(const Offset(119, 53), 13, skin);
+    final face = Paint()
+      ..shader = const LinearGradient(colors: [Color(0xFFFFD7B8), Color(0xFFE89B78)])
+          .createShader(const Rect.fromLTWH(34, 16, 90, 83));
+    canvas.drawOval(const Rect.fromLTWH(34, 15, 90, 88), face);
+
+    // Hair silhouette with swept-up spikes.
+    final hair = Paint()..color = const Color(0xFF292333);
+    final hairPath = Path()
+      ..moveTo(30, 55)
+      ..quadraticBezierTo(18, 8, 53, 14)
+      ..lineTo(62, 0)
+      ..lineTo(78, 12)
+      ..lineTo(96, 2)
+      ..lineTo(104, 19)
+      ..quadraticBezierTo(132, 24, 124, 58)
+      ..quadraticBezierTo(108, 38, 91, 40)
+      ..quadraticBezierTo(64, 25, 30, 55)
+      ..close();
+    canvas.drawPath(hairPath, hair);
+    // Eyes, brows, smile.
+    final white = Paint()..color = Colors.white;
+    canvas.drawOval(const Rect.fromLTWH(51, 51, 18, 22), white);
+    canvas.drawOval(const Rect.fromLTWH(88, 51, 18, 22), white);
+    final iris = Paint()..color = const Color(0xFF26324A);
+    canvas.drawCircle(const Offset(61, 62), 5, iris);
+    canvas.drawCircle(const Offset(98, 62), 5, iris);
+    canvas.drawLine(const Offset(50, 47), const Offset(68, 45),
+        Paint()..color = const Color(0xFF51372F)..strokeWidth = 4..strokeCap = StrokeCap.round);
+    canvas.drawLine(const Offset(88, 45), const Offset(106, 47),
+        Paint()..color = const Color(0xFF51372F)..strokeWidth = 4..strokeCap = StrokeCap.round);
+    canvas.drawArc(const Rect.fromLTWH(62, 69, 33, 22), .12, math.pi - .25,
+        false, Paint()..color = const Color(0xFF873E3B)..style = PaintingStyle.stroke..strokeWidth = 3);
+    canvas.restore();
+  }
+
+  void _drawChip(Canvas canvas, Offset center, String label, double size) {
+    final rect = Rect.fromCenter(center: center, width: size * 1.8, height: size * 1.55);
+    canvas.drawRRect(RRect.fromRectAndRadius(rect, const Radius.circular(10)),
+        Paint()..color = const Color(0xFF65DFFF).withValues(alpha: .18));
+    canvas.drawRRect(RRect.fromRectAndRadius(rect, const Radius.circular(10)),
+        Paint()..color = const Color(0xFF9CEBFF).withValues(alpha: .75)
+          ..style = PaintingStyle.stroke..strokeWidth = 1);
+    _drawText(canvas, label, Offset(center.dx, center.dy - size * .38),
+        size: size, color: Colors.white, weight: FontWeight.w700);
+  }
+
+  void _drawText(Canvas canvas, String value, Offset position, {
+    required double size,
+    required Color color,
+    FontWeight weight = FontWeight.w500,
+  }) {
+    final painter = TextPainter(
+      text: TextSpan(text: value, style: TextStyle(
+        color: color, fontSize: size, fontWeight: weight,
+        shadows: const [Shadow(color: Color(0x99001845), blurRadius: 7)],
+      )),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+    )..layout(maxWidth: 250);
+    painter.paint(canvas, position);
   }
 
   @override
-  bool shouldRepaint(covariant _AuroraBazaarPainter oldDelegate) =>
+  bool shouldRepaint(covariant _CinematicBazaarPainter oldDelegate) =>
       oldDelegate.progress != progress ||
       oldDelegate.passwordActive != passwordActive ||
       oldDelegate.success != success;
