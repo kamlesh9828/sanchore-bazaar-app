@@ -1725,6 +1725,8 @@ class _CustomerRegistrationScreenState
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('ग्राहक पंजीकरण')),
         body: ListView(padding: const EdgeInsets.fromLTRB(20, 18, 20, 28), children: [
+          CinematicLoginScene(),
+          const SizedBox(height: 18),
           Container(
             width: 64,
             height: 64,
