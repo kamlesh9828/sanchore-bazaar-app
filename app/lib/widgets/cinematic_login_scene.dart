@@ -136,6 +136,17 @@ class _CinematicBazaarPainter extends CustomPainter {
     _drawBoy(canvas, w, h);
     canvas.restore();
 
+    // Brand logo at the top-left of the animated scene.
+    final brandBox = RRect.fromRectAndRadius(
+      const Rect.fromLTWH(12, 10, 27, 27), const Radius.circular(8));
+    canvas.drawRRect(brandBox, Paint()..color = const Color(0xFFFF9B25));
+    _drawText(canvas, 'S', const Offset(20, 11), size: 22,
+        color: const Color(0xFF062B70), weight: FontWeight.w900);
+    _drawText(canvas, 'Sanchore', const Offset(45, 10), size: 11,
+        color: Colors.white, weight: FontWeight.w900);
+    _drawText(canvas, 'Bazaar', const Offset(45, 22), size: 11,
+        color: const Color(0xFFFFB13B), weight: FontWeight.w900);
+
     // Welcome message on the right.
     final titleX = w * .48;
     _drawText(canvas, 'Welcome to', Offset(titleX, h * .18),
@@ -200,7 +211,11 @@ class _CinematicBazaarPainter extends CustomPainter {
     final stringPaint = Paint()..color = const Color(0xFFFFD58A)..strokeWidth = 2.2;
     canvas.drawLine(const Offset(67, 119), const Offset(71, 145), stringPaint);
     canvas.drawLine(const Offset(94, 119), const Offset(91, 145), stringPaint);
-    _drawText(canvas, 'S', const Offset(82, 153), size: 24,
+    _drawText(canvas, 'S', const Offset(82, 145), size: 22,
+        color: const Color(0xFFFFB02E), weight: FontWeight.w900);
+    _drawText(canvas, 'Sanchore', const Offset(55, 163), size: 8,
+        color: Colors.white, weight: FontWeight.w900);
+    _drawText(canvas, 'Bazaar', const Offset(66, 173), size: 8,
         color: const Color(0xFFFFB02E), weight: FontWeight.w900);
 
     // Arms pointing toward the form.
