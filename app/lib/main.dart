@@ -624,32 +624,33 @@ class _LoginScreenState extends State<LoginScreen> {
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
               child: Column(
             children: [
-              CinematicLoginScene(
-                passwordActive: _passwordActive,
-                success: _loginSuccess,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const CinematicLoginScene(compact: true),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        InkWell(
+                          onTap: () => launchUrl(Uri.parse('https://sanchorebazaar.bg5.net/'), mode: LaunchMode.externalApplication),
+                          child: const Text('SANCHORE BAZAAR',
+                              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF123B70))),
+                        ),
+                        const SizedBox(height: 5),
+                        const Text('आपके शहर का अपना बाज़ार',
+                            style: TextStyle(color: Colors.black54, fontSize: 12)),
+                        const SizedBox(height: 12),
+                        Text('Welcome back!',
+                            style: Theme.of(context).textTheme.titleLarge),
+                        const Text('लॉगिन करके अपना बाज़ार देखें',
+                            style: TextStyle(color: Colors.black54, fontSize: 12)),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 16),
-              Container(
-                width: 82, height: 82,
-                decoration: BoxDecoration(color: const Color(0xFFE3F3EB), borderRadius: BorderRadius.circular(32)),
-                padding: const EdgeInsets.all(10),
-                child: Image.asset('assets/branding/sanchore_bazaar_app_icon.png', fit: BoxFit.contain,
-                  errorBuilder: (_, __, ___) => const Icon(Icons.storefront_rounded, size: 54, color: Color(0xFF087E58))),
-              ),
-              const SizedBox(height: 16),
-              InkWell(
-                onTap: () => launchUrl(Uri.parse('https://sanchorebazaar.bg5.net/'), mode: LaunchMode.externalApplication),
-                child: const Text('SANCHORE BAZAAR',
-                    style: TextStyle(
-                      fontSize: 25,
-                      fontWeight: FontWeight.bold,
-                    )),
-              ),
-              const Text('आपके शहर का अपना बाज़ार', style: TextStyle(color: Colors.black54, fontSize: 14)),
-              const SizedBox(height: 30),
-              Align(alignment: Alignment.centerLeft, child: Text('Welcome back!', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800))),
-              const SizedBox(height: 5),
-              const Align(alignment: Alignment.centerLeft, child: Text('लॉगिन करके अपना बाज़ार देखें', style: TextStyle(color: Colors.black54))),
               const SizedBox(height: 18),
               AutofillGroup(
                 child: Column(children: [
@@ -1742,13 +1743,28 @@ class _CustomerRegistrationScreenState
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
                 child: Column(children: [
-                  CinematicLoginScene(),
-                  const SizedBox(height: 14),
-                  const Text('अपना ग्राहक खाता बनाएँ', textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 6),
-                  const Text('सांचोर बाज़ार से जुड़ें और अपने आसपास की दुकानों से खरीदारी करें।',
-                      textAlign: TextAlign.center, style: TextStyle(color: Colors.black54, height: 1.4)),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const CinematicLoginScene(compact: true),
+                      const SizedBox(width: 8),
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('SANCHORE BAZAAR',
+                                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF123B70))),
+                            SizedBox(height: 7),
+                            Text('अपना ग्राहक खाता बनाएँ',
+                                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                            SizedBox(height: 5),
+                            Text('सांचोर बाज़ार से जुड़ें और खरीदारी करें।',
+                                style: TextStyle(color: Colors.black54, height: 1.35, fontSize: 12)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 18),
                   AutofillGroup(child: Column(children: [
           TextField(
