@@ -133,7 +133,7 @@ class _CinematicBazaarPainter extends CustomPainter {
     final bob = math.sin(progress * math.pi * 2) * 3.2;
     canvas.save();
     canvas.translate(0, bob);
-    _drawBoy(canvas, w, h);
+    _drawBoy(canvas, w, h, progress);
     canvas.restore();
 
     // Brand logo at the top-left of the animated scene.
@@ -181,7 +181,7 @@ class _CinematicBazaarPainter extends CustomPainter {
     }
   }
 
-  void _drawBoy(Canvas canvas, double w, double h) {
+  void _drawBoy(Canvas canvas, double w, double h, double progress) {
     final scale = math.min(h / 225, w / 500);
     canvas.save();
     canvas.translate(w * .035, h * .06);
@@ -211,11 +211,17 @@ class _CinematicBazaarPainter extends CustomPainter {
     final stringPaint = Paint()..color = const Color(0xFFFFD58A)..strokeWidth = 2.2;
     canvas.drawLine(const Offset(67, 119), const Offset(71, 145), stringPaint);
     canvas.drawLine(const Offset(94, 119), const Offset(91, 145), stringPaint);
-    _drawText(canvas, 'S', const Offset(82, 145), size: 22,
+    final badge = RRect.fromRectAndRadius(
+        const Rect.fromLTWH(48, 137, 70, 43), const Radius.circular(9));
+    canvas.drawRRect(badge, Paint()..color = const Color(0xFF052D70).withValues(alpha: .72));
+    canvas.drawRRect(badge, Paint()
+      ..color = const Color(0xFF8DEBFF).withValues(alpha: .8)
+      ..style = PaintingStyle.stroke..strokeWidth = 1.2);
+    _drawText(canvas, 'S', const Offset(78, 138), size: 18,
         color: const Color(0xFFFFB02E), weight: FontWeight.w900);
-    _drawText(canvas, 'Sanchore', const Offset(55, 163), size: 8,
+    _drawText(canvas, 'Sanchore', const Offset(54, 157), size: 9,
         color: Colors.white, weight: FontWeight.w900);
-    _drawText(canvas, 'Bazaar', const Offset(66, 173), size: 8,
+    _drawText(canvas, 'Bazaar', const Offset(68, 167), size: 9,
         color: const Color(0xFFFFB02E), weight: FontWeight.w900);
 
     // Arms pointing toward the form.
@@ -233,7 +239,7 @@ class _CinematicBazaarPainter extends CustomPainter {
         const Rect.fromLTWH(106, 103, 65, 18), const Radius.circular(10)), sleeve);
     canvas.save();
     canvas.translate(150, 105);
-    canvas.rotate(-.22);
+    canvas.rotate(-.22 + math.sin(progress * math.pi * 2) * .09);
     canvas.drawRRect(RRect.fromRectAndRadius(
         const Rect.fromLTWH(0, 0, 45, 15), const Radius.circular(8)), skin);
     canvas.restore();
