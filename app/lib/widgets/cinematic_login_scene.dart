@@ -45,12 +45,36 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
         width: double.infinity,
         child: AnimatedBuilder(
           animation: _motion,
-          builder: (context, _) => CustomPaint(
-            painter: _CinematicBazaarPainter(
-              progress: _motion.value,
-              passwordActive: widget.passwordActive,
-              success: widget.success,
-            ),
+          builder: (context, _) => Stack(
+            clipBehavior: Clip.hardEdge,
+            children: [
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: _CinematicBazaarPainter(
+                    progress: _motion.value,
+                    passwordActive: widget.passwordActive,
+                    success: widget.success,
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                bottom: -4,
+                width: wide ? 235 : 175,
+                height: wide ? 310 : 225,
+                child: IgnorePointer(
+                  child: Transform.translate(
+                    offset: Offset(0, math.sin(_motion.value * math.pi * 2) * 3),
+                    child: Image.network(
+                      'https://raw.githubusercontent.com/kamlesh9828/sanchore-bazaar/main/mascot.PNG',
+                      fit: BoxFit.contain,
+                      alignment: Alignment.bottomLeft,
+                      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -129,12 +153,7 @@ class _CinematicBazaarPainter extends CustomPainter {
     _drawChip(canvas, Offset(w * .91, h * .20), '🏪', 23);
     _drawChip(canvas, Offset(w * .55, h * .31), '✦', 18);
 
-    // Cartoon shop ambassador, with subtle breathing motion.
-    final bob = math.sin(progress * math.pi * 2) * 3.2;
-    canvas.save();
-    canvas.translate(0, bob);
-    _drawBoy(canvas, w, h, progress);
-    canvas.restore();
+    // The branded transparent PNG mascot is layered above this animated scene.
 
     // Brand logo at the top-left of the animated scene.
     final brandBox = RRect.fromRectAndRadius(
