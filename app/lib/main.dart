@@ -699,7 +699,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: loading ? null : loginWithGoogle,
-                icon: const Icon(Icons.g_mobiledata, size: 28),
+                icon: const Text('G', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF4285F4))),
                 label: const Text('Google से जारी रखें'),
                 style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
               ),
