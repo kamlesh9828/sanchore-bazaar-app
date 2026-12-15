@@ -616,7 +616,13 @@ class _LoginScreenState extends State<LoginScreen> {
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
-          child: Column(
+          child: Card(
+            elevation: 12,
+            clipBehavior: Clip.antiAlias,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
+              child: Column(
             children: [
               CinematicLoginScene(
                 passwordActive: _passwordActive,
@@ -747,6 +753,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 label: const Text('बिना लॉगिन बाज़ार देखें'),
               ),
             ],
+              ),
+            ),
           ),
         ),
       ),
