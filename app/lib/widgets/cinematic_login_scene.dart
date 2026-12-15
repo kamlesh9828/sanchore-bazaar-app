@@ -42,18 +42,36 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
     final wide = MediaQuery.sizeOf(context).width >= 700;
     if (widget.compact) {
       return SizedBox(
-        width: 118,
-        height: 142,
+        width: 132,
+        height: 154,
         child: AnimatedBuilder(
           animation: _motion,
-          builder: (context, _) => Transform.translate(
-            offset: Offset(0, math.sin(_motion.value * math.pi * 2) * 3),
-            child: Image.network(
-              'https://raw.githubusercontent.com/kamlesh9828/sanchore-bazaar/main/mascot.PNG',
-              fit: BoxFit.contain,
-              alignment: Alignment.bottomCenter,
-              errorBuilder: (_, __, ___) => const Icon(Icons.storefront_rounded, size: 72, color: Color(0xFF087E58)),
-            ),
+          builder: (context, _) => Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned.fill(
+                child: Transform.translate(
+                  offset: Offset(0, math.sin(_motion.value * math.pi * 2) * 3),
+                  child: Image.network(
+                    'https://raw.githubusercontent.com/kamlesh9828/sanchore-bazaar/main/mascot.PNG',
+                    fit: BoxFit.contain,
+                    alignment: Alignment.bottomCenter,
+                    errorBuilder: (_, __, ___) => const Icon(Icons.storefront_rounded, size: 72, color: Color(0xFF087E58)),
+                  ),
+                ),
+              ),
+              Positioned(
+                right: -2,
+                top: 62,
+                child: Transform.rotate(
+                  angle: -.10 + math.sin(_motion.value * math.pi * 2) * .025,
+                  child: const CustomPaint(
+                    size: Size(76, 34),
+                    painter: _PointingArmPainter(),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       );
@@ -100,6 +118,57 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
       ),
     );
   }
+}
+
+
+/// Small foreground arm gesture that points from the mascot toward the form.
+class _PointingArmPainter extends CustomPainter {
+  const _PointingArmPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final sleeve = Paint()
+      ..shader = const LinearGradient(
+        colors: [Color(0xFF168CFF), Color(0xFF06469E)],
+      ).createShader(Offset.zero & size);
+    final skin = Paint()
+      ..shader = const LinearGradient(
+        colors: [Color(0xFFFFD7B8), Color(0xFFE39A78)],
+      ).createShader(Offset.zero & size);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(0, 12, 35, 17),
+        const Radius.circular(9),
+      ),
+      sleeve,
+    );
+    final hand = Path()
+      ..moveTo(29, 14)
+      ..lineTo(56, 14)
+      ..lineTo(66, 9)
+      ..quadraticBezierTo(72, 7, 73, 11)
+      ..quadraticBezierTo(74, 15, 68, 17)
+      ..lineTo(58, 22)
+      ..lineTo(43, 25)
+      ..lineTo(31, 25)
+      ..close();
+    canvas.drawPath(hand, skin);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(48, 21, 17, 8),
+        const Radius.circular(5),
+      ),
+      skin,
+    );
+    final outline = Paint()
+      ..color = const Color(0x66522D25)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = .8;
+    canvas.drawPath(hand, outline);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PointingArmPainter oldDelegate) => false;
 }
 
 class _CinematicBazaarPainter extends CustomPainter {
