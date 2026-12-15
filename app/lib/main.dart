@@ -384,7 +384,6 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _passwordActive = false;
   bool _showPassword = false;
   bool _loginSuccess = false;
-  bool _loginError = false;
   bool loading = false;
   String? emailError;
   String? passwordError;
@@ -409,7 +408,6 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() {
       emailError = null;
       passwordError = null;
-      _loginError = false;
     });
     final enteredEmail = email.text.trim();
     if (enteredEmail.isEmpty) {
@@ -491,7 +489,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (e.code == 'invalid-email') {
         setState(() => emailError = 'ईमेल का फॉर्मेट सही नहीं है।');
       } else if (['user-not-found', 'wrong-password', 'invalid-credential'].contains(e.code)) {
-        setState(() { passwordError = 'ईमेल या पासवर्ड गलत है।'; _loginError = true; });
+        setState(() => passwordError = 'ईमेल या पासवर्ड गलत है।');
       } else if (e.code == 'too-many-requests') {
         message('बहुत बार कोशिश हुई है। कुछ देर बाद दोबारा प्रयास करें।');
       } else if (e.code == 'network-request-failed') {
@@ -623,7 +621,6 @@ class _LoginScreenState extends State<LoginScreen> {
               CinematicLoginScene(
                 passwordActive: _passwordActive,
                 success: _loginSuccess,
-                error: _loginError,
               ),
               const SizedBox(height: 16),
               Container(
@@ -670,7 +667,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     autofillHints: const [],
                     textInputAction: TextInputAction.done,
                     onSubmitted: (_) => loading ? null : login(),
-                    onChanged: (_) { if (passwordError != null || _loginError) setState(() { passwordError = null; _loginError = false; }); },
+                    onChanged: (_) { if (passwordError != null) setState(() => passwordError = null); },
                     decoration: InputDecoration(
                       labelText: 'पासवर्ड',
                       errorText: passwordError,
