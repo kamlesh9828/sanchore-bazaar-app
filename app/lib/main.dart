@@ -1764,7 +1764,7 @@ class _CustomerRegistrationScreenState
                     children: [
                       const CinematicLoginScene(compact: true),
                       const SizedBox(width: 8),
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
