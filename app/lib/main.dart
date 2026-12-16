@@ -645,7 +645,25 @@ class _LoginScreenState extends State<LoginScreen> {
                 icon: const Icon(Icons.language, size: 18),
                 label: Text(_english ? 'English  |  हिन्दी' : 'हिन्दी  |  English'),
               )),
-              const CinematicLoginScene(),
+              Container(
+                height: 250,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: const Color(0xFF55BDE8), width: 1.1),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xE9112731), Color(0xF2071118)],
+                  ),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0x2638BDF8), blurRadius: 28, spreadRadius: 1),
+                    BoxShadow(color: Color(0x55000000), blurRadius: 24, offset: Offset(0, 12)),
+                  ],
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: const CinematicLoginScene(),
+              ),
               const SizedBox(height: 8),
 Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -1787,7 +1805,25 @@ class _CustomerRegistrationScreenState
               ), child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
                 child: Column(children: [
-                  const CinematicLoginScene(),
+                  Container(
+                height: 250,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: const Color(0xFF55BDE8), width: 1.1),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xE9112731), Color(0xF2071118)],
+                  ),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0x2638BDF8), blurRadius: 28, spreadRadius: 1),
+                    BoxShadow(color: Color(0x55000000), blurRadius: 24, offset: Offset(0, 12)),
+                  ],
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: const CinematicLoginScene(),
+              ),
                   const SizedBox(height: 8),
 Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
