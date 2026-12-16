@@ -632,10 +632,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 icon: const Icon(Icons.language, size: 18),
                 label: Text(_english ? 'English  |  हिन्दी' : 'हिन्दी  |  English'),
               )),
-              Row(
+              const CinematicLoginScene(),
+              const SizedBox(height: 8),
+Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const CinematicLoginScene(compact: true),
+                  const SizedBox.shrink(),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(
@@ -1759,10 +1761,12 @@ class _CustomerRegistrationScreenState
               child: Theme(data: Theme.of(context).copyWith(brightness: Brightness.dark), child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
                 child: Column(children: [
-                  Row(
+                  const CinematicLoginScene(),
+                  const SizedBox(height: 8),
+Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      const CinematicLoginScene(compact: true),
+                      const SizedBox.shrink(),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Column(
