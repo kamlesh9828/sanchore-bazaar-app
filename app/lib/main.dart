@@ -1756,7 +1756,7 @@ class _CustomerRegistrationScreenState
               clipBehavior: Clip.antiAlias,
               color: const Color(0xFF17221F),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-              child: Padding(
+              child: Theme(data: Theme.of(context).copyWith(brightness: Brightness.dark), child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
                 child: Column(children: [
                   Row(
@@ -1846,6 +1846,7 @@ class _CustomerRegistrationScreenState
           ])),
                 ]),
               ),
+            ),
             ),
           ],
         ),
