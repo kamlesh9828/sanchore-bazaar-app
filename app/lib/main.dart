@@ -623,7 +623,7 @@ class _LoginScreenState extends State<LoginScreen> {
             clipBehavior: Clip.antiAlias,
             color: const Color(0xFF17221F),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-            child: Padding(
+            child: Theme(data: Theme.of(context).copyWith(brightness: Brightness.dark), child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
               child: Column(
             children: [
@@ -764,6 +764,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ],
               ),
             ),
+          ),
           ),
         ),
       ),
