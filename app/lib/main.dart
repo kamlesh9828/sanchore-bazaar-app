@@ -385,6 +385,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _showPassword = false;
   bool _loginSuccess = false;
   bool loading = false;
+  bool _english = false;
   String? emailError;
   String? passwordError;
 
@@ -613,17 +614,24 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFF0B1110),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Card(
             elevation: 12,
             clipBehavior: Clip.antiAlias,
+            color: const Color(0xFF17221F),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
               child: Column(
             children: [
+              Align(alignment: Alignment.centerRight, child: TextButton.icon(
+                onPressed: () => setState(() => _english = !_english),
+                icon: const Icon(Icons.language, size: 18),
+                label: Text(_english ? 'English  |  हिन्दी' : 'हिन्दी  |  English'),
+              )),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -642,9 +650,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         const Text('आपके शहर का अपना बाज़ार',
                             style: TextStyle(color: Colors.black54, fontSize: 12)),
                         const SizedBox(height: 12),
-                        Text('Welcome back!',
+                        Text(_english ? 'Welcome back!' : 'वापस आपका स्वागत है!',
                             style: Theme.of(context).textTheme.titleLarge),
-                        const Text('लॉगिन करके अपना बाज़ार देखें',
+                        Text(_english ? 'Sign in to explore your local market' : 'लॉगिन करके अपना बाज़ार देखें',
                             style: TextStyle(color: Colors.black54, fontSize: 12)),
                       ],
                     ),
@@ -661,7 +669,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     textInputAction: TextInputAction.next,
                     onChanged: (_) { if (emailError != null) setState(() => emailError = null); },
                     decoration: InputDecoration(
-                      labelText: 'ईमेल पता',
+                      labelText: _english ? 'Email address' : 'ईमेल पता',
                       errorText: emailError,
                       border: const OutlineInputBorder(),
                     ),
@@ -676,7 +684,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     onSubmitted: (_) => loading ? null : login(),
                     onChanged: (_) { if (passwordError != null) setState(() => passwordError = null); },
                     decoration: InputDecoration(
-                      labelText: 'पासवर्ड',
+                      labelText: _english ? 'Password' : 'पासवर्ड',
                       errorText: passwordError,
                       border: const OutlineInputBorder(),
                       suffixIcon: IconButton(
@@ -692,7 +700,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: loading ? null : forgotPassword,
-                  child: const Text('पासवर्ड भूल गए?'),
+                  child: Text(_english ? 'Forgot password?' : 'पासवर्ड भूल गए?'),
                 ),
               ),
               const SizedBox(height: 20),
@@ -700,14 +708,14 @@ class _LoginScreenState extends State<LoginScreen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: loading ? null : login,
-                  child: Text(loading ? 'कृपया प्रतीक्षा करें…' : 'लॉगिन करें'),
+                  child: Text(loading ? (_english ? 'Please wait…' : 'कृपया प्रतीक्षा करें…') : (_english ? 'Sign in' : 'लॉगिन करें')),
                 ),
               ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: loading ? null : loginWithGoogle,
                 icon: const Text('G', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF4285F4))),
-                label: const Text('Google से जारी रखें'),
+                label: Text(_english ? 'Continue with Google' : 'Google से जारी रखें'),
                 style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
               ),
               const SizedBox(height: 12),
@@ -725,7 +733,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         );
                       },
-                child: const Text('नए ग्राहक हैं? खाता बनाएँ'),
+                child: Text(_english ? 'New customer? Create account' : 'नए ग्राहक हैं? खाता बनाएँ'),
               ),
               TextButton(
                 onPressed: loading
@@ -735,7 +743,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         MaterialPageRoute(
                             builder: (_) => const StaffRegistrationScreen(
                                 role: 'shopkeeper'))),
-                child: const Text('दुकानदार पंजीकरण'),
+                child: Text(_english ? 'Shopkeeper registration' : 'दुकानदार पंजीकरण'),
               ),
               TextButton(
                 onPressed: loading
@@ -745,13 +753,13 @@ class _LoginScreenState extends State<LoginScreen> {
                         MaterialPageRoute(
                             builder: (_) => const StaffRegistrationScreen(
                                 role: 'delivery'))),
-                child: const Text('डिलीवरी पार्टनर पंजीकरण'),
+                child: Text(_english ? 'Delivery partner registration' : 'डिलीवरी पार्टनर पंजीकरण'),
               ),
               const Divider(height: 22),
               OutlinedButton.icon(
                 onPressed: loading ? null : () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerHome(guestMode: true))),
                 icon: const Icon(Icons.storefront_outlined),
-                label: const Text('बिना लॉगिन बाज़ार देखें'),
+                label: Text(_english ? 'Continue as guest' : 'बिना लॉगिन बाज़ार देखें'),
               ),
             ],
               ),
@@ -1570,6 +1578,7 @@ class _CustomerRegistrationScreenState
   final confirmPassword = TextEditingController();
 
   bool busy = false;
+  bool _english = false;
   String? nameError;
   String? phoneError;
   String? emailError;
@@ -1732,13 +1741,19 @@ class _CustomerRegistrationScreenState
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('ग्राहक पंजीकरण')),
+        appBar: AppBar(title: Text(_english ? 'Customer Sign Up' : 'ग्राहक पंजीकरण'), backgroundColor: const Color(0xFF111B18), foregroundColor: Colors.white),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
           children: [
+            Align(alignment: Alignment.centerRight, child: TextButton.icon(
+              onPressed: () => setState(() => _english = !_english),
+              icon: const Icon(Icons.language, size: 18),
+              label: Text(_english ? 'English  |  हिन्दी' : 'हिन्दी  |  English'),
+            )),
             Card(
               elevation: 12,
               clipBehavior: Clip.antiAlias,
+              color: const Color(0xFF17221F),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
@@ -1755,7 +1770,7 @@ class _CustomerRegistrationScreenState
                             Text('SANCHORE BAZAAR',
                                 style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF123B70))),
                             SizedBox(height: 7),
-                            Text('अपना ग्राहक खाता बनाएँ',
+                            Text(_english ? 'Create your customer account' : 'अपना ग्राहक खाता बनाएँ',
                                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                             SizedBox(height: 5),
                             Text('सांचोर बाज़ार से जुड़ें और खरीदारी करें।',
@@ -1772,14 +1787,14 @@ class _CustomerRegistrationScreenState
               onChanged: (_) { if (nameError != null) setState(() => nameError = null); },
               textCapitalization: TextCapitalization.words,
               decoration: InputDecoration(
-                  labelText: 'पूरा नाम', errorText: nameError, border: const OutlineInputBorder())),
+                  labelText: _english ? 'Full name' : 'पूरा नाम', errorText: nameError, border: const OutlineInputBorder())),
           const SizedBox(height: 12),
           TextField(
               controller: phone,
               onChanged: (_) { if (phoneError != null) setState(() => phoneError = null); },
               keyboardType: TextInputType.phone,
               decoration: InputDecoration(
-                  labelText: 'मोबाइल नंबर', errorText: phoneError, border: const OutlineInputBorder())),
+                  labelText: _english ? 'Mobile number' : 'मोबाइल नंबर', errorText: phoneError, border: const OutlineInputBorder())),
           const SizedBox(height: 12),
           TextField(
               controller: email,
@@ -1787,7 +1802,7 @@ class _CustomerRegistrationScreenState
               keyboardType: TextInputType.emailAddress,
               autofillHints: const [],
               decoration: InputDecoration(
-                  labelText: 'ईमेल पता', errorText: emailError, border: const OutlineInputBorder())),
+                  labelText: _english ? 'Email address' : 'ईमेल पता', errorText: emailError, border: const OutlineInputBorder())),
           RegistrationOtpSection(email: email.text),
           const SizedBox(height: 12),
           TextField(
@@ -1796,7 +1811,7 @@ class _CustomerRegistrationScreenState
               obscureText: hidePassword,
               autofillHints: const [],
               decoration: InputDecoration(
-                  labelText: 'पासवर्ड (कम से कम 6 अक्षर)',
+                  labelText: _english ? 'Password (at least 6 characters)' : 'पासवर्ड (कम से कम 6 अक्षर)',
                   errorText: passwordError,
                   border: const OutlineInputBorder(),
                   suffixIcon: IconButton(
@@ -1812,7 +1827,7 @@ class _CustomerRegistrationScreenState
               obscureText: hideConfirmPassword,
               autofillHints: const [],
               decoration: InputDecoration(
-                  labelText: 'पासवर्ड दोबारा भरें',
+                  labelText: _english ? 'Confirm password' : 'पासवर्ड दोबारा भरें',
                   errorText: confirmPasswordError,
                   border: const OutlineInputBorder(),
                   suffixIcon: IconButton(
