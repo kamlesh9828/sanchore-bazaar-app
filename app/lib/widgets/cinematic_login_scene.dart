@@ -24,6 +24,15 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
   bool _lampOn = false;
   int _toneIndex = 0;
   double _pullDistance = 0;
+  bool _dragStartedOnCord = false;
+
+  bool _isCordEnd(Offset point, Size size) {
+    final scale = math.min(size.width / 220, size.height / 285);
+    final left = (size.width - 220 * scale) / 2;
+    final top = (size.height - 285 * scale) / 2;
+    final end = Offset(left + 150 * scale, top + 138 * scale);
+    return (point - end).distance <= 25 * scale + 8;
+  }
   static const _tones = [Color(0xFFE8C27B), Color(0xFF65D7FF), Color(0xFFB99AFF), Color(0xFF80E0AD), Color(0xFFFF9FC7)];
 
   @override
@@ -43,12 +52,22 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
     final size = widget.compact ? const Size(118, 142) : const Size(double.infinity, 230);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => setState(() => _toneIndex = (_toneIndex + 1) % _tones.length),
-      onVerticalDragStart: (_) => _pullDistance = 0,
-      onVerticalDragUpdate: (details) => _pullDistance += details.delta.dy,
-      onVerticalDragEnd: (_) {
-        if (_pullDistance > 18) setState(() => _lampOn = !_lampOn);
+      onTapUp: (details) {
+        if (_isCordEnd(details.localPosition, size)) {
+          setState(() => _toneIndex = (_toneIndex + 1) % _tones.length);
+        }
+      },
+      onVerticalDragStart: (details) {
         _pullDistance = 0;
+        _dragStartedOnCord = _isCordEnd(details.localPosition, size);
+      },
+      onVerticalDragUpdate: (details) {
+        if (_dragStartedOnCord) _pullDistance += details.delta.dy;
+      },
+      onVerticalDragEnd: (_) {
+        if (_dragStartedOnCord && _pullDistance > 18) setState(() => _lampOn = !_lampOn);
+        _pullDistance = 0;
+        _dragStartedOnCord = false;
       },
       child: SizedBox(
       width: size.width,
