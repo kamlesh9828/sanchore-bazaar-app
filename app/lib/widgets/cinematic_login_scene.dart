@@ -21,6 +21,10 @@ class CinematicLoginScene extends StatefulWidget {
 class _CinematicLoginSceneState extends State<CinematicLoginScene>
     with SingleTickerProviderStateMixin {
   late final AnimationController _motion;
+  bool _lampOn = false;
+  int _toneIndex = 0;
+  double? _pullStartY;
+  static const _tones = [Color(0xFFE8C27B), Color(0xFF65D7FF), Color(0xFFB99AFF), Color(0xFF80E0AD), Color(0xFFFF9FC7)];
 
   @override
   void initState() {
@@ -37,7 +41,16 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
   @override
   Widget build(BuildContext context) {
     final size = widget.compact ? const Size(118, 142) : const Size(double.infinity, 230);
-    return SizedBox(
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => setState(() => _toneIndex = (_toneIndex + 1) % _tones.length),
+      onVerticalDragStart: (details) => _pullStartY = details.localPosition.dy,
+      onVerticalDragEnd: (details) {
+        final velocity = details.primaryVelocity ?? 0;
+        if (velocity.abs() > 35) setState(() => _lampOn = !_lampOn);
+        _pullStartY = null;
+      },
+      child: SizedBox(
       width: size.width,
       height: size.height,
       child: AnimatedBuilder(
@@ -47,10 +60,12 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
             progress: _motion.value,
             passwordActive: widget.passwordActive,
             success: widget.success,
+            lampOn: _lampOn,
+            lampColor: _tones[_toneIndex],
           ),
         ),
       ),
-    );
+    ));
   }
 }
 
@@ -58,14 +73,16 @@ class _DeskLampPainter extends CustomPainter {
   final double progress;
   final bool passwordActive;
   final bool success;
-  const _DeskLampPainter({required this.progress, required this.passwordActive, required this.success});
+  final bool lampOn;
+  final Color lampColor;
+  const _DeskLampPainter({required this.progress, required this.passwordActive, required this.success, required this.lampOn, required this.lampColor});
 
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
     final bounds = Offset.zero & size;
     final phase = math.sin(progress * math.pi * 2);
-    final warm = Color.lerp(const Color(0xFFB7833C), const Color(0xFFE8C27B), (phase + 1) / 2)!;
+    final warm = lampColor;
     canvas.drawRect(bounds, Paint()..shader = const RadialGradient(
       center: Alignment(-.25, -.15),
       radius: 1.15,
@@ -77,7 +94,8 @@ class _DeskLampPainter extends CustomPainter {
     canvas.translate((w - 220 * lampScale) / 2, (h - 285 * lampScale) / 2 + phase * 2);
     canvas.scale(lampScale);
 
-    // Warm moving pool of light from the shade.
+    // Light only appears after the cord is pulled.
+    if (lampOn) {
     final halo = Rect.fromCircle(center: const Offset(122, 102), radius: 120);
     canvas.drawCircle(const Offset(122, 102), 120, Paint()
       ..shader = RadialGradient(colors: [warm.withValues(alpha: .24 + (phase + 1) * .06), warm.withValues(alpha: .05), Colors.transparent])
@@ -88,6 +106,7 @@ class _DeskLampPainter extends CustomPainter {
       begin: Alignment.topCenter, end: Alignment.bottomCenter,
       colors: [warm.withValues(alpha: .16), warm.withValues(alpha: .015), Colors.transparent],
     ).createShader(const Rect.fromLTWH(18, 70, 200, 168)));
+    }
 
     // Lamp shade.
     final shade = Path()
@@ -99,6 +118,10 @@ class _DeskLampPainter extends CustomPainter {
       colors: [Color(0xFF626763), Color(0xFF242C2A), Color(0xFF101716)],
     ).createShader(const Rect.fromLTWH(63, 18, 100, 64)));
     canvas.drawPath(shade, Paint()..color = warm.withValues(alpha: .72)..style = PaintingStyle.stroke..strokeWidth = 2);
+    // Hanging pull cord and its small weighted end.
+    canvas.drawLine(const Offset(150, 65), const Offset(150, 133), Paint()..color = const Color(0xFFD8C18D)..strokeWidth = 1.7);
+    canvas.drawCircle(const Offset(150, 138), 5.5, Paint()..shader = const LinearGradient(colors: [Color(0xFF775629), Color(0xFFF2D18A), Color(0xFF76552A)]).createShader(const Rect.fromLTWH(144, 132, 12, 12)));
+    if (lampOn) canvas.drawCircle(const Offset(150, 138), 9, Paint()..color = lampColor.withValues(alpha: .45)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8));
     canvas.drawLine(const Offset(75, 64), const Offset(152, 64), Paint()..color = warm..strokeWidth = 3..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6));
 
     // Hinged arm and stand.
@@ -123,5 +146,5 @@ class _DeskLampPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _DeskLampPainter old) =>
-      old.progress != progress || old.passwordActive != passwordActive || old.success != success;
+      old.progress != progress || old.passwordActive != passwordActive || old.success != success || old.lampOn != lampOn || old.lampColor != lampColor;
 }
