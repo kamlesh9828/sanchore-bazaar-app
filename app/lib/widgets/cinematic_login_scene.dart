@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 /// Animated desk lamp scene inspired by the supplied login animation video.
 /// No character image is used. Authentication logic stays in the calling screens.
@@ -53,13 +54,15 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTapUp: (details) {
-        if (_isCordEnd(details.localPosition, size)) {
+        final actualSize = (context.findRenderObject() as RenderBox?)?.size ?? size;
+        if (_isCordEnd(details.localPosition, actualSize)) {
           setState(() => _toneIndex = (_toneIndex + 1) % _tones.length);
         }
       },
       onVerticalDragStart: (details) {
         _pullDistance = 0;
-        _dragStartedOnCord = _isCordEnd(details.localPosition, size);
+        final actualSize = (context.findRenderObject() as RenderBox?)?.size ?? size;
+        _dragStartedOnCord = _isCordEnd(details.localPosition, actualSize);
       },
       onVerticalDragUpdate: (details) {
         if (_dragStartedOnCord) _pullDistance += details.delta.dy;
