@@ -619,11 +619,24 @@ class _LoginScreenState extends State<LoginScreen> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Card(
-            elevation: 12,
+            elevation: 24,
             clipBehavior: Clip.antiAlias,
-            color: const Color(0xFF17221F),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-            child: Theme(data: Theme.of(context).copyWith(brightness: Brightness.dark), child: Padding(
+            color: const Color(0xE910202B),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: const BorderSide(color: Color(0xFF55BDE8), width: 1.1)),
+            child: Theme(data: Theme.of(context).copyWith(
+                brightness: Brightness.dark,
+                colorScheme: const ColorScheme.dark(primary: Color(0xFF65D7FF), secondary: Color(0xFFB99AFF), surface: Color(0xFF10202B)),
+                inputDecorationTheme: InputDecorationTheme(
+                  filled: true,
+                  fillColor: const Color(0xFF102630),
+                  labelStyle: const TextStyle(color: Color(0xFFB9D7E4)),
+                  hintStyle: const TextStyle(color: Color(0xFF7895A3)),
+                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFF456879))),
+                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFF65D7FF), width: 1.6)),
+                  errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFFFF7777))),
+                  focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFFFF7777), width: 1.6)),
+                ),
+              ), child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
               child: Column(
             children: [
@@ -646,16 +659,16 @@ Row(
                         InkWell(
                           onTap: () => launchUrl(Uri.parse('https://sanchorebazaar.bg5.net/'), mode: LaunchMode.externalApplication),
                           child: const Text('SANCHORE BAZAAR',
-                              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF123B70))),
+                              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF9DDFFF))),
                         ),
                         const SizedBox(height: 5),
                         const Text('आपके शहर का अपना बाज़ार',
-                            style: TextStyle(color: Colors.black54, fontSize: 12)),
+                            style: TextStyle(color: Color(0xFFAAC3CF), fontSize: 12)),
                         const SizedBox(height: 12),
                         Text(_english ? 'Welcome back!' : 'वापस आपका स्वागत है!',
                             style: Theme.of(context).textTheme.titleLarge),
                         Text(_english ? 'Sign in to explore your local market' : 'लॉगिन करके अपना बाज़ार देखें',
-                            style: TextStyle(color: Colors.black54, fontSize: 12)),
+                            style: TextStyle(color: Color(0xFFAAC3CF), fontSize: 12)),
                       ],
                     ),
                   ),
@@ -1754,11 +1767,24 @@ class _CustomerRegistrationScreenState
               label: Text(_english ? 'English  |  हिन्दी' : 'हिन्दी  |  English'),
             )),
             Card(
-              elevation: 12,
+              elevation: 24,
               clipBehavior: Clip.antiAlias,
-              color: const Color(0xFF17221F),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-              child: Theme(data: Theme.of(context).copyWith(brightness: Brightness.dark), child: Padding(
+              color: const Color(0xE910202B),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: const BorderSide(color: Color(0xFF55BDE8), width: 1.1)),
+              child: Theme(data: Theme.of(context).copyWith(
+                brightness: Brightness.dark,
+                colorScheme: const ColorScheme.dark(primary: Color(0xFF65D7FF), secondary: Color(0xFFB99AFF), surface: Color(0xFF10202B)),
+                inputDecorationTheme: InputDecorationTheme(
+                  filled: true,
+                  fillColor: const Color(0xFF102630),
+                  labelStyle: const TextStyle(color: Color(0xFFB9D7E4)),
+                  hintStyle: const TextStyle(color: Color(0xFF7895A3)),
+                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFF456879))),
+                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFF65D7FF), width: 1.6)),
+                  errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFFFF7777))),
+                  focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFFFF7777), width: 1.6)),
+                ),
+              ), child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
                 child: Column(children: [
                   const CinematicLoginScene(),
@@ -1773,13 +1799,13 @@ Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text('SANCHORE BAZAAR',
-                                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF123B70))),
+                                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF9DDFFF))),
                             SizedBox(height: 7),
                             Text(_english ? 'Create your customer account' : 'अपना ग्राहक खाता बनाएँ',
                                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                             SizedBox(height: 5),
                             Text('सांचोर बाज़ार से जुड़ें और खरीदारी करें।',
-                                style: TextStyle(color: Colors.black54, height: 1.35, fontSize: 12)),
+                                style: TextStyle(color: Color(0xFFAAC3CF), height: 1.35, fontSize: 12)),
                           ],
                         ),
                       ),
