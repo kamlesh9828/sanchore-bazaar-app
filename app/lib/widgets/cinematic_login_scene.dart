@@ -23,7 +23,7 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
   late final AnimationController _motion;
   bool _lampOn = false;
   int _toneIndex = 0;
-  double? _pullStartY;
+  double _pullDistance = 0;
   static const _tones = [Color(0xFFE8C27B), Color(0xFF65D7FF), Color(0xFFB99AFF), Color(0xFF80E0AD), Color(0xFFFF9FC7)];
 
   @override
@@ -44,11 +44,11 @@ class _CinematicLoginSceneState extends State<CinematicLoginScene>
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () => setState(() => _toneIndex = (_toneIndex + 1) % _tones.length),
-      onVerticalDragStart: (details) => _pullStartY = details.localPosition.dy,
-      onVerticalDragEnd: (details) {
-        final velocity = details.primaryVelocity ?? 0;
-        if (velocity.abs() > 35) setState(() => _lampOn = !_lampOn);
-        _pullStartY = null;
+      onVerticalDragStart: (_) => _pullDistance = 0,
+      onVerticalDragUpdate: (details) => _pullDistance += details.delta.dy,
+      onVerticalDragEnd: (_) {
+        if (_pullDistance > 18) setState(() => _lampOn = !_lampOn);
+        _pullDistance = 0;
       },
       child: SizedBox(
       width: size.width,
