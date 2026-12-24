@@ -37,8 +37,6 @@ import 'widgets/add_product_dialog.dart';
 import 'widgets/registration_otp_section.dart';
 import 'widgets/cinematic_login_scene.dart';
 
-
-
 DateTime? _sanchoreDate(dynamic value) {
   if (value is Timestamp) return value.toDate();
   return DateTime.tryParse((value ?? '').toString());
@@ -194,96 +192,55 @@ class SanchoreBazaarApp extends StatelessWidget {
       title: 'सांचौर बाज़ार',
       theme: ThemeData(
         useMaterial3: true,
+        // Zomato Brand Theme
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF5B5FEF),
-          primary: const Color(0xFF5257D9),
+          seedColor: const Color(0xFFE23744),
+          primary: const Color(0xFFE23744),
           secondary: const Color(0xFFFFB547),
-          tertiary: const Color(0xFF16A6A1),
+          tertiary: const Color(0xFF087E58),
           surface: const Color(0xFFFFFFFF),
         ),
-        scaffoldBackgroundColor: const Color(0xFFF4F5FB),
+        scaffoldBackgroundColor: const Color(0xFFF8F9FA),
         textTheme: const TextTheme(
-          headlineSmall: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, color: Color(0xFF18213B), letterSpacing: -.4),
-          titleLarge: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF18213B)),
+          headlineSmall: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, color: Color(0xFF1C1C1C), letterSpacing: -.4),
+          titleLarge: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF1C1C1C)),
           titleMedium: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF26314D)),
-          bodyMedium: TextStyle(fontSize: 13, color: Color(0xFF66708A)),
+          bodyMedium: TextStyle(fontSize: 13, color: Color(0xFF696969)),
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF171C36),
+          backgroundColor: Color(0xFFE23744),
           foregroundColor: Colors.white,
           centerTitle: false,
-          elevation: 0,
+          elevation: 1,
           titleTextStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: .2),
         ),
         cardTheme: CardThemeData(
           color: Colors.white,
           elevation: 3,
-          shadowColor: Color(0x125257D9),
+          shadowColor: const Color(0x141C1C1C),
           margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22), side: const BorderSide(color: Color(0xFFE9EAF5))),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: const BorderSide(color: Color(0xFFE8E8E8))),
         ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: const Color(0xFFF8FAFC),
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: Color(0xFFE1E8F0))),
-          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: Color(0xFFE1E8F0))),
-          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: Color(0xFF5257D9), width: 2)),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Color(0xFFD1D5DB))),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Color(0xFFD1D5DB))),
+          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Color(0xFFE23744), width: 2)),
         ),
-        // Brand buttons: clear contrast, soft glow and a quick press-state transition.
         elevatedButtonTheme: ElevatedButtonThemeData(style: ButtonStyle(
           backgroundColor: MaterialStateProperty.resolveWith((states) {
             if (states.contains(MaterialState.disabled)) return const Color(0xFFB8C2CC);
-            if (states.contains(MaterialState.pressed)) return const Color(0xFF075E68);
-            if (states.contains(MaterialState.hovered)) return const Color(0xFF096F7A);
-            return const Color(0xFF087F8C);
+            if (states.contains(MaterialState.pressed)) return const Color(0xFFC82333);
+            return const Color(0xFFE23744);
           }),
           foregroundColor: MaterialStateProperty.all(Colors.white),
-          overlayColor: MaterialStateProperty.resolveWith((states) =>
-              states.contains(MaterialState.pressed) ? const Color(0x33FFFFFF) : const Color(0x14087F8C)),
-          elevation: MaterialStateProperty.resolveWith((states) =>
-              states.contains(MaterialState.pressed) ? 1 : 5),
-          shadowColor: MaterialStateProperty.all(const Color(0x55087F8C)),
-          animationDuration: const Duration(milliseconds: 180),
-          minimumSize: MaterialStateProperty.all(const Size(48, 52)),
+          elevation: MaterialStateProperty.all(3),
           padding: MaterialStateProperty.all(const EdgeInsets.symmetric(horizontal: 21, vertical: 14)),
-          shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(17))),
-          textStyle: MaterialStateProperty.all(const TextStyle(fontWeight: FontWeight.w900, letterSpacing: .3)),
+          shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))),
+          textStyle: MaterialStateProperty.all(const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5)),
         )),
-        outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(
-          foregroundColor: const Color(0xFF3442A5),
-          side: const BorderSide(color: Color(0xFFBFC7F5), width: 1.3),
-          minimumSize: const Size(46, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          overlayColor: const Color(0x1A5257D9),
-          animationDuration: const Duration(milliseconds: 180),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          textStyle: const TextStyle(fontWeight: FontWeight.w800),
-        )),
-        textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(
-          foregroundColor: const Color(0xFF3442A5),
-          overlayColor: const Color(0x1A5257D9),
-          animationDuration: const Duration(milliseconds: 160),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
-          textStyle: const TextStyle(fontWeight: FontWeight.w800),
-        )),
-        iconButtonTheme: IconButtonThemeData(style: IconButton.styleFrom(
-          foregroundColor: const Color(0xFF3442A5),
-          highlightColor: const Color(0x225257D9),
-          hoverColor: const Color(0x145257D9),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        )),
-        chipTheme: ChipThemeData(
-          backgroundColor: const Color(0xFFEFF2FF),
-          selectedColor: const Color(0xFFDDE4FF),
-          disabledColor: const Color(0xFFF0F2F5),
-          secondarySelectedColor: const Color(0xFFD9F4F0),
-          labelStyle: const TextStyle(color: Color(0xFF3442A5), fontWeight: FontWeight.w800),
-          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
-          side: const BorderSide(color: Color(0xFFE0E5F5)),
-        ),
-        snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating, backgroundColor: Color(0xFF101D32), contentTextStyle: TextStyle(color: Colors.white)),
       ),
       home: const AdMobLifecycle(child: SessionRestoreScreen()),
     );
@@ -333,8 +290,7 @@ class AdMobLifecycle extends StatefulWidget {
   State<AdMobLifecycle> createState() => _AdMobLifecycleState();
 }
 
-class _AdMobLifecycleState extends State<AdMobLifecycle>
-    with WidgetsBindingObserver {
+class _AdMobLifecycleState extends State<AdMobLifecycle> with WidgetsBindingObserver {
   bool _wentToBackground = false;
   DateTime? _lastAppOpenAdAt;
 
@@ -346,8 +302,7 @@ class _AdMobLifecycleState extends State<AdMobLifecycle>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused ||
-        state == AppLifecycleState.inactive) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
       _wentToBackground = true;
     } else if (state == AppLifecycleState.resumed && _wentToBackground) {
       _wentToBackground = false;
@@ -381,9 +336,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final email = TextEditingController();
   final password = TextEditingController();
   final FocusNode passwordFocusNode = FocusNode();
-  bool _passwordActive = false;
   bool _showPassword = false;
-  bool _loginSuccess = false;
   bool loading = false;
   bool _english = false;
   String? emailError;
@@ -393,16 +346,8 @@ class _LoginScreenState extends State<LoginScreen> {
   void initState() {
     super.initState();
     passwordFocusNode.addListener(() {
-      if (mounted) setState(() => _passwordActive = passwordFocusNode.hasFocus);
+      if (mounted) setState(() {});
     });
-  }
-
-  Future<void> _navigateWithWelcome(Widget page) async {
-    if (!mounted) return;
-    setState(() => _loginSuccess = true);
-    await Future<void>.delayed(const Duration(milliseconds: 950));
-    if (!mounted) return;
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => page));
   }
 
   Future<void> login() async {
@@ -484,7 +429,7 @@ class _LoginScreenState extends State<LoginScreen> {
       }
 
       TextInput.finishAutofillContext(shouldSave: false);
-      await _navigateWithWelcome(page);
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => page));
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       if (e.code == 'invalid-email') {
@@ -499,9 +444,7 @@ class _LoginScreenState extends State<LoginScreen> {
         message(e.message ?? 'लॉगिन नहीं हो पाया।');
       }
     } catch (e) {
-      if (mounted) {
-        message('त्रुटि: ${AppLabels.serverError(e)}');
-      }
+      if (mounted) message('त्रुटि: ${AppLabels.serverError(e)}');
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -511,8 +454,6 @@ class _LoginScreenState extends State<LoginScreen> {
     if (loading) return;
     setState(() => loading = true);
     try {
-      // If profile setup was cancelled earlier, resume the existing Google
-      // Firebase session instead of launching the Google picker a second time.
       final pendingGoogleUser = auth.currentUser;
       final hasPendingGoogleSession = pendingGoogleUser?.providerData
               .any((provider) => provider.providerId == 'google.com') ??
@@ -534,12 +475,14 @@ class _LoginScreenState extends State<LoginScreen> {
               TextField(controller: nameController, decoration: const InputDecoration(labelText: 'पूरा नाम')),
               TextField(controller: phoneController, keyboardType: TextInputType.phone, maxLength: 10, decoration: const InputDecoration(labelText: 'मोबाइल नंबर')),
             ]),
-            actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('बाद में')),
-              ElevatedButton(onPressed: () => Navigator.pop(ctx, [nameController.text.trim(), phoneController.text.trim()]), child: const Text('सेव करें'))],
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('बाद में')),
+              ElevatedButton(onPressed: () => Navigator.pop(ctx, [nameController.text.trim(), phoneController.text.trim()]), child: const Text('सेव करें'))
+            ],
           ),
         );
         nameController.dispose(); phoneController.dispose();
-        if (details == null) { return; }
+        if (details == null) return;
         await WorkerApi.post('/api/registerCustomerProfile', {
           'name': details[0], 'phone': details[1], 'email': user.email ?? '',
         });
@@ -556,7 +499,7 @@ class _LoginScreenState extends State<LoginScreen> {
           MaterialPageRoute(builder: (_) => const CustomerHome()),
           (route) => false,
         ));
-      await _navigateWithWelcome(page);
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => page));
     } on FirebaseAuthException catch (e) {
       if (mounted) message(e.message ?? 'लॉगिन नहीं हो पाया।');
     } catch (e) {
@@ -575,7 +518,6 @@ class _LoginScreenState extends State<LoginScreen> {
         content: TextField(
           controller: controller,
           keyboardType: TextInputType.emailAddress,
-          autofillHints: const [AutofillHints.email],
           decoration: const InputDecoration(labelText: 'रजिस्टर्ड ईमेल'),
         ),
         actions: [
@@ -602,9 +544,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
-    email.clear();
-    password.clear();
-    TextInput.finishAutofillContext(shouldSave: false);
     email.dispose();
     password.dispose();
     passwordFocusNode.dispose();
@@ -622,168 +561,92 @@ class _LoginScreenState extends State<LoginScreen> {
             elevation: 24,
             clipBehavior: Clip.antiAlias,
             color: const Color(0xF20B2025),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: const BorderSide(color: Color(0xFF9BC5AF), width: 1.0)),
-            child: Theme(data: Theme.of(context).copyWith(
-                brightness: Brightness.dark,
-                colorScheme: const ColorScheme.dark(primary: Color(0xFF65D7FF), secondary: Color(0xFFB99AFF), surface: Color(0xFF10202B)),
-                inputDecorationTheme: InputDecorationTheme(
-                  filled: true,
-                  fillColor: const Color(0xFF102630),
-                  labelStyle: const TextStyle(color: Color(0xFFB9D7E4)),
-                  hintStyle: const TextStyle(color: Color(0xFF7895A3)),
-                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFF456879))),
-                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFF65D7FF), width: 1.6)),
-                  errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFFFF7777))),
-                  focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFFFF7777), width: 1.6)),
-                ),
-              ), child: Padding(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: const BorderSide(color: Color(0xFFE23744), width: 1.2)),
+            child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
               child: Column(
-            children: [
-              Align(alignment: Alignment.centerRight, child: TextButton.icon(
-                onPressed: () => setState(() => _english = !_english),
-                icon: const Icon(Icons.language, size: 18),
-                label: Text(_english ? 'English  |  हिन्दी' : 'हिन्दी  |  English'),
-              )),
-              SizedBox(
-                height: 205,
-                width: double.infinity,
-                child: const CinematicLoginScene(),
-              ),
-              const SizedBox(height: 8),
-Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const SizedBox.shrink(),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        InkWell(
-                          onTap: () => launchUrl(Uri.parse('https://sanchorebazaar.bg5.net/'), mode: LaunchMode.externalApplication),
-                          child: const Text('SANCHORE BAZAAR',
-                              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF9DDFFF))),
-                        ),
-                        const SizedBox(height: 5),
-                        const Text('आपके शहर का अपना बाज़ार',
-                            style: TextStyle(color: Color(0xFFAAC3CF), fontSize: 12)),
-                        const SizedBox(height: 12),
-                        Text(_english ? 'Welcome back!' : 'वापस आपका स्वागत है!',
-                            style: Theme.of(context).textTheme.titleLarge),
-                        Text(_english ? 'Sign in to explore your local market' : 'लॉगिन करके अपना बाज़ार देखें',
-                            style: TextStyle(color: Color(0xFFAAC3CF), fontSize: 12)),
-                      ],
+                  Align(alignment: Alignment.centerRight, child: TextButton.icon(
+                    onPressed: () => setState(() => _english = !_english),
+                    icon: const Icon(Icons.language, size: 18, color: Colors.white70),
+                    label: Text(_english ? 'English | हिन्दी' : 'हिन्दी | English', style: const TextStyle(color: Colors.white70)),
+                  )),
+                  SizedBox(height: 195, width: double.infinity, child: const CinematicLoginScene()),
+                  const SizedBox(height: 8),
+                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    InkWell(
+                      onTap: () => launchUrl(Uri.parse('https://sanchorebazaar.bg5.net/'), mode: LaunchMode.externalApplication),
+                      child: const Text('SANCHORE BAZAAR', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFFE23744))),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 18),
-              AutofillGroup(
-                child: Column(children: [
+                    const SizedBox(height: 4),
+                    const Text('सांचोर का अपना 20-मिनट सुपरस्टोर', style: TextStyle(color: Color(0xFFAAC3CF), fontSize: 13)),
+                  ]),
+                  const SizedBox(height: 18),
                   TextField(
                     controller: email,
                     keyboardType: TextInputType.emailAddress,
-                    autofillHints: const [],
-                    textInputAction: TextInputAction.next,
-                    onChanged: (_) { if (emailError != null) setState(() => emailError = null); },
-                    decoration: InputDecoration(
-                      labelText: _english ? 'Email address' : 'ईमेल पता',
-                      errorText: emailError,
-                      border: const OutlineInputBorder(),
-                    ),
+                    style: const TextStyle(color: Colors.white),
+                    decoration: InputDecoration(labelText: _english ? 'Email address' : 'ईमेल पता', errorText: emailError),
                   ),
                   const SizedBox(height: 15),
                   TextField(
                     controller: password,
                     focusNode: passwordFocusNode,
                     obscureText: !_showPassword,
-                    autofillHints: const [],
-                    textInputAction: TextInputAction.done,
-                    onSubmitted: (_) => loading ? null : login(),
-                    onChanged: (_) { if (passwordError != null) setState(() => passwordError = null); },
+                    style: const TextStyle(color: Colors.white),
                     decoration: InputDecoration(
                       labelText: _english ? 'Password' : 'पासवर्ड',
                       errorText: passwordError,
-                      border: const OutlineInputBorder(),
                       suffixIcon: IconButton(
-                        tooltip: _showPassword ? 'पासवर्ड छिपाएँ' : 'पासवर्ड दिखाएँ',
                         onPressed: () => setState(() => _showPassword = !_showPassword),
-                        icon: Icon(_showPassword ? Icons.visibility_off : Icons.visibility),
+                        icon: Icon(_showPassword ? Icons.visibility_off : Icons.visibility, color: Colors.white70),
                       ),
                     ),
                   ),
-                ]),
-              ),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: loading ? null : forgotPassword,
-                  child: Text(_english ? 'Forgot password?' : 'पासवर्ड भूल गए?'),
-                ),
-              ),
-              const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: loading ? null : login,
-                  child: Text(loading ? (_english ? 'Please wait…' : 'कृपया प्रतीक्षा करें…') : (_english ? 'Sign in' : 'लॉगिन करें')),
-                ),
-              ),
-              const SizedBox(height: 12),
-              OutlinedButton.icon(
-                onPressed: loading ? null : loginWithGoogle,
-                icon: const Text('G', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF4285F4))),
-                label: Text(_english ? 'Continue with Google' : 'Google से जारी रखें'),
-                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-              ),
-              const SizedBox(height: 12),
-              TextButton(
-                onPressed: loading
-                    ? null
-                    : () {
-                        email.clear();
-                        password.clear();
-                        TextInput.finishAutofillContext(shouldSave: false);
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const CustomerRegistrationScreen(),
-                          ),
-                        );
-                      },
-                child: Text(_english ? 'New customer? Create account' : 'नए ग्राहक हैं? खाता बनाएँ'),
-              ),
-              TextButton(
-                onPressed: loading
-                    ? null
-                    : () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) => const StaffRegistrationScreen(
-                                role: 'shopkeeper'))),
-                child: Text(_english ? 'Shopkeeper registration' : 'दुकानदार पंजीकरण'),
-              ),
-              TextButton(
-                onPressed: loading
-                    ? null
-                    : () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) => const StaffRegistrationScreen(
-                                role: 'delivery'))),
-                child: Text(_english ? 'Delivery partner registration' : 'डिलीवरी पार्टनर पंजीकरण'),
-              ),
-              const Divider(height: 22),
-              OutlinedButton.icon(
-                onPressed: loading ? null : () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerHome(guestMode: true))),
-                icon: const Icon(Icons.storefront_outlined),
-                label: Text(_english ? 'Continue as guest' : 'बिना लॉगिन बाज़ार देखें'),
-              ),
-            ],
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: loading ? null : forgotPassword,
+                      child: Text(_english ? 'Forgot password?' : 'पासवर्ड भूल गए?', style: const TextStyle(color: Color(0xFFFFB547))),
+                    ),
+                  ),
+                  const SizedBox(height: 15),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: loading ? null : login,
+                      child: Text(loading ? 'कृपया प्रतीक्षा करें…' : (_english ? 'Sign in' : 'लॉगिन करें')),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: loading ? null : loginWithGoogle,
+                    icon: const Text('G', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF4285F4))),
+                    label: Text(_english ? 'Continue with Google' : 'Google से जारी रखें', style: const TextStyle(color: Colors.white)),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48), side: const BorderSide(color: Colors.white30)),
+                  ),
+                  const SizedBox(height: 12),
+                  TextButton(
+                    onPressed: loading ? null : () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerRegistrationScreen())),
+                    child: Text(_english ? 'New customer? Create account' : 'नए ग्राहक हैं? खाता बनाएँ', style: const TextStyle(color: Color(0xFFE23744))),
+                  ),
+                  TextButton(
+                    onPressed: loading ? null : () => Navigator.push(context, MaterialPageRoute(builder: (_) => const StaffRegistrationScreen(role: 'shopkeeper'))),
+                    child: Text(_english ? 'Shopkeeper registration' : 'दुकानदार पंजीकरण', style: const TextStyle(color: Colors.white70)),
+                  ),
+                  TextButton(
+                    onPressed: loading ? null : () => Navigator.push(context, MaterialPageRoute(builder: (_) => const StaffRegistrationScreen(role: 'delivery'))),
+                    child: Text(_english ? 'Delivery partner registration' : 'डिलीवरी पार्टनर पंजीकरण', style: const TextStyle(color: Colors.white70)),
+                  ),
+                  const Divider(color: Colors.white24),
+                  OutlinedButton.icon(
+                    onPressed: loading ? null : () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerHome(guestMode: true))),
+                    icon: const Icon(Icons.storefront_outlined, color: Colors.white),
+                    label: Text(_english ? 'Continue as guest' : 'बिना लॉगिन बाज़ार देखें', style: const TextStyle(color: Colors.white)),
+                  ),
+                ],
               ),
             ),
-          ),
           ),
         ),
       ),
@@ -791,135 +654,509 @@ Row(
   }
 }
 
-class CustomerHome extends StatelessWidget {
+class CustomerRegistrationScreen extends StatefulWidget {
+  const CustomerRegistrationScreen({super.key});
+
+  @override
+  State<CustomerRegistrationScreen> createState() => _CustomerRegistrationScreenState();
+}
+
+class _CustomerRegistrationScreenState extends State<CustomerRegistrationScreen> {
+  final name = TextEditingController();
+  final phone = TextEditingController();
+  final email = TextEditingController();
+  final password = TextEditingController();
+  final confirmPassword = TextEditingController();
+
+  bool busy = false;
+  String? nameError;
+  String? phoneError;
+  String? emailError;
+  String? passwordError;
+  String? confirmPasswordError;
+  bool hidePassword = true;
+  bool hideConfirmPassword = true;
+
+  Future<void> submit() async {
+    setState(() {
+      nameError = name.text.trim().length < 2 ? 'कम से कम 2 अक्षर का नाम डालें।' : null;
+      phoneError = !RegExp(r'^\d{10}$').hasMatch(phone.text.trim()) ? 'सही 10 अंकों का मोबाइल नंबर डालें।' : null;
+      emailError = !RegExp(r"^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+$", caseSensitive: false).hasMatch(email.text.trim()) ? 'सही ईमेल एड्रेस डालें।' : null;
+      passwordError = password.text.length < 6 ? 'पासवर्ड कम से कम 6 अक्षर का होना चाहिए।' : null;
+      confirmPasswordError = password.text != confirmPassword.text ? 'दोनों पासवर्ड मेल नहीं खाते।' : null;
+    });
+    if ([nameError, phoneError, emailError, passwordError, confirmPasswordError].any((e) => e != null)) return;
+
+    setState(() => busy = true);
+
+    try {
+      if (!RegistrationOtpSection.isVerified(email.text)) {
+        _msg('पहले ईमेल पर आया OTP Verify करें।');
+        return;
+      }
+      final credential = await AuthService().registerCustomer(
+        name: name.text,
+        phone: phone.text,
+        email: email.text,
+        password: password.text,
+      );
+      final createdUser = credential.user;
+      if (createdUser == null) {
+        throw Exception('अकाउंट बन गया, लेकिन Login Session नहीं मिला। कृपया लॉगिन करें।');
+      }
+      await createdUser.reload();
+      final profile = await db.collection('users').doc(createdUser.uid).get();
+      if (!profile.exists || profile.data()?['role'] != 'customer' || profile.data()?['active'] == false) {
+        await auth.signOut();
+        throw Exception('ग्राहक प्रोफाइल सत्यापित नहीं हो सकी। सहायता से संपर्क करें।');
+      }
+      TextInput.finishAutofillContext(shouldSave: false);
+      if (!mounted) return;
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => CustomerAccountScreen(onHome: () => Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (_) => const CustomerHome()),
+          (route) => false,
+        ))),
+        (route) => false,
+      );
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      if (e.code == 'email-already-in-use') {
+        setState(() => emailError = 'इस ईमेल से अकाउंट पहले से बना हुआ है।');
+      } else if (e.code == 'weak-password') {
+        setState(() => passwordError = 'पासवर्ड कमज़ोर है। कम से कम 6 अक्षर डालें।');
+      } else {
+        _msg(e.message ?? 'रजिस्ट्रेशन पूरा नहीं हुआ।');
+      }
+    } catch (e) {
+      if (mounted) _msg('पंजीकरण में समस्या: $e');
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  void _msg(String value) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(value)));
+
+  @override
+  void dispose() {
+    name.dispose();
+    phone.dispose();
+    email.dispose();
+    password.dispose();
+    confirmPassword.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('ग्राहक पंजीकरण')),
+    body: ListView(
+      padding: const EdgeInsets.all(18),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(children: [
+              TextField(controller: name, decoration: InputDecoration(labelText: 'पूरा नाम *', errorText: nameError)),
+              const SizedBox(height: 12),
+              TextField(controller: phone, keyboardType: TextInputType.phone, maxLength: 10, decoration: InputDecoration(labelText: 'मोबाइल नंबर *', errorText: phoneError)),
+              const SizedBox(height: 8),
+              TextField(controller: email, keyboardType: TextInputType.emailAddress, decoration: InputDecoration(labelText: 'ईमेल पता *', errorText: emailError)),
+              RegistrationOtpSection(email: email.text),
+              const SizedBox(height: 12),
+              TextField(
+                controller: password,
+                obscureText: hidePassword,
+                decoration: InputDecoration(
+                  labelText: 'पासवर्ड (कम से कम 6 अक्षर) *',
+                  errorText: passwordError,
+                  suffixIcon: IconButton(icon: Icon(hidePassword ? Icons.visibility_off : Icons.visibility), onPressed: () => setState(() => hidePassword = !hidePassword)),
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: confirmPassword,
+                obscureText: hideConfirmPassword,
+                decoration: InputDecoration(
+                  labelText: 'पासवर्ड दोबारा लिखें *',
+                  errorText: confirmPasswordError,
+                  suffixIcon: IconButton(icon: Icon(hideConfirmPassword ? Icons.visibility_off : Icons.visibility), onPressed: () => setState(() => hideConfirmPassword = !hideConfirmPassword)),
+                ),
+              ),
+              const SizedBox(height: 18),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(onPressed: busy ? null : submit, child: Text(busy ? 'खाता बनाया जा रहा है…' : 'खाता बनाएँ →')),
+              ),
+            ]),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class StaffRegistrationScreen extends StatefulWidget {
+  final String role;
+  const StaffRegistrationScreen({super.key, required this.role});
+
+  @override
+  State<StaffRegistrationScreen> createState() => _StaffRegistrationScreenState();
+}
+
+class _StaffRegistrationScreenState extends State<StaffRegistrationScreen> {
+  final name = TextEditingController();
+  final phone = TextEditingController();
+  final email = TextEditingController();
+  final password = TextEditingController();
+  final confirmPassword = TextEditingController();
+
+  bool saving = false;
+  String? nameError;
+  String? phoneError;
+  String? emailError;
+  String? passwordError;
+  String? confirmPasswordError;
+  bool hidePassword = true;
+  bool hideConfirmPassword = true;
+
+  Future<void> submit() async {
+    setState(() {
+      nameError = name.text.trim().length < 2 ? 'कम से कम 2 अक्षर का नाम डालें।' : null;
+      phoneError = !RegExp(r'^\d{10}$').hasMatch(phone.text.trim()) ? 'सही 10 अंकों का मोबाइल नंबर डालें।' : null;
+      emailError = !RegExp(r"^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+$", caseSensitive: false).hasMatch(email.text.trim()) ? 'सही ईमेल एड्रेस डालें।' : null;
+      passwordError = password.text.length < 6 ? 'पासवर्ड कम से कम 6 अक्षर का होना चाहिए।' : null;
+      confirmPasswordError = password.text != confirmPassword.text ? 'दोनों पासवर्ड मेल नहीं खाते।' : null;
+    });
+    if ([nameError, phoneError, emailError, passwordError, confirmPasswordError].any((e) => e != null)) return;
+
+    setState(() => saving = true);
+
+    try {
+      if (!RegistrationOtpSection.isVerified(email.text)) {
+        _msg('पहले ईमेल पर आया OTP Verify करें।');
+        return;
+      }
+      final service = AuthService();
+      if (widget.role == 'shopkeeper') {
+        await service.registerShopkeeper(name: name.text, phone: phone.text, email: email.text, password: password.text);
+      } else {
+        await service.registerDelivery(name: name.text, phone: phone.text, email: email.text, password: password.text);
+      }
+
+      await auth.signOut();
+      if (!mounted) return;
+      _msg('आवेदन जमा हो गया है। प्रशासनिक मंज़ूरी के बाद खाता चालू होगा।');
+      Navigator.pop(context);
+    } catch (e) {
+      if (mounted) _msg('पंजीकरण में समस्या: $e');
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
+  void _msg(String value) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(value)));
+
+  @override
+  void dispose() {
+    name.dispose();
+    phone.dispose();
+    email.dispose();
+    password.dispose();
+    confirmPassword.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(widget.role == 'shopkeeper' ? 'दुकानदार पंजीकरण' : 'डिलीवरी पार्टनर पंजीकरण')),
+    body: ListView(
+      padding: const EdgeInsets.all(18),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(children: [
+              TextField(controller: name, decoration: InputDecoration(labelText: 'पूरा नाम *', errorText: nameError)),
+              const SizedBox(height: 12),
+              TextField(controller: phone, keyboardType: TextInputType.phone, maxLength: 10, decoration: InputDecoration(labelText: 'मोबाइल नंबर *', errorText: phoneError)),
+              const SizedBox(height: 8),
+              TextField(controller: email, keyboardType: TextInputType.emailAddress, decoration: InputDecoration(labelText: 'ईमेल पता *', errorText: emailError)),
+              RegistrationOtpSection(email: email.text),
+              const SizedBox(height: 12),
+              TextField(
+                controller: password,
+                obscureText: hidePassword,
+                decoration: InputDecoration(
+                  labelText: 'पासवर्ड *',
+                  errorText: passwordError,
+                  suffixIcon: IconButton(icon: Icon(hidePassword ? Icons.visibility_off : Icons.visibility), onPressed: () => setState(() => hidePassword = !hidePassword)),
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: confirmPassword,
+                obscureText: hideConfirmPassword,
+                decoration: InputDecoration(
+                  labelText: 'पासवर्ड दोबारा लिखें *',
+                  errorText: confirmPasswordError,
+                  suffixIcon: IconButton(icon: Icon(hideConfirmPassword ? Icons.visibility_off : Icons.visibility), onPressed: () => setState(() => hideConfirmPassword = !hideConfirmPassword)),
+                ),
+              ),
+              const SizedBox(height: 18),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(onPressed: saving ? null : submit, child: Text(saving ? 'आवेदन जमा हो रहा है…' : 'आवेदन जमा करें →')),
+              ),
+            ]),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+// =========================================================================
+// भाग 2 (PART 2 OF 5) - इसे भाग 1 के ठीक नीचे जोड़ें
+// =========================================================================
+
+class CustomerHome extends StatefulWidget {
   final bool guestMode;
   const CustomerHome({super.key, this.guestMode = false});
+
+  @override
+  State<CustomerHome> createState() => _CustomerHomeState();
+}
+
+class _CustomerHomeState extends State<CustomerHome> {
+  String selectedFilter = 'all'; // all, express, bestseller, rating
+  String searchQuery = '';
+  final searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: InkWell(
-          onTap: () => launchUrl(Uri.parse('https://sanchorebazaar.bg5.net/'), mode: LaunchMode.externalApplication),
-          child: const Text('सांचौर बाज़ार'),
-        ),
-        actions: guestMode ? [
+        title: const Row(children: [
+          Text('🛍️ ', style: TextStyle(fontSize: 22)),
+          Text('Sanchore Bazaar', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: -0.5)),
+        ]),
+        actions: widget.guestMode ? [
           TextButton.icon(
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())),
-            icon: const Icon(Icons.login), label: const Text('लॉगिन'),
+            icon: const Icon(Icons.login, color: Colors.white),
+            label: const Text('लॉगिन', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
           ),
         ] : [
-          IconButton(tooltip: 'मेरा वॉलेट', icon: const Icon(Icons.account_balance_wallet_outlined), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerWalletScreen()))),
-          IconButton(tooltip: 'मेरा कार्ट', icon: const Icon(Icons.shopping_cart_outlined), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CartCheckoutScreen()))),
-          IconButton(tooltip: 'मेरे ऑर्डर', icon: const Icon(Icons.receipt_long), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerOrdersScreen()))),
-          IconButton(tooltip: 'सहायता और संपर्क', icon: const Icon(Icons.support_agent), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerSupportScreen()))),
-          IconButton(tooltip: 'मेरा खाता', icon: const Icon(Icons.person_outline), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CustomerAccountScreen(onHome: () => Navigator.of(context).pop())))),
-          IconButton(tooltip: 'लॉगआउट', onPressed: () async {
-            try {
-              await auth.signOut();
-              if (!context.mounted) return;
-              Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => const LoginScreen()), (_) => false);
-            } catch (e) {
-              if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('लॉगआउट नहीं हो सका: ${AppLabels.serverError(e)}')));
-            }
-          }, icon: const Icon(Icons.logout)),
+          IconButton(
+            tooltip: 'मेरा कार्ट',
+            icon: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+              stream: CartService().getCart(),
+              builder: (context, snap) {
+                final count = snap.data?.docs.fold<int>(0, (sum, d) => sum + ((d.data()['quantity'] as num?)?.toInt() ?? 1)) ?? 0;
+                return Badge(
+                  isLabelVisible: count > 0,
+                  label: Text('$count'),
+                  backgroundColor: Colors.white,
+                  textColor: const Color(0xFFE23744),
+                  child: const Icon(Icons.shopping_cart_outlined),
+                );
+              },
+            ),
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CartCheckoutScreen())),
+          ),
+          IconButton(
+            tooltip: 'मेरे ऑर्डर',
+            icon: const Icon(Icons.receipt_long),
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerOrdersScreen())),
+          ),
+          IconButton(
+            tooltip: 'मेरी प्रोफ़ाइल',
+            icon: const Icon(Icons.person_outline),
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CustomerAccountScreen(onHome: () => Navigator.of(context).pop()))),
+          ),
+          IconButton(
+            tooltip: 'लॉगआउट',
+            icon: const Icon(Icons.logout),
+            onPressed: () async {
+              try {
+                await auth.signOut();
+                if (!context.mounted) return;
+                Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => const LoginScreen()), (_) => false);
+              } catch (e) {
+                if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('लॉगआउट नहीं हो सका: ${AppLabels.serverError(e)}')));
+              }
+            },
+          ),
         ],
       ),
-      body: StreamBuilder<QuerySnapshot>(
-        stream: db
-            .collection('shops')
-            .where('approved', isEqualTo: true)
-            .where('active', isEqualTo: true)
-            .snapshots(),
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return const Center(child: Text('जानकारी लोड नहीं हो सकी।'));
-          }
-          if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          final shops = snapshot.data!.docs.toList()..sort((a, b) {
-            bool proActive(QueryDocumentSnapshot doc) {
-              final d = doc.data() as Map<String, dynamic>;
-              final until = _sanchoreDate(d['proUntil']);
-              return d['proStatus'] == 'active' && until != null && until.isAfter(DateTime.now());
-            }
-            return (proActive(b) ? 1 : 0).compareTo(proActive(a) ? 1 : 0);
-          });
-
-          if (shops.isEmpty) {
-            return Column(
-              children: [
-                if (!guestMode) ActiveAdBanners(
-                  onOpenShop: (shopId, shopName) {
-                    if (shopId.isEmpty) return;
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => ShopProductsScreen(
-                          shopId: shopId,
-                          shopName: shopName,
-                        ),
-                      ),
-                    ).then((_) => AdMobService.maybeShowInterstitialAfterShopVisit());
-                  },
-                ),
-                const Expanded(
-                  child: Center(
-                    child: Text('अभी कोई दुकान उपलब्ध नहीं है।'),
+      body: ListView(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        children: [
+          // 1. ZOMATO LOCATION & SEARCH BAR
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: const Color(0xFFD1D5DB)),
+              boxShadow: const [BoxShadow(color: Color(0x0D000000), blurRadius: 6, offset: Offset(0, 2))],
+            ),
+            child: Row(children: [
+              const Icon(Icons.location_on, color: Color(0xFFE23744), size: 20),
+              const SizedBox(width: 4),
+              const Text('सांचोर (343041)', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: Color(0xFF1C1C1C))),
+              const SizedBox(width: 8),
+              Container(width: 1, height: 22, color: const Color(0xFFE2E2E2)),
+              const SizedBox(width: 8),
+              Expanded(
+                child: TextField(
+                  controller: searchController,
+                  onChanged: (v) => setState(() => searchQuery = v.trim().toLowerCase()),
+                  decoration: const InputDecoration(
+                    hintText: 'फल, सब्ज़ियाँ, किराना, दूध खोजें…',
+                    hintStyle: TextStyle(fontSize: 13, color: Colors.grey),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    isDense: true,
+                    contentPadding: EdgeInsets.zero,
                   ),
                 ),
-              ],
-            );
-          }
+              ),
+              const Icon(Icons.search, color: Colors.grey),
+            ]),
+          ),
 
-          return ListView.builder(
-            itemCount: shops.length + 2,
-            itemBuilder: (context, index) {
-              if (index == 0) return Container(margin: const EdgeInsets.fromLTRB(14, 14, 14, 8), padding: const EdgeInsets.all(18), decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF4148A8), Color(0xFF168F99)]), borderRadius: BorderRadius.circular(20)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(guestMode ? 'सांचौर बाज़ार देखें' : 'सांचौर बाज़ार में आपका स्वागत है', style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w900)), const SizedBox(height: 5), Text(guestMode ? 'दुकानें और सामान देखने के लिए लॉगिन जरूरी नहीं। ऑर्डर के लिए लॉगिन करें।' : 'अपनी पसंद की दुकान से सामान मँगवाएँ', style: const TextStyle(color: Colors.white70))]));
-              if (index == 1) {
-                if (guestMode) return const SizedBox.shrink();
-                return ActiveAdBanners(
-                  onOpenShop: (shopId, shopName) {
-                    if (shopId.isEmpty) return;
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => ShopProductsScreen(
-                          shopId: shopId,
-                          shopName: shopName,
+          // 2. HERO STRIP
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [Color(0xFFE23744), Color(0xFFC82333)]),
+              borderRadius: BorderRadius.circular(18),
+              boxShadow: const [BoxShadow(color: Color(0x33E23744), blurRadius: 10, offset: Offset(0, 4))],
+            ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                widget.guestMode ? '⚡ सांचोर का अपना 20-मिनट सुपरस्टोर' : '⚡ सुपरफास्ट 20-मिनट एक्सप्रेस होम डिलीवरी',
+                style: const TextStyle(color: Colors.white, fontSize: 16.5, fontWeight: FontWeight.w900),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                widget.guestMode
+                    ? 'दुकानें और सामान देखने के लिए लॉगिन ज़रूरी नहीं। ऑर्डर के लिए लॉगिन करें।'
+                    : 'सांचोर की प्रसिद्ध दुकानों से ताज़ा सामान, सीधे आपके घर।',
+                style: const TextStyle(color: Colors.white70, fontSize: 12),
+              ),
+            ]),
+          ),
+
+          // 3. AD BANNER
+          if (!widget.guestMode)
+            ActiveAdBanners(
+              onOpenShop: (shopId, shopName) {
+                if (shopId.isEmpty) return;
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => ShopProductsScreen(
+                      shopId: shopId,
+                      shopName: shopName,
+                    ),
+                  ),
+                ).then((_) => AdMobService.maybeShowInterstitialAfterShopVisit());
+              },
+            ),
+
+          // 4. QUICK FILTER PILLS
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            child: Row(children: [
+              _filterPill('all', '🛍️ सभी सामान'),
+              _filterPill('express', '⚡ 15-20 min एक्सप्रेस'),
+              _filterPill('bestseller', '🏷️ बेस्टसेलर'),
+              _filterPill('rating', '★ 4.5+ टॉप रेटेड'),
+            ]),
+          ),
+
+          // 5. VERIFIED SHOPS LIST
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 14, 16, 6),
+            child: Text('🏪 सांचोर की लोकप्रिय दुकानें (Verified Stores)', style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w900)),
+          ),
+          StreamBuilder<QuerySnapshot>(
+            stream: db.collection('shops').where('approved', isEqualTo: true).where('active', isEqualTo: true).snapshots(),
+            builder: (context, snapshot) {
+              if (snapshot.hasError) return const Center(child: Padding(padding: EdgeInsets.all(20), child: Text('दुकानों की जानकारी लोड नहीं हो सकी।')));
+              if (!snapshot.hasData) return const Center(child: Padding(padding: EdgeInsets.all(20), child: CircularProgressIndicator()));
+              final rawShops = snapshot.data!.docs;
+              if (rawShops.isEmpty) return const Padding(padding: EdgeInsets.all(16), child: Text('अभी कोई दुकान उपलब्ध नहीं है।'));
+
+              final sortedShops = rawShops.toList()..sort((a, b) {
+                bool proActive(QueryDocumentSnapshot doc) {
+                  final d = doc.data() as Map<String, dynamic>;
+                  final until = _sanchoreDate(d['proUntil']);
+                  return d['proStatus'] == 'active' && until != null && until.isAfter(DateTime.now());
+                }
+                return (proActive(b) ? 1 : 0).compareTo(proActive(a) ? 1 : 0);
+              });
+
+              final filteredShops = sortedShops.where((s) {
+                final d = s.data() as Map<String, dynamic>;
+                final name = (d['name'] ?? '').toString().toLowerCase();
+                final cat = (d['category'] ?? '').toString().toLowerCase();
+                return searchQuery.isEmpty || name.contains(searchQuery) || cat.contains(searchQuery);
+              }).toList();
+
+              return Column(
+                children: filteredShops.map((s) {
+                  final shop = s.data() as Map<String, dynamic>;
+                  final isPro = shop['proStatus'] == 'active' && _sanchoreDate(shop['proUntil'])?.isAfter(DateTime.now()) == true;
+                  final isDemo = shop['isDemoShop'] == true;
+
+                  return Card(
+                    margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    child: ListTile(
+                      leading: CircleAvatar(
+                        backgroundColor: const Color(0xFFFFF0F1),
+                        child: Text(
+                          shop['name']?.toString().isNotEmpty == true ? shop['name'].toString().substring(0, 1) : '🏪',
+                          style: const TextStyle(color: Color(0xFFE23744), fontWeight: FontWeight.bold, fontSize: 18),
                         ),
                       ),
-                    ).then((_) => AdMobService.maybeShowInterstitialAfterShopVisit());
-                  },
-                );
-              }
-              final shopIndex = index - 2;
-              final shop = shops[shopIndex].data() as Map<String, dynamic>;
-
-              return Card(
-                margin: const EdgeInsets.all(10),
-                child: ListTile(
-                  leading: const CircleAvatar(child: Icon(Icons.store)),
-                  title: Row(children: [Expanded(child: Text(shop['name'] ?? 'दुकान')), if (shop['isDemoShop'] == true) Container(margin: const EdgeInsets.only(right: 5), padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3), decoration: BoxDecoration(color: const Color(0xFFFFE8C2), borderRadius: BorderRadius.circular(8)), child: const Text('TEST', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: Color(0xFF8A4B00)))), if (shop['proStatus'] == 'active' && _sanchoreDate(shop['proUntil'])?.isAfter(DateTime.now()) == true) Container(padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3), decoration: BoxDecoration(color: const Color(0xFFFFF1C9), borderRadius: BorderRadius.circular(8)), child: const Text('PRO', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: Color(0xFF946200))))]),
-                  subtitle: Text(shop['address'] ?? ''),
-                  trailing: const Icon(Icons.arrow_forward_ios),
-                  onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => ShopProductsScreen(
-                          shopId: shops[shopIndex].id,
-                          shopName: shop['name'] ?? 'दुकान',
+                      title: Row(children: [
+                        Expanded(child: Text(shop['name'] ?? 'दुकान', style: const TextStyle(fontWeight: FontWeight.w800))),
+                        if (isDemo) Container(margin: const EdgeInsets.only(right: 5), padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2), decoration: BoxDecoration(color: const Color(0xFFFFE8C2), borderRadius: BorderRadius.circular(6)), child: const Text('TEST', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: Color(0xFF8A4B00)))),
+                        if (isPro) Container(padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2), decoration: BoxDecoration(color: const Color(0xFFFFF1C9), borderRadius: BorderRadius.circular(6)), child: const Text('PRO', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: Color(0xFF946200)))),
+                      ]),
+                      subtitle: Text('${shop['category'] ?? 'किराना'} • ${shop['address'] ?? 'सांचोर'} • 15-25 min'),
+                      trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Color(0xFFE23744)),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => ShopProductsScreen(
+                            shopId: s.id,
+                            shopName: shop['name'] ?? 'दुकान',
+                          ),
                         ),
-                      )).then((_) => AdMobService.maybeShowInterstitialAfterShopVisit()),
-                ),
+                      ).then((_) => AdMobService.maybeShowInterstitialAfterShopVisit()),
+                    ),
+                  );
+                }).toList(),
               );
             },
-          );
-        },
+          ),
+        ],
       ),
-      bottomNavigationBar: guestMode ? const SizedBox.shrink() : StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+      bottomNavigationBar: widget.guestMode ? const SizedBox.shrink() : StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
         stream: OrderService().customerOrders(),
         builder: (context, ordersSnap) {
           if (!ordersSnap.hasData || ordersSnap.hasError) return const SizedBox.shrink();
@@ -932,27 +1169,1020 @@ class CustomerHome extends StatelessWidget {
             final bd = bv is Timestamp ? bv.toDate() : DateTime.fromMillisecondsSinceEpoch(0);
             return bd.compareTo(ad);
           });
+
           if (active.isEmpty) return const SizedBox.shrink();
           final order = active.first;
           final status = (order.data()['status'] ?? 'placed').toString().toLowerCase();
-          final statusLabel = AppLabels.effectiveOrderStatus(status, deliveryBoyId: order.data()['deliveryBoyId']);
-          return SafeArea(top: false, child: Material(color: const Color(0xFF102A43), child: InkWell(
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CustomerOrderDetailScreen(orderId: order.id))),
-            child: Padding(padding: const EdgeInsets.fromLTRB(16, 10, 16, 10), child: Row(children: [
-              const CircleAvatar(backgroundColor: Color(0xFF087E58), child: Icon(Icons.delivery_dining, color: Colors.white)),
-              const SizedBox(width: 11),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                Text(statusLabel, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
-                const Text('ऑर्डर की लाइव स्थिति देखने के लिए यहाँ टैप करें', style: TextStyle(color: Colors.white70, fontSize: 11)),
-              ])),
-              const Icon(Icons.chevron_right, color: Colors.white),
-            ])),
-          )));
+
+          return SafeArea(
+            top: false,
+            child: Material(
+              color: const Color(0xFF102A43),
+              child: InkWell(
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CustomerOrderDetailScreen(orderId: order.id))),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+                  child: Row(children: [
+                    const CircleAvatar(backgroundColor: Color(0xFF087E58), child: Icon(Icons.delivery_dining, color: Colors.white)),
+                    const SizedBox(width: 11),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                      Text(AppLabels.effectiveOrderStatus(status, deliveryBoyId: order.data()['deliveryBoyId']), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+                      const Text('ऑर्डर की लाइव ट्रैकिंग देखने के लिए यहाँ टैप करें', style: TextStyle(color: Colors.white70, fontSize: 11)),
+                    ])),
+                    const Icon(Icons.chevron_right, color: Colors.white),
+                  ]),
+                ),
+              ),
+            ),
+          );
         },
       ),
     );
   }
+
+  Widget _filterPill(String key, String title) {
+    final active = selectedFilter == key;
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: FilterChip(
+        selected: active,
+        label: Text(title, style: TextStyle(color: active ? Colors.white : const Color(0xFF374151), fontWeight: FontWeight.w800, fontSize: 12.5)),
+        backgroundColor: Colors.white,
+        selectedColor: const Color(0xFFE23744),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: active ? const Color(0xFFE23744) : const Color(0xFFE5E7EB))),
+        onSelected: (_) => setState(() => selectedFilter = key),
+      ),
+    );
+  }
 }
+
+class ShopProductsScreen extends StatefulWidget {
+  final String shopId, shopName;
+
+  const ShopProductsScreen(
+      {super.key, required this.shopId, required this.shopName});
+
+  @override
+  State<ShopProductsScreen> createState() => _ShopProductsScreenState();
+}
+
+class _ShopProductsScreenState extends State<ShopProductsScreen> {
+  final db = FirebaseFirestore.instance;
+  final cart = CartService();
+
+  Future<void> add(Map<String, dynamic> p, String id) async {
+    final price = (p['price'] as num?)?.toDouble() ?? 0;
+    final unit = (p['unit'] ?? 'नग').toString();
+    final stock = (p['stock'] as num?)?.toInt() ?? 0;
+    if (stock < 1) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('यह सामान अभी स्टॉक में उपलब्ध नहीं है।')),
+      );
+      return;
+    }
+
+    if (auth.currentUser == null) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('ऑर्डर करने के लिए पहले लॉगिन करें।')));
+      Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen()));
+      return;
+    }
+
+    // 1-STORE CART SAFETY RULE WITH REPLACE MODAL:
+    final currentCart = await cart.getCart().first;
+    if (currentCart.docs.isNotEmpty) {
+      final existingShopId = (currentCart.docs.first.data()['shopId'] ?? '').toString();
+      if (existingShopId.isNotEmpty && existingShopId != widget.shopId) {
+        final replace = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: const Row(children: [Text('🏪 '), Text('कार्ट का सामान बदलें?')]),
+            content: Text('आपके कार्ट में पहले से दूसरी दुकान का सामान है। एक समय में केवल एक ही दुकान से सामान जोड़ सकते हैं।\n\nक्या आप पुराना कार्ट खाली करके "${widget.shopName}" से यह सामान जोड़ना चाहते हैं?'),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('नहीं, रहने दें')),
+              FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: const Color(0xFFE23744)),
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text('हाँ, कार्ट बदलें'),
+              ),
+            ],
+          ),
+        );
+        if (replace != true) return;
+        await cart.clearCart();
+      }
+    }
+
+    var quantity = 1;
+    final selectedQuantity = await showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: false,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (sheetContext, setSheetState) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 42,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: Colors.black26,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: SizedBox(
+                        width: 68,
+                        height: 68,
+                        child: ColoredBox(
+                          color: const Color(0xFFE8F4EE),
+                          child: Center(
+                            child: ProductVisual(
+                              value: p['productEmoji']?.toString(),
+                              name: p['name']?.toString(),
+                              size: 40,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            (p['name'] ?? 'सामान').toString(),
+                            style: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          Text('₹${price.toStringAsFixed(2)} / $unit'),
+                          Text('उपलब्ध: $stock ${AppLabels.unitLabel(unit)}',
+                              style: const TextStyle(color: Colors.black54)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 22),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text('कितनी मात्रा चाहिए?',
+                        style: TextStyle(fontWeight: FontWeight.w700)),
+                    Row(
+                      children: [
+                        IconButton.filledTonal(
+                          onPressed: quantity > 1
+                              ? () => setSheetState(() => quantity--)
+                              : null,
+                          icon: const Icon(Icons.remove),
+                        ),
+                        SizedBox(
+                          width: 34,
+                          child: Text('$quantity',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  fontSize: 18, fontWeight: FontWeight.w800)),
+                        ),
+                        IconButton.filledTonal(
+                          onPressed: quantity < stock
+                              ? () => setSheetState(() => quantity++)
+                              : null,
+                          icon: const Icon(Icons.add),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                const Divider(height: 22),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text('सामान का कुल मूल्य',
+                        style: TextStyle(fontWeight: FontWeight.w700)),
+                    Text(
+                      '₹${(price * quantity).toStringAsFixed(2)}',
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w900,
+                        color: Color(0xFF087E58),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: () => Navigator.pop(sheetContext, quantity),
+                    style: FilledButton.styleFrom(backgroundColor: const Color(0xFFE23744), foregroundColor: Colors.white),
+                    child: const Text('कार्ट में जोड़ें'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    if (selectedQuantity == null || !mounted) return;
+    try {
+      await cart.addItem(
+        productId: id,
+        shopId: widget.shopId,
+        name: (p['name'] ?? 'सामान').toString(),
+        price: price,
+        quantity: selectedQuantity,
+        unit: unit,
+        imageUrl: p['imageUrl']?.toString(),
+        productEmoji: p['productEmoji']?.toString(),
+      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('$selectedQuantity $unit कार्ट में जुड़ गया'),
+            backgroundColor: const Color(0xFF087E58),
+            duration: const Duration(milliseconds: 1400),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(AppLabels.serverError(e))));
+      }
+    }
+  }
+
+  String stockCountLabel(Map<String, dynamic> p, String unit) {
+    final stock = (p['stock'] as num?)?.toInt() ?? 0;
+    return '₹${p['price']} / ${AppLabels.unitLabel(unit)}  •  ${stock > 0 && p['active'] == true ? 'केवल $stock उपलब्ध' : 'स्टॉक समाप्त'}';
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+      appBar: AppBar(title: Text(widget.shopName), actions: auth.currentUser == null ? [
+        TextButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())), icon: const Icon(Icons.login), label: const Text('लॉगिन')),
+      ] : [
+        IconButton(
+          icon: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+            stream: cart.getCart(),
+            builder: (context, snap) {
+              final count = snap.data?.docs.fold<int>(0, (sum, d) => sum + ((d.data()['quantity'] as num?)?.toInt() ?? 1)) ?? 0;
+              return Badge(
+                isLabelVisible: count > 0,
+                label: Text('$count'),
+                backgroundColor: Colors.white,
+                textColor: const Color(0xFFE23744),
+                child: const Icon(Icons.shopping_cart),
+              );
+            },
+          ),
+          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CartCheckoutScreen())),
+        ),
+      ]),
+      body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+          stream: db
+              .collection('products')
+              .where('shopId', isEqualTo: widget.shopId)
+              .where('active', isEqualTo: true)
+              .snapshots(),
+          builder: (context, s) {
+            if (s.hasError) {
+              return const Center(child: Padding(padding: EdgeInsets.all(20), child: Text('सामान की सूची लोड नहीं हो सकी।\nकृपया दोबारा प्रयास करें।', textAlign: TextAlign.center)));
+            }
+            if (!s.hasData) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (s.data!.docs.isEmpty) {
+              return const Center(
+                  child: Text('इस दुकान पर अभी कोई सामान उपलब्ध नहीं है।'));
+            }
+
+            return ListView(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                children: s.data!.docs.map((d) {
+              final p = d.data();
+              final unit = (p['unit'] ?? 'नग').toString();
+              return Card(
+                clipBehavior: Clip.antiAlias,
+                margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                  child: ListTile(
+                    leading: ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: SizedBox(
+                        width: 64,
+                        height: 64,
+                        child: ColoredBox(
+                          color: const Color(0xFFE8F4EE),
+                          child: Center(
+                            child: ProductVisual(
+                              value: p['productEmoji']?.toString(),
+                              name: p['name']?.toString(),
+                              size: 38,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    title: Text(p['name'] ?? 'सामान', style: const TextStyle(fontWeight: FontWeight.w800)),
+                    subtitle: Text(stockCountLabel(p, unit)),
+                    trailing: FilledButton.icon(
+                      onPressed: ((p['stock'] as num?)?.toInt() ?? 0) > 0 && p['active'] == true ? () => add(p, d.id) : null,
+                      style: FilledButton.styleFrom(backgroundColor: const Color(0xFFE23744), foregroundColor: Colors.white),
+                      icon: const Icon(Icons.add_shopping_cart, size: 18),
+                      label: Text(((p['stock'] as num?)?.toInt() ?? 0) > 0 && p['active'] == true ? 'जोड़ें' : 'स्टॉक समाप्त'),
+                    ),
+                  ),
+                ),
+              );
+            }).toList());
+          }));
+}
+// =========================================================================
+// भाग 3 (PART 3 OF 5) - इसे भाग 2 के ठीक नीचे जोड़ें
+// =========================================================================
+
+class CartCheckoutScreen extends StatefulWidget {
+  const CartCheckoutScreen({super.key});
+
+  @override
+  State<CartCheckoutScreen> createState() => _CartCheckoutScreenState();
+}
+
+class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
+  final cart = CartService(), orders = OrderService();
+  final customerName = TextEditingController();
+  final customerPhone = TextEditingController();
+  final house = TextEditingController();
+  final street = TextEditingController();
+  final area = TextEditingController();
+  final landmark = TextEditingController();
+  final city = TextEditingController();
+  final district = TextEditingController();
+  final stateName = TextEditingController(text: 'Rajasthan');
+  final pinCode = TextEditingController();
+  Position? checkoutPosition;
+  bool busy = false;
+  String paymentMethod = 'cod';
+  final couponController = TextEditingController();
+  String appliedCoupon = '';
+  double couponDiscount = 0;
+  bool couponBusy = false;
+  bool useWalletPoints = false;
+  int walletBalancePoints = 0;
+  int checkoutStep = 0;
+  String selectedAddressId = '';
+  bool checkingAddress = false;
+  final Map<String, bool> addressDeliveryStatus = {}; 
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCustomerProfile();
+  }
+
+  Future<void> _loadCustomerProfile() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+    try {
+      final doc = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
+      final data = doc.data() ?? {};
+      customerName.text = (data['name'] ?? user.displayName ?? '').toString();
+      customerPhone.text = (data['phone'] ?? '').toString();
+      walletBalancePoints = (data['pointsBalance'] as num?)?.toInt() ?? 0;
+      final savedAddress = data['defaultAddress'];
+      if (savedAddress is Map) {
+        house.text = (savedAddress['house'] ?? '').toString();
+        street.text = (savedAddress['street'] ?? '').toString();
+        area.text = (savedAddress['area'] ?? '').toString();
+        landmark.text = (savedAddress['landmark'] ?? '').toString();
+        city.text = (savedAddress['city'] ?? 'सांचोर').toString();
+        district.text = (savedAddress['district'] ?? 'सांचोर').toString();
+        stateName.text = (savedAddress['state'] ?? 'Rajasthan').toString();
+        pinCode.text = (savedAddress['pinCode'] ?? '343041').toString();
+        final lat = savedAddress['latitude'], lon = savedAddress['longitude'];
+        if (lat is num && lon is num) {
+          checkoutPosition = Position(
+            longitude: lon.toDouble(),
+            latitude: lat.toDouble(),
+            timestamp: DateTime.now(),
+            accuracy: 0,
+            altitude: 0,
+            heading: 0,
+            speed: 0,
+            speedAccuracy: 0,
+            altitudeAccuracy: 0,
+            headingAccuracy: 0,
+          );
+        }
+      }
+      if (mounted) setState(() {});
+    } catch (_) {}
+  }
+
+  Future<void> applyCoupon(double amount) async {
+    if (couponController.text.trim().isEmpty) return;
+    setState(() => couponBusy = true);
+    try {
+      final result = await CouponService().validateCoupon(code: couponController.text, orderAmount: amount);
+      if (!mounted) return;
+      if (result == null) {
+        throw Exception('कूपन की जाँच नहीं हो सकी। कृपया दोबारा प्रयास करें।');
+      }
+      final discountValue = result['discount'];
+      if (discountValue is! num) {
+        throw Exception('कूपन की छूट की जानकारी सही नहीं है।');
+      }
+      setState(() {
+        appliedCoupon = (result['code'] ?? '').toString();
+        couponDiscount = discountValue.toDouble();
+      });
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('कूपन लागू हो गया। ₹${couponDiscount.toStringAsFixed(2)} की छूट मिली।')));
+    } catch (e) {
+      if (mounted) {
+        setState(() { appliedCoupon = ''; couponDiscount = 0; });
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e))));
+      }
+    } finally {
+      if (mounted) setState(() => couponBusy = false);
+    }
+  }
+
+  String get fullAddress => [house.text, street.text, area.text, landmark.text, city.text, district.text, stateName.text, pinCode.text].where((x) => x.trim().isNotEmpty).join(', ');
+
+  // HIGH ACCURACY GPS REVERSE GEOCODING (मकान, दुकान, लैंडमार्क व कस्बा ऑटो-डिटेक्ट)
+  Future<void> useCurrentLocation() async {
+    setState(() => busy = true);
+    try {
+      if (!await Geolocator.isLocationServiceEnabled()) throw Exception('फ़ोन का GPS चालू करें।');
+      var permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) permission = await Geolocator.requestPermission();
+      if (permission != LocationPermission.whileInUse && permission != LocationPermission.always) throw Exception('ऐप को लोकेशन की अनुमति दें।');
+
+      final position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+      final uri = Uri.https('nominatim.openstreetmap.org', '/reverse', {
+        'format': 'jsonv2',
+        'lat': '${position.latitude}',
+        'lon': '${position.longitude}',
+        'zoom': '18',
+        'addressdetails': '1',
+        'accept-language': 'hi,en'
+      });
+      final response = await http.get(uri, headers: {'User-Agent': 'SanchoreBazaarApp/1.0 (delivery address lookup)'}).timeout(const Duration(seconds: 12));
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body) as Map<String, dynamic>;
+        final a = (data['address'] as Map?)?.cast<String, dynamic>() ?? {};
+
+        final poi = (data['name'] ?? a['amenity'] ?? a['building'] ?? a['shop'] ?? a['school'] ?? a['office'] ?? '').toString().trim();
+        final road = (a['road'] ?? a['residential'] ?? a['pedestrian'] ?? a['street'] ?? '').toString().trim();
+        final subLocality = (a['suburb'] ?? a['neighbourhood'] ?? a['quarter'] ?? '').toString().trim();
+        final villageKasba = (a['village'] ?? a['hamlet'] ?? a['town'] ?? a['city'] ?? 'सांचोर').toString().trim();
+        final detectedPin = (a['postcode'] ?? '343041').toString().replaceAll(RegExp(r'\D'), '');
+
+        house.text = poi.isNotEmpty ? poi : (a['house_number'] ?? '').toString();
+        street.text = road;
+        area.text = subLocality;
+        landmark.text = (poi.isNotEmpty && poi != house.text) ? poi : '';
+        city.text = villageKasba;
+        district.text = (a['state_district'] ?? a['county'] ?? 'सांचोर').toString();
+        stateName.text = (a['state'] ?? 'Rajasthan').toString();
+        pinCode.text = detectedPin.length == 6 ? detectedPin : '343041';
+      }
+
+      if (!mounted) return;
+      setState(() => checkoutPosition = position);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(pinCode.text.isEmpty ? 'लोकेशन मिल गई। अब PIN कोड और बाकी पता भरें।' : '✓ सटीक GPS लोकेशन से पता भर दिया गया है!'),
+        backgroundColor: const Color(0xFF087E58),
+      ));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('लोकेशन से पता नहीं मिल सका। कृपया पता स्वयं भरें।')));
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> _changeCartQuantity(String productId, int quantity) async {
+    try {
+      if (quantity <= 0) {
+        await cart.removeItem(productId);
+      } else {
+        await cart.updateQuantity(productId: productId, quantity: quantity);
+      }
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))));
+    }
+  }
+
+  Future<void> checkout(List<QueryDocumentSnapshot<Map<String, dynamic>>> docs) async {
+    final pin = pinCode.text.trim();
+    if (customerName.text.trim().length < 2 || customerPhone.text.replaceAll(RegExp(r'\D'), '').length < 10 || fullAddress.trim().length < 10 || !RegExp(r'^\d{6}$').hasMatch(pin)) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('पूरा पता, 6 अंकों का PIN, नाम और 10 अंकों का मोबाइल नंबर भरें।')));
+      return;
+    }
+    final lat = checkoutPosition?.latitude;
+    final lon = checkoutPosition?.longitude;
+
+    final groups = <String, List<Map<String, dynamic>>>{};
+
+    for (final d in docs) {
+      final x = d.data();
+      final shop = (x['shopId'] ?? '').toString();
+      groups.putIfAbsent(shop, () => []).add(
+          {'productId': x['productId'] ?? d.id, 'quantity': x['quantity']});
+    }
+
+    setState(() => busy = true);
+
+    try {
+      for (final item in docs) {
+        final productId = (item.data()['productId'] ?? item.id).toString();
+        final live = await db.collection('products').doc(productId).get();
+        final data = live.data() ?? <String, dynamic>{};
+        final stock = (data['stock'] as num?)?.toInt() ?? 0;
+        final wanted = (item.data()['quantity'] as num?)?.toInt() ?? 0;
+        if (!live.exists || data['active'] != true || stock < wanted) {
+          throw Exception('${data['name'] ?? item.data()['name'] ?? 'एक सामान'} में केवल $stock उपलब्ध हैं। कार्ट में मात्रा बदलें या सामान हटाएँ।');
+        }
+      }
+
+      final currentUser = FirebaseAuth.instance.currentUser;
+      if (currentUser != null) {
+        await WorkerApi.post('/api/updateCustomerProfile', {
+          'name': customerName.text.trim(),
+          'phone': customerPhone.text.trim(),
+          'defaultAddress': {
+            'house': house.text.trim(),
+            'street': street.text.trim(),
+            'area': area.text.trim(),
+            'landmark': landmark.text.trim(),
+            'city': city.text.trim(),
+            'district': district.text.trim(),
+            'state': stateName.text.trim(),
+            'pinCode': pin,
+            'latitude': lat,
+            'longitude': lon,
+            'fullAddress': fullAddress,
+          },
+        });
+      }
+
+      final created = await orders.createMultiShopOrder(
+        groups: groups.entries.map((e) => {'shopId': e.key, 'items': e.value}).toList(),
+        address: fullAddress,
+        customerName: customerName.text.trim(),
+        customerPhone: customerPhone.text.trim(),
+        latitude: lat,
+        longitude: lon,
+        pinCode: pin,
+        paymentMethod: paymentMethod,
+        couponCode: appliedCoupon,
+        useWalletPoints: useWalletPoints,
+      );
+
+      final paymentSessionId = (created['paymentSessionId'] ?? '').toString();
+      if (paymentMethod == 'paytm' && paymentSessionId.isNotEmpty) {
+        final payment = await PaymentService().initiatePaytm(paymentSessionId);
+        if (!mounted) return;
+        final paid = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => PaytmCheckoutScreen(
+          checkoutUrl: payment['checkoutUrl'].toString(), sessionId: paymentSessionId,
+        )));
+        if (paid != true) {
+          if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('भुगतान की पुष्टि बाकी है।')));
+          return;
+        }
+      }
+
+      await cart.clearCart();
+      if (mounted) {
+        final orderIds = (created['orderIds'] is List)
+            ? (created['orderIds'] as List).map((e) => e.toString()).toList()
+            : <String>[(created['orderId'] ?? '').toString()].where((e) => e.isNotEmpty).toList();
+        await Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => OrderSuccessScreen(
+          orderIds: orderIds,
+          paymentSuccessful: ((created['paymentMethod'] ?? paymentMethod).toString() == 'wallet') || (paymentMethod == 'paytm' && paymentSessionId.isNotEmpty),
+          paymentMethod: (created['paymentMethod'] ?? paymentMethod).toString(),
+        )));
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('ऑर्डर पूरा नहीं हो सका। ${AppLabels.serverError(e)}')));
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    customerName.dispose();
+    customerPhone.dispose();
+    house.dispose();
+    street.dispose();
+    area.dispose();
+    landmark.dispose();
+    city.dispose();
+    district.dispose();
+    stateName.dispose();
+    pinCode.dispose();
+    couponController.dispose();
+    super.dispose();
+  }
+
+  void _selectSavedAddress(String id, Map<String, dynamic> a) {
+    customerName.text = (a['customerName'] ?? a['name'] ?? customerName.text).toString();
+    customerPhone.text = (a['phone'] ?? customerPhone.text).toString();
+    house.text = (a['house'] ?? '').toString();
+    street.text = (a['street'] ?? '').toString();
+    area.text = (a['area'] ?? '').toString();
+    landmark.text = (a['landmark'] ?? '').toString();
+    city.text = (a['city'] ?? 'सांचोर').toString();
+    district.text = (a['district'] ?? 'सांचोर').toString();
+    stateName.text = (a['state'] ?? 'Rajasthan').toString();
+    pinCode.text = (a['pinCode'] ?? '343041').toString();
+    final loc = a['location'];
+    final lat = a['latitude'] ?? (loc is GeoPoint ? loc.latitude : null);
+    final lon = a['longitude'] ?? (loc is GeoPoint ? loc.longitude : null);
+    if (lat is num && lon is num) {
+      checkoutPosition = Position(
+        longitude: lon.toDouble(),
+        latitude: lat.toDouble(),
+        timestamp: DateTime.now(),
+        accuracy: 0,
+        altitude: 0,
+        heading: 0,
+        speed: 0,
+        speedAccuracy: 0,
+        altitudeAccuracy: 0,
+        headingAccuracy: 0,
+      );
+      selectedAddressId = id;
+    } else {
+      checkoutPosition = null;
+      selectedAddressId = id;
+    }
+    setState(() {});
+  }
+
+  Future<void> _addAddress() async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerAccountScreen()));
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _checkAndSelectAddress(String id, Map<String, dynamic> address, {double? latitude, double? longitude}) async {
+    setState(() => checkingAddress = true);
+    try {
+      final available = await ServiceAreaService().isLocationServiceable(
+        pinCode: (address['pinCode'] ?? '').toString(),
+        latitude: latitude,
+        longitude: longitude,
+      );
+      if (!mounted) return;
+      setState(() => addressDeliveryStatus[id] = available);
+      if (available) {
+        _selectSavedAddress(id, address);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('इस पते पर अभी सांचौर बाज़ार की डिलीवरी उपलब्ध नहीं है।')));
+      }
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('डिलीवरी क्षेत्र की जाँच नहीं हो सकी। ${AppLabels.serverError(e)}')));
+    } finally {
+      if (mounted) setState(() => checkingAddress = false);
+    }
+  }
+
+  Future<bool> _customerAndShopCodAllowed(List<QueryDocumentSnapshot<Map<String, dynamic>>> docs) async {
+    final user = auth.currentUser;
+    if (user == null) return false;
+    final profile = await db.collection('users').doc(user.uid).get();
+    final customer = profile.data() ?? <String, dynamic>{};
+    if (customer['codEnabled'] == false || customer['codDisabled'] == true) return false;
+    final shopIds = docs.map((d) => (d.data()['shopId'] ?? '').toString()).where((id) => id.isNotEmpty).toSet();
+    for (final shopId in shopIds) {
+      final shop = await db.collection('shops').doc(shopId).get();
+      final data = shop.data() ?? <String, dynamic>{};
+      if (!shop.exists || data['codEnabled'] == false || data['codDisabled'] == true) return false;
+    }
+    return true;
+  }
+
+  Future<void> _continueStep(List<QueryDocumentSnapshot<Map<String, dynamic>>> docs) async {
+    if (checkoutStep == 0) {
+      setState(() => checkoutStep = 1);
+      return;
+    }
+    if (checkoutStep == 1) {
+      setState(() => checkoutStep = 2);
+      return;
+    }
+    if (checkoutStep == 2) {
+      if (fullAddress.trim().length < 10 || !RegExp(r'^\d{6}$').hasMatch(pinCode.text.trim())) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('डिलीवरी के लिए सेव किया हुआ पता चुनें या GPS से पूरा पता भरें।')));
+        return;
+      }
+      setState(() => checkingAddress = true);
+      try {
+        final available = await ServiceAreaService().isLocationServiceable(
+          pinCode: pinCode.text.trim(),
+          latitude: checkoutPosition?.latitude,
+          longitude: checkoutPosition?.longitude,
+        );
+        if (!mounted) return;
+        if (!available) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('इस पते पर अभी डिलीवरी उपलब्ध नहीं है। दूसरा पता चुनें।')));
+          return;
+        }
+        setState(() => checkoutStep = 3);
+      } catch (e) {
+        if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('डिलीवरी क्षेत्र की जाँच नहीं हो सकी। ${AppLabels.serverError(e)}')));
+      } finally {
+        if (mounted) setState(() => checkingAddress = false);
+      }
+      return;
+    }
+    checkout(docs);
+  }
+
+  Widget _stepHeader() {
+    const labels = ['कार्ट', 'कूपन', 'पता', 'भुगतान'];
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      child: Row(children: List.generate(4, (i) {
+        final active = i <= checkoutStep;
+        return Expanded(child: Row(children: [
+          CircleAvatar(
+            radius: 14,
+            backgroundColor: active ? const Color(0xFFE23744) : const Color(0xFFE6EAE8),
+            child: Text('${i + 1}', style: TextStyle(color: active ? Colors.white : Colors.black54, fontWeight: FontWeight.bold, fontSize: 12)),
+          ),
+          const SizedBox(width: 5),
+          Flexible(child: Text(labels[i], overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, fontWeight: active ? FontWeight.w800 : FontWeight.w500, color: active ? const Color(0xFFE23744) : Colors.black54))),
+          if (i != 3) Expanded(child: Container(height: 2, margin: const EdgeInsets.symmetric(horizontal: 5), color: i < checkoutStep ? const Color(0xFFE23744) : const Color(0xFFE6EAE8))),
+        ]));
+      })),
+    );
+  }
+
+  Widget _couponCard(String code, Map<String, dynamic> data, double total) {
+    final type = (data['discountType'] ?? '').toString();
+    final value = (data['discountValue'] as num?)?.toDouble() ?? 0;
+    final minimum = (data['minimumOrder'] as num?)?.toDouble() ?? 0;
+    final title = type == 'percentage' ? '${value.toStringAsFixed(0)}% की छूट' : '₹${value.toStringAsFixed(0)} की छूट';
+    final eligible = total >= minimum;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: Padding(
+        padding: const EdgeInsets.all(13),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+          Container(width: 44, height: 44, decoration: BoxDecoration(color: const Color(0xFFFFF0F1), borderRadius: BorderRadius.circular(12)), child: const Icon(Icons.local_offer_outlined, color: Color(0xFFE23744))),
+          const SizedBox(width: 10),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
+            Text(code, style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFFE23744))),
+            Text(minimum > 0 && total < minimum ? '₹${(minimum - total).toStringAsFixed(0)} और जोड़ें, फिर यह ऑफर मिलेगा' : minimum > 0 ? 'कम से कम ₹${minimum.toStringAsFixed(0)} की खरीद पर' : 'सभी योग्य ऑर्डर पर', style: const TextStyle(fontSize: 12, color: Colors.black54)),
+          ])),
+          TextButton(onPressed: !eligible || couponBusy ? null : () { couponController.text = code; applyCoupon(total); }, child: Text(appliedCoupon == code ? 'लागू है' : 'लागू करें')),
+        ]),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: Text(checkoutStep == 0 ? 'आपका कार्ट' : checkoutStep == 1 ? 'कूपन और ऑफर' : checkoutStep == 2 ? 'डिलीवरी का पता' : 'भुगतान का तरीका'),
+      leading: checkoutStep > 0 ? IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => setState(() => checkoutStep--)) : null,
+      actions: [
+        if (checkoutStep == 0)
+          TextButton(
+            onPressed: () async {
+              await cart.clearCart();
+              if (context.mounted && Navigator.canPop(context)) Navigator.pop(context);
+            },
+            child: const Text('खाली करें', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+          ),
+      ],
+    ),
+    body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+      stream: cart.getCart(),
+      builder: (context, s) {
+        if (s.hasError) return const Center(child: Text('कार्ट लोड नहीं हुआ'));
+        if (!s.hasData) return const Center(child: CircularProgressIndicator());
+        final docs = s.data!.docs;
+
+        // नियम: कार्ट खाली होते ही अपने-आप होम स्क्रीन पर लौट जाएँ
+        if (docs.isEmpty) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && Navigator.canPop(context)) {
+              Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('कार्ट खाली हो गया है।'), duration: Duration(seconds: 1)));
+            }
+          });
+          return const Center(child: Text('आपका कार्ट खाली है'));
+        }
+
+        final total = docs.fold<double>(0, (sum, d) {
+          final item = d.data();
+          return sum + ((item['price'] as num?)?.toDouble() ?? 0) * ((item['quantity'] as num?)?.toInt() ?? 0);
+        });
+        final payablePreview = (total - couponDiscount).clamp(0, total).toDouble();
+        final maxWalletDiscount = (payablePreview < total * 0.25 ? payablePreview : total * 0.25);
+        final maxWalletPoints = (maxWalletDiscount * 100).floor();
+        final previewRedeemPoints = walletBalancePoints < maxWalletPoints ? walletBalancePoints : maxWalletPoints;
+        final walletPreviewDiscount = useWalletPoints ? previewRedeemPoints / 100 : 0.0;
+        final displayPayablePreview = (payablePreview - walletPreviewDiscount).clamp(0.0, payablePreview).toDouble();
+
+        return Column(children: [
+          _stepHeader(),
+          Expanded(child: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 18), children: [
+            if (checkoutStep == 0) ...[
+              Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Text('आपके चुने हुए सामान', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+                const SizedBox(height: 8),
+                ...docs.map((d) {
+                  final x = d.data();
+                  final quantity = (x['quantity'] as num?)?.toInt() ?? 1;
+                  final price = (x['price'] as num?)?.toDouble() ?? 0;
+                  return Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Row(children: [
+                    CircleAvatar(backgroundColor: const Color(0xFFFFF0F1), child: Text(x['productEmoji']?.toString() ?? '🛍️', style: const TextStyle(fontSize: 22))),
+                    const SizedBox(width: 10),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text((x['name'] ?? 'सामान').toString(), style: const TextStyle(fontWeight: FontWeight.w800)),
+                      Text('₹${price.toStringAsFixed(2)} × $quantity', style: const TextStyle(color: Colors.black54, fontSize: 12)),
+                      Text('₹${(price * quantity).toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w800)),
+                    ])),
+                    IconButton(onPressed: () => _changeCartQuantity(d.id, quantity - 1), icon: const Icon(Icons.remove_circle_outline, color: Color(0xFFE23744))),
+                    Text('$quantity', style: const TextStyle(fontWeight: FontWeight.w900)),
+                    IconButton(onPressed: () => _changeCartQuantity(d.id, quantity + 1), icon: const Icon(Icons.add_circle_outline, color: Color(0xFFE23744))),
+                    IconButton(onPressed: () => cart.removeItem(d.id), icon: const Icon(Icons.delete_outline, color: Colors.grey)),
+                  ]));
+                }),
+                const Divider(),
+                InkWell(onTap: () => Navigator.pop(context), child: const Padding(padding: EdgeInsets.symmetric(vertical: 9), child: Row(children: [Icon(Icons.add_circle_outline, color: Color(0xFFE23744)), SizedBox(width: 8), Text('और सामान जोड़ें', style: TextStyle(color: Color(0xFFE23744), fontWeight: FontWeight.w900))]))),
+              ]))),
+              Card(child: ListTile(leading: const Icon(Icons.lock_outline, color: Color(0xFF087E58)), title: const Text('100% सुरक्षित ऑर्डर'), subtitle: const Text('आगे बढ़ने पर कूपन, पता और भुगतान चुनें।'))),
+            ],
+            if (checkoutStep == 1) ...[
+              Container(padding: const EdgeInsets.all(15), decoration: BoxDecoration(color: const Color(0xFFFFF0F1), borderRadius: BorderRadius.circular(14)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('हर ऑर्डर पर बचत करें', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17, color: Color(0xFFE23744))), const SizedBox(height: 4), Text('आपके सामान का कुल ₹${total.toStringAsFixed(2)} है। उपलब्ध कूपन लगाएँ।') ])),
+              const SizedBox(height: 12),
+              Card(child: Padding(padding: const EdgeInsets.all(12), child: Row(children: [Expanded(child: TextField(controller: couponController, textCapitalization: TextCapitalization.characters, decoration: const InputDecoration(isDense: true, hintText: 'कूपन कोड डालें'))), const SizedBox(width: 8), FilledButton(style: FilledButton.styleFrom(backgroundColor: const Color(0xFFE23744)), onPressed: couponBusy ? null : () => applyCoupon(total), child: Text(couponBusy ? 'जाँच...' : 'लागू करें'))]))),
+              if (appliedCoupon.isNotEmpty) Card(color: const Color(0xFFE8F4EE), child: ListTile(leading: const Icon(Icons.verified, color: Color(0xFF087E58)), title: Text('$appliedCoupon लागू हो गया'), subtitle: Text('आपकी बचत ₹${couponDiscount.toStringAsFixed(2)}'), trailing: IconButton(onPressed: () => setState(() { appliedCoupon = ''; couponDiscount = 0; couponController.clear(); }), icon: const Icon(Icons.close)))),
+              const SizedBox(height: 8),
+              const Text('आपके लिए उपलब्ध ऑफर', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17)),
+              StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(stream: db.collection('coupons').where('active', isEqualTo: true).snapshots(), builder: (context, coupons) {
+                if (coupons.hasError) return const Padding(padding: EdgeInsets.all(12), child: Text('ऑफर अभी लोड नहीं हो पाए।'));
+                if (!coupons.hasData) return const Padding(padding: EdgeInsets.all(18), child: Center(child: CircularProgressIndicator()));
+                final eligibleCoupons = coupons.data!.docs.where((d) {
+                  final end = d.data()['endAt'];
+                  final now = DateTime.now();
+                  final endDate = end is Timestamp ? end.toDate() : end is String ? DateTime.tryParse(end) : null;
+                  return endDate == null || !now.isAfter(endDate);
+                }).toList();
+                if (eligibleCoupons.isEmpty) return const Card(child: Padding(padding: EdgeInsets.all(16), child: Text('अभी कोई सक्रिय कूपन उपलब्ध नहीं है।')));
+                return Column(children: eligibleCoupons.map((d) => _couponCard(d.id, d.data(), total)).toList());
+              }),
+            ],
+            if (checkoutStep == 2) ...[
+              Card(color: const Color(0xFFFFF0F1), child: const Padding(padding: EdgeInsets.all(13), child: Row(children: [Icon(Icons.location_on, color: Color(0xFFE23744)), SizedBox(width: 9), Expanded(child: Text('वह पता चुनें जहाँ सांचौर बाज़ार डिलीवरी कर सके।', style: TextStyle(fontWeight: FontWeight.w700)))]))),
+              const SizedBox(height: 8),
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('सेव किए हुए पते', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900)), TextButton.icon(onPressed: _addAddress, icon: const Icon(Icons.add), label: const Text('नया पता'))]),
+              StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(stream: db.collection('users').doc(auth.currentUser!.uid).collection('addresses').orderBy('createdAt', descending: true).snapshots(), builder: (context, saved) {
+                if (!saved.hasData) return const Center(child: CircularProgressIndicator());
+                return Column(children: saved.data!.docs.map((doc) {
+                  final a = doc.data();
+                  final loc = a['location'];
+                  final lat = a['latitude'] ?? (loc is GeoPoint ? loc.latitude : null);
+                  final lon = a['longitude'] ?? (loc is GeoPoint ? loc.longitude : null);
+                  final hasCoords = lat is num && lon is num;
+                  final hasPin = RegExp(r'^\d{6}$').hasMatch((a['pinCode'] ?? '').toString());
+                  final selected = selectedAddressId == doc.id;
+                  final status = addressDeliveryStatus[doc.id];
+                  final label = !hasPin ? '6 अंकों का PIN कोड जोड़ें' : status == null ? 'टैप करके डिलीवरी क्षेत्र जाँचें' : status ? 'डिलीवरी उपलब्ध' : 'इस पते पर डिलीवरी उपलब्ध नहीं';
+                  final statusColor = status == true ? const Color(0xFF087E58) : status == false ? Colors.redAccent : Colors.black54;
+
+                  return Card(child: InkWell(onTap: hasPin && !checkingAddress ? () => _checkAndSelectAddress(doc.id, a, latitude: hasCoords ? (lat as num).toDouble() : null, longitude: hasCoords ? (lon as num).toDouble() : null) : null, child: Padding(padding: const EdgeInsets.all(12), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Icon(selected ? Icons.radio_button_checked : Icons.radio_button_off, color: selected ? const Color(0xFFE23744) : Colors.black45), const SizedBox(width: 10),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text((a['label'] ?? 'घर').toString(), style: const TextStyle(fontWeight: FontWeight.w900)),
+                      const SizedBox(height: 4),
+                      Text((a['address'] ?? '').toString(), style: const TextStyle(fontSize: 13)),
+                      Text('फोन: ${(a['phone'] ?? customerPhone.text).toString()}', style: const TextStyle(fontSize: 12, color: Colors.black54)),
+                      const SizedBox(height: 5),
+                      Text(checkingAddress ? 'जाँच जारी है…' : label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: statusColor)),
+                    ])),
+                    if (selected) const Icon(Icons.check_circle, color: Color(0xFF087E58)),
+                  ]))));
+                }).toList());
+              }),
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(side: const BorderSide(color: Color(0xFFE23744))),
+                  onPressed: busy ? null : useCurrentLocation,
+                  icon: const Icon(Icons.my_location, color: Color(0xFFE23744)),
+                  label: const Text('वर्तमान GPS से सटीक मकान, दुकान व लैंडमार्क लें', style: TextStyle(color: Color(0xFFE23744), fontWeight: FontWeight.bold)),
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(controller: house, decoration: const InputDecoration(labelText: 'मकान नं., फ्लैट या दुकान का नाम *')),
+              const SizedBox(height: 8),
+              TextField(controller: street, decoration: const InputDecoration(labelText: 'गली, मोहल्ला या सड़क का नाम *')),
+              const SizedBox(height: 8),
+              TextField(controller: landmark, decoration: const InputDecoration(labelText: 'नजदीकी प्रसिद्ध लैंडमार्क (जैसे स्कूल, मंदिर, बैंक)')),
+              const SizedBox(height: 8),
+              Row(children: [
+                Expanded(child: TextField(controller: city, decoration: const InputDecoration(labelText: 'शहर / कस्बा *'))),
+                const SizedBox(width: 8),
+                Expanded(child: TextField(controller: pinCode, keyboardType: TextInputType.number, maxLength: 6, decoration: const InputDecoration(labelText: 'पिन कोड *'))),
+              ]),
+            ],
+            if (checkoutStep == 3) ...[
+              Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Text('📍 डिलीवरी यहाँ होगी', style: TextStyle(fontWeight: FontWeight.w900)),
+                const SizedBox(height: 6),
+                Text(fullAddress),
+                Text('${customerName.text} • ${customerPhone.text}', style: const TextStyle(color: Colors.black54)),
+              ]))),
+              const SizedBox(height: 10),
+              StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+                stream: db.collection('users').doc(auth.currentUser!.uid).snapshots(),
+                builder: (context, walletSnapshot) {
+                  final points = (walletSnapshot.data?.data()?['pointsBalance'] as num?)?.toInt() ?? 0;
+                  final maxWalletDiscount = payablePreview < total * 0.25 ? payablePreview : total * 0.25;
+                  final possiblePoints = (maxWalletDiscount * 100).floor();
+                  final redeemPoints = points < possiblePoints ? points : possiblePoints;
+                  final saving = redeemPoints / 100;
+                  return Card(color: const Color(0xFFF0F8F5), child: CheckboxListTile(
+                    value: useWalletPoints && redeemPoints > 0,
+                    activeColor: const Color(0xFF087E58),
+                    onChanged: redeemPoints <= 0 ? null : (value) => setState(() => useWalletPoints = value == true),
+                    secondary: const Icon(Icons.account_balance_wallet, color: Color(0xFF087E58)),
+                    title: Text('Sanchore VIP पॉइंट इस्तेमाल करें ($points उपलब्ध)', style: const TextStyle(fontWeight: FontWeight.w900)),
+                    subtitle: Text(redeemPoints > 0
+                        ? '$redeemPoints पॉइंट से ₹${saving.toStringAsFixed(2)} की छूट मिलेगी (अधिकतम 25%)।'
+                        : 'अभी इस्तेमाल करने के लिए पर्याप्त पॉइंट नहीं हैं।'),
+                  ));
+                },
+              ),
+              const SizedBox(height: 8),
+              const Text('भुगतान का तरीका चुनें', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
+              StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(stream: db.collection('settings').doc('payment').snapshots(), builder: (context, paymentSnapshot) {
+                final globalCodEnabled = paymentSnapshot.data?.data()?['codEnabled'] != false;
+                return FutureBuilder<bool>(future: _customerAndShopCodAllowed(docs), builder: (context, eligibility) {
+                  final codEnabled = globalCodEnabled && eligibility.data == true;
+                  if (!codEnabled && paymentMethod == 'cod') paymentMethod = 'paytm';
+                  return Column(children: [
+                    if (codEnabled) Card(child: RadioListTile<String>(value: 'cod', groupValue: paymentMethod, onChanged: (v) => setState(() => paymentMethod = v!), title: const Text('💵 Cash on Delivery (COD)'), subtitle: const Text('सामान मिलने पर नकद या UPI दें'))),
+                    Card(child: RadioListTile<String>(value: 'paytm', groupValue: paymentMethod, onChanged: (v) => setState(() => paymentMethod = v!), title: const Text('💳 Paytm Online (UPI / QR / Cards)'), subtitle: const Text('PhonePe, Google Pay, Paytm UPI व अन्य'))),
+                  ]);
+                });
+              }),
+              const SizedBox(height: 12),
+              Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(children: [
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('सामान का कुल'), Text('₹${total.toStringAsFixed(2)}')]),
+                if (couponDiscount > 0) Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('कूपन की बचत'), Text('- ₹${couponDiscount.toStringAsFixed(2)}', style: const TextStyle(color: Color(0xFF087E58), fontWeight: FontWeight.w800))]),
+                if (walletPreviewDiscount > 0) Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('वॉलेट छूट'), Text('- ₹${walletPreviewDiscount.toStringAsFixed(2)}', style: const TextStyle(color: Color(0xFF087E58), fontWeight: FontWeight.w800))]),
+                const Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text('डिलीवरी शुल्क'), Text('मुफ़्त (FREE)', style: TextStyle(color: Color(0xFF087E58), fontWeight: FontWeight.bold))]),
+                const Divider(),
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('कुल देय राशि', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18)), Text('₹${displayPayablePreview.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20, color: Color(0xFFE23744)))]),
+              ]))),
+            ],
+          ])),
+          SafeArea(top: false, child: Container(padding: const EdgeInsets.fromLTRB(16, 10, 16, 12), decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, boxShadow: const [BoxShadow(color: Color(0x18000000), blurRadius: 12, offset: Offset(0, -3))]), child: Row(children: [
+            Expanded(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [Text('${docs.fold<int>(0, (a, d) => a + ((d.data()['quantity'] as num?)?.toInt() ?? 0))} आइटम', style: const TextStyle(fontSize: 12, color: Colors.black54)), Text('₹${displayPayablePreview.toStringAsFixed(2)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900))])),
+            Expanded(flex: 2, child: FilledButton(onPressed: busy || checkingAddress ? null : () => _continueStep(docs), style: FilledButton.styleFrom(backgroundColor: const Color(0xFFE23744), foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))), child: Text(busy || checkingAddress ? 'जाँच हो रही है…' : checkoutStep == 0 ? 'आगे बढ़ें' : checkoutStep == 3 ? (paymentMethod == 'paytm' ? 'Paytm से भुगतान करें' : 'ऑर्डर कन्फर्म करें (COD)') : 'आगे बढ़ें', style: const TextStyle(fontWeight: FontWeight.w900)))),
+          ]))),
+        ]);
+      },
+    ),
+  );
+}
+// =========================================================================
+// भाग 4 (PART 4 OF 5) - इसे भाग 3 के ठीक नीचे जोड़ें
+// =========================================================================
 
 class AdminPanel extends StatelessWidget {
   const AdminPanel({super.key});
@@ -991,7 +2221,7 @@ class AdminPanel extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF171C36), Color(0xFF4148A8), Color(0xFF168F99)]),
+              gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF171C36), Color(0xFF4148A8), Color(0xFFE23744)]),
               borderRadius: BorderRadius.circular(26),
               boxShadow: const [BoxShadow(color: Color(0x26101D32), blurRadius: 18, offset: Offset(0, 8))],
             ),
@@ -1004,7 +2234,7 @@ class AdminPanel extends StatelessWidget {
               const SizedBox(height: 18),
               const Text('नमस्ते, एडमिन 👋', style: TextStyle(color: Colors.white, fontSize: 25, fontWeight: FontWeight.w900)),
               const SizedBox(height: 5),
-              const Text('आपके पूरे बाज़ार का कंट्रोल सेंटर', style: TextStyle(color: Color(0xFFD7E8F1), fontSize: 13)),
+              const Text('सांचोर बाज़ार का सम्पूर्ण कंट्रोल सेंटर', style: TextStyle(color: Color(0xFFD7E8F1), fontSize: 13)),
               const SizedBox(height: 18),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 SizedBox(width: (MediaQuery.of(context).size.width - 130) / 2, child: _adminMetric(context, 'दुकानें', 'shops', Icons.storefront_rounded)),
@@ -1036,7 +2266,7 @@ class AdminPanel extends StatelessWidget {
             },
           ),
           const SizedBox(height: 22),
-          _adminSectionTitle('मुख्य प्रबंधन', 'बाज़ार की सभी सुविधाएँ  •  बिक्री ऑर्डर राशि के आधार पर'),
+          _adminSectionTitle('मुख्य प्रबंधन', 'बाज़ार की सभी सुविधाएँ • बिक्री ऑर्डर राशि के आधार पर'),
           const SizedBox(height: 10),
           _adminAction(context, icon: Icons.account_balance_wallet_rounded, title: 'मेरी कमाई और भुगतान', subtitle: 'विज्ञापन, कमीशन और बाकी भुगतान का हिसाब', tint: const Color(0xFFE5F5EC), iconColor: const Color(0xFF087E58), onTap: () => _open(context, const AdminRevenueScreen())),
           _adminAction(context, icon: Icons.campaign_rounded, title: 'विज्ञापन स्टूडियो', subtitle: 'पैकेज, भुगतान और विज्ञापन अनुरोध', tint: const Color(0xFFFFF2D8), iconColor: const Color(0xFFB87500), onTap: () => _open(context, const AdAdminScreen())),
@@ -1091,7 +2321,6 @@ class AdminPanel extends StatelessWidget {
         for (final doc in snap.data?.docs ?? []) {
           final data = doc.data();
           final status = (data['status'] ?? '').toString().toLowerCase();
-          // This tile is completed order value, not Admin income.
           if (status != 'delivered') continue;
           final raw = data['customerTotal'] ?? data['grandTotal'] ?? data['totalAmount'] ?? data['total'] ?? data['amount'] ?? data['payableAmount'] ?? 0;
           if (raw is num) total += raw.toDouble();
@@ -1110,7 +2339,7 @@ class AdminPanel extends StatelessWidget {
 
   Widget _adminAction(BuildContext context, {required IconData icon, required String title, required String subtitle, required Color tint, required Color iconColor, required VoidCallback onTap}) => Card(child: ListTile(contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7), leading: Container(width: 48, height: 48, decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(16)), child: Icon(icon, color: iconColor)), title: Text(title, style: const TextStyle(fontWeight: FontWeight.w900)), subtitle: Text(subtitle, style: const TextStyle(fontSize: 12)), trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16), onTap: onTap));
 
-  Widget _adminPanelBlock(String title, IconData icon, Widget child) => Card(child: Padding(padding: const EdgeInsets.fromLTRB(13, 12, 13, 12), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Row(children: [Icon(icon, color: const Color(0xFF5257D9), size: 20), const SizedBox(width: 8), Expanded(child: Text(title, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14)))]), const SizedBox(height: 10), child])));
+  Widget _adminPanelBlock(String title, IconData icon, Widget child) => Card(child: Padding(padding: const EdgeInsets.fromLTRB(13, 12, 13, 12), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Row(children: [Icon(icon, color: const Color(0xFFE23744), size: 20), const SizedBox(width: 8), Expanded(child: Text(title, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14)))]), const SizedBox(height: 10), child])));
 }
 
 class AdminProductApprovalQueue extends StatelessWidget {
@@ -1358,7 +2587,7 @@ class AdminCodControl extends StatelessWidget {
       final enabled = snapshot.data?.data()?['codEnabled'] != false;
       return Card(child: SwitchListTile(
         value: enabled,
-        title: const Text('सामान मिलने पर नकद भुगतान', style: TextStyle(fontWeight: FontWeight.w800)),
+        title: const Text('सामान मिलने पर नकद भुगतान (COD)', style: TextStyle(fontWeight: FontWeight.w800)),
         subtitle: Text(enabled ? 'ग्राहक सामान मिलने पर नकद भुगतान कर सकता है।' : 'नकद भुगतान बंद है। ग्राहक ऑनलाइन भुगतान चुन सकता है।'),
         secondary: const Icon(Icons.payments_outlined, color: Color(0xFF087E58)),
         onChanged: snapshot.hasError ? null : (value) async {
@@ -1579,1858 +2808,6 @@ class _FeeSettingsState extends State<FeeSettings> {
       ],
     );
   }
-}
-
-class CustomerRegistrationScreen extends StatefulWidget {
-  const CustomerRegistrationScreen({super.key});
-
-  @override
-  State<CustomerRegistrationScreen> createState() =>
-      _CustomerRegistrationScreenState();
-}
-
-class _CustomerRegistrationScreenState
-    extends State<CustomerRegistrationScreen> {
-  final name = TextEditingController();
-  final phone = TextEditingController();
-  final email = TextEditingController();
-  final password = TextEditingController();
-  final confirmPassword = TextEditingController();
-
-  bool busy = false;
-  bool _english = false;
-  String? nameError;
-  String? phoneError;
-  String? emailError;
-  String? passwordError;
-  String? confirmPasswordError;
-  bool hidePassword = true;
-  bool hideConfirmPassword = true;
-
-  Future<void> continueWithGoogle() async {
-    if (busy) return;
-    setState(() => busy = true);
-    try {
-      // Resume an existing Google session after the first-time profile form
-      // was cancelled; otherwise start a fresh Google sign-in.
-      final pendingGoogleUser = auth.currentUser;
-      final hasPendingGoogleSession = pendingGoogleUser?.providerData
-              .any((provider) => provider.providerId == 'google.com') ??
-          false;
-      final user = hasPendingGoogleSession
-          ? pendingGoogleUser
-          : (await AuthService().loginWithGoogle()).user;
-      if (user == null) throw Exception('Google खाता पहचान नहीं मिली।');
-      var profile = await db.collection('users').doc(user.uid).get();
-      if (!profile.exists) {
-        final nameController = TextEditingController(text: user.displayName ?? name.text);
-        final phoneController = TextEditingController(text: phone.text);
-        final details = await showDialog<List<String>>(
-          context: context,
-          barrierDismissible: false,
-          builder: (dialogContext) => AlertDialog(
-            title: const Text('पहली बार प्रोफाइल पूरी करें'),
-            content: Column(mainAxisSize: MainAxisSize.min, children: [
-              TextField(controller: nameController, decoration: const InputDecoration(labelText: 'पूरा नाम')),
-              TextField(controller: phoneController, keyboardType: TextInputType.phone, maxLength: 10, decoration: const InputDecoration(labelText: 'मोबाइल नंबर')),
-            ]),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('रद्द करें')),
-              ElevatedButton(
-                onPressed: () {
-                  final enteredName = nameController.text.trim();
-                  final enteredPhone = phoneController.text.replaceAll(RegExp(r'\D'), '');
-                  if (enteredName.length < 2 || !RegExp(r'^\d{10}$').hasMatch(enteredPhone)) return;
-                  Navigator.pop(dialogContext, [enteredName, enteredPhone]);
-                },
-                child: const Text('प्रोफाइल सेव करें'),
-              ),
-            ],
-          ),
-        );
-        nameController.dispose();
-        phoneController.dispose();
-        if (details == null) { return; }
-        await WorkerApi.post('/api/registerCustomerProfile', {
-          'name': details[0], 'phone': details[1], 'email': user.email ?? '',
-        });
-        profile = await db.collection('users').doc(user.uid).get();
-      }
-      final data = profile.data() ?? <String, dynamic>{};
-      if (!profile.exists || (data['role'] ?? 'customer') != 'customer' || data['active'] == false) {
-        await auth.signOut();
-        throw Exception('ग्राहक प्रोफाइल सत्यापित नहीं हो सकी।');
-      }
-      if (!mounted) return;
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => CustomerAccountScreen(onHome: () => Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (_) => const CustomerHome()), (route) => false,
-        ))),
-        (route) => false,
-      );
-    } on FirebaseAuthException catch (e) {
-      if (mounted) _msg('Google Login: ${e.message ?? e.code}');
-    } catch (e) {
-      if (mounted) _msg('Google Login: ${AppLabels.serverError(e)}');
-    } finally {
-      if (mounted) setState(() => busy = false);
-    }
-  }
-  Future<void> submit() async {
-    setState(() {
-      nameError = name.text.trim().length < 2 ? 'कम से कम 2 अक्षर का नाम डालें।' : null;
-      phoneError = !RegExp(r'^\d{10}$').hasMatch(phone.text.trim()) ? 'सही 10 अंकों का मोबाइल नंबर डालें।' : null;
-      emailError = !RegExp(r"^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+$", caseSensitive: false).hasMatch(email.text.trim()) ? 'सही ईमेल एड्रेस डालें।' : null;
-      passwordError = password.text.length < 6 ? 'पासवर्ड कम से कम 6 अक्षर का होना चाहिए।' : null;
-      confirmPasswordError = password.text != confirmPassword.text ? 'दोनों पासवर्ड मेल नहीं खाते।' : null;
-    });
-    if ([nameError, phoneError, emailError, passwordError, confirmPasswordError].any((e) => e != null)) return;
-
-    setState(() => busy = true);
-
-    try {
-      if (!RegistrationOtpSection.isVerified(email.text)) {
-        _msg('पहले ईमेल पर आया OTP Verify करें।');
-        return;
-      }
-      final credential = await AuthService().registerCustomer(
-        name: name.text,
-        phone: phone.text,
-        email: email.text,
-        password: password.text,
-      );
-      final createdUser = credential.user;
-      if (createdUser == null) {
-        throw Exception('अकाउंट बन गया, लेकिन Login Session नहीं मिला। कृपया लॉगिन करें।');
-      }
-      await createdUser.reload();
-      final profile = await db.collection('users').doc(createdUser.uid).get();
-      if (!profile.exists || profile.data()?['role'] != 'customer' || profile.data()?['active'] == false) {
-        await auth.signOut();
-        throw Exception('ग्राहक प्रोफाइल सत्यापित नहीं हो सकी। सहायता से संपर्क करें।');
-      }
-      TextInput.finishAutofillContext(shouldSave: false);
-      if (!mounted) return;
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => CustomerAccountScreen(onHome: () => Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (_) => const CustomerHome()),
-          (route) => false,
-        ))),
-        (route) => false,
-      );
-    } on FirebaseAuthException catch (e) {
-      if (!mounted) return;
-      if (e.code == 'email-already-in-use') {
-        setState(() => emailError = 'इस ईमेल से अकाउंट पहले से बना हुआ है।');
-      } else if (e.code == 'invalid-email') {
-        setState(() => emailError = 'सही ईमेल एड्रेस डालें।');
-      } else if (e.code == 'weak-password') {
-        setState(() => passwordError = 'पासवर्ड कमज़ोर है। कम से कम 6 अक्षर डालें।');
-      } else if (e.code == 'network-request-failed') {
-        _msg('इंटरनेट कनेक्शन जाँचें।');
-      } else {
-        _msg(e.message ?? 'रजिस्ट्रेशन पूरा नहीं हुआ।');
-      }
-    } catch (e) {
-      if (mounted) {
-        _msg('पंजीकरण में समस्या: $e');
-      }
-    } finally {
-      if (mounted) setState(() => busy = false);
-    }
-  }
-
-  void _msg(String value) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(value)));
-
-  @override
-  void dispose() {
-    name.clear();
-    phone.clear();
-    email.clear();
-    password.clear();
-    confirmPassword.clear();
-    TextInput.finishAutofillContext(shouldSave: false);
-    name.dispose();
-    phone.dispose();
-    email.dispose();
-    password.dispose();
-    confirmPassword.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(_english ? 'Customer Sign Up' : 'ग्राहक पंजीकरण'), backgroundColor: const Color(0xFF111B18), foregroundColor: Colors.white),
-        body: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
-          children: [
-            Align(alignment: Alignment.centerRight, child: TextButton.icon(
-              onPressed: () => setState(() => _english = !_english),
-              icon: const Icon(Icons.language, size: 18),
-              label: Text(_english ? 'English  |  हिन्दी' : 'हिन्दी  |  English'),
-            )),
-            Card(
-              elevation: 24,
-              clipBehavior: Clip.antiAlias,
-              color: const Color(0xF20B2025),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: const BorderSide(color: Color(0xFF9BC5AF), width: 1.0)),
-              child: Theme(data: Theme.of(context).copyWith(
-                brightness: Brightness.dark,
-                colorScheme: const ColorScheme.dark(primary: Color(0xFF65D7FF), secondary: Color(0xFFB99AFF), surface: Color(0xFF10202B)),
-                inputDecorationTheme: InputDecorationTheme(
-                  filled: true,
-                  fillColor: const Color(0xFF102630),
-                  labelStyle: const TextStyle(color: Color(0xFFB9D7E4)),
-                  hintStyle: const TextStyle(color: Color(0xFF7895A3)),
-                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFF456879))),
-                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFF65D7FF), width: 1.6)),
-                  errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFFFF7777))),
-                  focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: const BorderSide(color: Color(0xFFFF7777), width: 1.6)),
-                ),
-              ), child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
-                child: Column(children: [
-                  SizedBox(
-                height: 205,
-                width: double.infinity,
-                child: const CinematicLoginScene(),
-              ),
-                  const SizedBox(height: 8),
-Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      const SizedBox.shrink(),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('SANCHORE BAZAAR',
-                                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF9DDFFF))),
-                            SizedBox(height: 7),
-                            Text(_english ? 'Create your customer account' : 'अपना ग्राहक खाता बनाएँ',
-                                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-                            SizedBox(height: 5),
-                            Text('सांचोर बाज़ार से जुड़ें और खरीदारी करें।',
-                                style: TextStyle(color: Color(0xFFAAC3CF), height: 1.35, fontSize: 12)),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 18),
-                  AutofillGroup(child: Column(children: [
-          TextField(
-              controller: name,
-              onChanged: (_) { if (nameError != null) setState(() => nameError = null); },
-              textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(
-                  labelText: _english ? 'Full name' : 'पूरा नाम', errorText: nameError, border: const OutlineInputBorder())),
-          const SizedBox(height: 12),
-          TextField(
-              controller: phone,
-              onChanged: (_) { if (phoneError != null) setState(() => phoneError = null); },
-              keyboardType: TextInputType.phone,
-              decoration: InputDecoration(
-                  labelText: _english ? 'Mobile number' : 'मोबाइल नंबर', errorText: phoneError, border: const OutlineInputBorder())),
-          const SizedBox(height: 12),
-          TextField(
-              controller: email,
-              onChanged: (_) { setState(() { emailError = null; }); },
-              keyboardType: TextInputType.emailAddress,
-              autofillHints: const [],
-              decoration: InputDecoration(
-                  labelText: _english ? 'Email address' : 'ईमेल पता', errorText: emailError, border: const OutlineInputBorder())),
-          RegistrationOtpSection(email: email.text),
-          const SizedBox(height: 12),
-          TextField(
-              controller: password,
-              onChanged: (_) { if (passwordError != null) setState(() => passwordError = null); },
-              obscureText: hidePassword,
-              autofillHints: const [],
-              decoration: InputDecoration(
-                  labelText: _english ? 'Password (at least 6 characters)' : 'पासवर्ड (कम से कम 6 अक्षर)',
-                  errorText: passwordError,
-                  border: const OutlineInputBorder(),
-                  suffixIcon: IconButton(
-                      icon: Icon(hidePassword
-                          ? Icons.visibility_off
-                          : Icons.visibility),
-                      onPressed: () =>
-                          setState(() => hidePassword = !hidePassword)))),
-          const SizedBox(height: 12),
-          TextField(
-              controller: confirmPassword,
-              onChanged: (_) { if (confirmPasswordError != null) setState(() => confirmPasswordError = null); },
-              obscureText: hideConfirmPassword,
-              autofillHints: const [],
-              decoration: InputDecoration(
-                  labelText: _english ? 'Confirm password' : 'पासवर्ड दोबारा भरें',
-                  errorText: confirmPasswordError,
-                  border: const OutlineInputBorder(),
-                  suffixIcon: IconButton(
-                      icon: Icon(hideConfirmPassword
-                          ? Icons.visibility_off
-                          : Icons.visibility),
-                      onPressed: () => setState(
-                          () => hideConfirmPassword = !hideConfirmPassword)))),
-          const SizedBox(height: 18),
-          SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                  onPressed: busy ? null : submit,
-                  child: Text(busy ? 'खाता बनाया जा रहा है…' : 'खाता बनाएँ'))),
-          ])),
-                ]),
-              ),
-            ),
-            ),
-          ],
-        ),
-      );
-}
-
-class ShopProductsScreen extends StatefulWidget {
-  final String shopId, shopName;
-
-  const ShopProductsScreen(
-      {super.key, required this.shopId, required this.shopName});
-
-  @override
-  State<ShopProductsScreen> createState() => _ShopProductsScreenState();
-}
-
-class _ShopProductsScreenState extends State<ShopProductsScreen> {
-  final db = FirebaseFirestore.instance;
-  final cart = CartService();
-
-  Future<void> add(Map<String, dynamic> p, String id) async {
-    final price = (p['price'] as num?)?.toDouble() ?? 0;
-    final unit = (p['unit'] ?? 'नग').toString();
-    final stock = (p['stock'] as num?)?.toInt() ?? 0;
-    if (stock < 1) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('यह सामान अभी स्टॉक में उपलब्ध नहीं है।')),
-      );
-      return;
-    }
-
-    var quantity = 1;
-    final selectedQuantity = await showModalBottomSheet<int>(
-      context: context,
-      isScrollControlled: false,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (sheetContext) => StatefulBuilder(
-        builder: (sheetContext, setSheetState) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: 42,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: Colors.black26,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 18),
-                Row(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: SizedBox(
-                        width: 68,
-                        height: 68,
-                        child: false && p['imageVerified'] == true && (p['imageUrl'] ?? '').toString().startsWith('https://')
-                            ? Image.network(
-                                p['imageUrl'].toString(),
-                                cacheWidth: 136,
-                                cacheHeight: 136,
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) => Center(child: ProductVisual(value: p['productEmoji']?.toString(), name: p['name']?.toString(), size: 38)),
-                              )
-                            : ColoredBox(color: const Color(0xFFE8F4EE), child: Center(child: ProductVisual(value: p['productEmoji']?.toString(), name: p['name']?.toString(), size: 40))),
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            (p['name'] ?? 'सामान').toString(),
-                            style: const TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(height: 5),
-                          Text('₹${price.toStringAsFixed(2)} / $unit'),
-                          Text('उपलब्ध: $stock ${AppLabels.unitLabel(unit)}',
-                              style: const TextStyle(color: Colors.black54)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 22),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text('कितनी मात्रा चाहिए?',
-                        style: TextStyle(fontWeight: FontWeight.w700)),
-                    Row(
-                      children: [
-                        IconButton.filledTonal(
-                          onPressed: quantity > 1
-                              ? () => setSheetState(() => quantity--)
-                              : null,
-                          icon: const Icon(Icons.remove),
-                        ),
-                        SizedBox(
-                          width: 34,
-                          child: Text('$quantity',
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.w800)),
-                        ),
-                        IconButton.filledTonal(
-                          onPressed: quantity < stock
-                              ? () => setSheetState(() => quantity++)
-                              : null,
-                          icon: const Icon(Icons.add),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const Divider(height: 22),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text('सामान का कुल मूल्य',
-                        style: TextStyle(fontWeight: FontWeight.w700)),
-                    Text(
-                      '₹${(price * quantity).toStringAsFixed(2)}',
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w900,
-                        color: Color(0xFF087E58),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () => Navigator.pop(sheetContext, quantity),
-                    style: FilledButton.styleFrom(backgroundColor: const Color(0xFF087E58), foregroundColor: Colors.white),
-                    child: const Text('कार्ट में जोड़ें'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-
-    if (selectedQuantity == null || !mounted) return;
-    if (auth.currentUser == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('ऑर्डर करने के लिए पहले लॉगिन करें।')));
-      Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen()));
-      return;
-    }
-    try {
-      await cart.addItem(
-        productId: id,
-        shopId: widget.shopId,
-        name: (p['name'] ?? 'सामान').toString(),
-        price: price,
-        quantity: selectedQuantity,
-        unit: unit,
-        imageUrl: p['imageUrl']?.toString(), productEmoji: p['productEmoji']?.toString(),
-      );
-      if (mounted) {
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('$selectedQuantity $unit कार्ट में जुड़ गया'),
-            duration: const Duration(milliseconds: 1400),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(AppLabels.serverError(e))));
-      }
-    }
-  }
-
-  String stockCountLabel(Map<String, dynamic> p, String unit) {
-    final stock = (p['stock'] as num?)?.toInt() ?? 0;
-    return '₹${p['price']} / ${AppLabels.unitLabel(unit)}  •  ${stock > 0 && p['active'] == true ? 'केवल $stock उपलब्ध' : 'स्टॉक समाप्त'}';
-  }
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-      appBar: AppBar(title: Text(widget.shopName), actions: auth.currentUser == null ? [
-        TextButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())), icon: const Icon(Icons.login), label: const Text('लॉगिन')),
-      ] : [
-        IconButton(icon: const Icon(Icons.shopping_cart), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CartCheckoutScreen())))
-      ]),
-      body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-          // Customer query must explicitly constrain active products because
-          // Firestore rules only permit public reads when active == true.
-          stream: db
-              .collection('products')
-              .where('shopId', isEqualTo: widget.shopId)
-              .where('active', isEqualTo: true)
-              .snapshots(),
-          builder: (context, s) {
-            if (s.hasError) {
-              return Center(child: Padding(padding: const EdgeInsets.all(20), child: Text('सामान की सूची लोड नहीं हो सकी।\nकृपया दोबारा प्रयास करें।', textAlign: TextAlign.center)));
-            }
-            if (!s.hasData) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            if (s.data!.docs.isEmpty) {
-              return const Center(
-                  child: Text('इस दुकान पर अभी कोई सामान उपलब्ध नहीं है।'));
-            }
-
-            return ListView(
-                children: s.data!.docs.map((d) {
-              final p = d.data();
-              final unit = (p['unit'] ?? 'नग').toString();
-              return Card(
-                clipBehavior: Clip.antiAlias,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                  child: ListTile(
-                    leading: ClipRRect(
-                      borderRadius: BorderRadius.circular(14),
-                      child: SizedBox(
-                        width: 64,
-                        height: 64,
-                        child: false && p['imageVerified'] == true &&
-                                (p['imageUrl'] ?? '').toString().startsWith('https://')
-                            ? Image.network(
-                                p['imageUrl'].toString(),
-                                cacheWidth: 136,
-                                cacheHeight: 136,
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) => Center(
-                                  child: ProductVisual(
-                                    value: p['productEmoji']?.toString(),
-                                    name: p['name']?.toString(),
-                                    size: 34,
-                                  ),
-                                ),
-                              )
-                            : ColoredBox(
-                                color: const Color(0xFFE8F4EE),
-                                child: Center(
-                                  child: ProductVisual(
-                                    value: p['productEmoji']?.toString(),
-                                    name: p['name']?.toString(),
-                                    size: 38,
-                                  ),
-                                ),
-                              ),
-                      ),
-                    ),
-                    title: Text(p['name'] ?? 'सामान', style: const TextStyle(fontWeight: FontWeight.w800)),
-                    subtitle: Text(stockCountLabel(p, unit)),
-                    trailing: FilledButton.icon(onPressed: ((p['stock'] as num?)?.toInt() ?? 0) > 0 && p['active'] == true ? () => add(p, d.id) : null, style: FilledButton.styleFrom(backgroundColor: const Color(0xFF087E58), foregroundColor: Colors.white), icon: const Icon(Icons.add_shopping_cart), label: Text(((p['stock'] as num?)?.toInt() ?? 0) > 0 && p['active'] == true ? 'जोड़ें' : 'स्टॉक समाप्त')),
-                  ),
-                ),
-              );
-            }).toList());
-          }));
-}
-
-class CartCheckoutScreen extends StatefulWidget {
-  const CartCheckoutScreen({super.key});
-
-  @override
-  State<CartCheckoutScreen> createState() => _CartCheckoutScreenState();
-}
-
-class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
-  final cart = CartService(), orders = OrderService();
-  final customerName = TextEditingController();
-  final customerPhone = TextEditingController();
-  final house = TextEditingController();
-  final street = TextEditingController();
-  final area = TextEditingController();
-  final landmark = TextEditingController();
-  final city = TextEditingController();
-  final district = TextEditingController();
-  final stateName = TextEditingController(text: 'Rajasthan');
-  final pinCode = TextEditingController();
-  Position? checkoutPosition;
-  bool busy = false;
-  String paymentMethod = 'cod';
-  final couponController = TextEditingController();
-  String appliedCoupon = '';
-  double couponDiscount = 0;
-  bool couponBusy = false;
-  bool useWalletPoints = false;
-  int walletBalancePoints = 0;
-  int checkoutStep = 0;
-  String selectedAddressId = '';
-  bool checkingAddress = false;
-  final Map<String, bool> addressDeliveryStatus = {}; 
-
-  @override
-  void initState() {
-    super.initState();
-    _loadCustomerProfile();
-  }
-
-  Future<void> _loadCustomerProfile() async {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null) return;
-    try {
-      final doc = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
-      final data = doc.data() ?? {};
-      customerName.text = (data['name'] ?? user.displayName ?? '').toString();
-      customerPhone.text = (data['phone'] ?? '').toString();
-      final savedAddress = data['defaultAddress'];
-      if (savedAddress is Map) {
-        house.text = (savedAddress['house'] ?? '').toString();
-        street.text = (savedAddress['street'] ?? '').toString();
-        area.text = (savedAddress['area'] ?? '').toString();
-        landmark.text = (savedAddress['landmark'] ?? '').toString();
-        city.text = (savedAddress['city'] ?? '').toString();
-        district.text = (savedAddress['district'] ?? '').toString();
-        stateName.text = (savedAddress['state'] ?? 'Rajasthan').toString();
-        pinCode.text = (savedAddress['pinCode'] ?? '').toString();
-        final lat = savedAddress['latitude'], lon = savedAddress['longitude'];
-        if (lat is num && lon is num) checkoutPosition = Position(longitude: lon.toDouble(), latitude: lat.toDouble(), timestamp: DateTime.now(), accuracy: 0, altitude: 0, heading: 0, speed: 0, speedAccuracy: 0, altitudeAccuracy: 0, headingAccuracy: 0);
-      }
-      if (mounted) setState(() {});
-    } catch (_) {}
-  }
-
-  Future<void> applyCoupon(double amount) async {
-    if (couponController.text.trim().isEmpty) return;
-    setState(() => couponBusy = true);
-    try {
-      final result = await CouponService().validateCoupon(code: couponController.text, orderAmount: amount);
-      if (!mounted) return;
-      if (result == null) {
-        throw Exception('कूपन की जाँच नहीं हो सकी। कृपया दोबारा प्रयास करें।');
-      }
-      final discountValue = result['discount'];
-      if (discountValue is! num) {
-        throw Exception('कूपन की छूट की जानकारी सही नहीं है।');
-      }
-      setState(() {
-        appliedCoupon = (result['code'] ?? '').toString();
-        couponDiscount = discountValue.toDouble();
-      });
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('कूपन लागू हो गया। ₹${couponDiscount.toStringAsFixed(2)} की छूट मिली।')));
-    } catch (e) {
-      if (mounted) { setState(() { appliedCoupon = ''; couponDiscount = 0; }); ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e)))); }
-    } finally { if (mounted) setState(() => couponBusy = false); }
-  }
-
-  String get fullAddress => [house.text, street.text, area.text, landmark.text, city.text, district.text, stateName.text, pinCode.text].where((x) => x.trim().isNotEmpty).join(', ');
-
-  Future<void> useCurrentLocation() async {
-    try {
-      if (!await Geolocator.isLocationServiceEnabled()) throw Exception('फ़ोन का GPS चालू करें।');
-      var permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) permission = await Geolocator.requestPermission();
-      if (permission != LocationPermission.whileInUse && permission != LocationPermission.always) throw Exception('ऐप को लोकेशन की अनुमति दें।');
-      final position = await Geolocator.getCurrentPosition();
-      final uri = Uri.https('nominatim.openstreetmap.org', '/reverse', {'format':'jsonv2','lat':'${position.latitude}','lon':'${position.longitude}','addressdetails':'1'});
-      final response = await http.get(uri, headers: {'User-Agent':'SanchoreBazaar/1.0 (delivery address lookup)'}).timeout(const Duration(seconds: 12));
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body) as Map<String, dynamic>;
-        final a = (data['address'] as Map?)?.cast<String,dynamic>() ?? {};
-        house.text = (a['house_number'] ?? '').toString();
-        street.text = (a['road'] ?? a['pedestrian'] ?? '').toString();
-        area.text = (a['suburb'] ?? a['neighbourhood'] ?? a['village'] ?? '').toString();
-        landmark.text = '';
-        city.text = (a['city'] ?? a['town'] ?? a['village'] ?? a['county'] ?? '').toString();
-        district.text = (a['state_district'] ?? a['county'] ?? '').toString();
-        stateName.text = (a['state'] ?? 'Rajasthan').toString();
-        pinCode.text = (a['postcode'] ?? '').toString();
-      }
-      if (!mounted) return;
-      setState(() => checkoutPosition = position);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pinCode.text.isEmpty ? 'लोकेशन मिल गई। अब PIN कोड और बाकी पता भरें।' : 'लोकेशन से पता भर दिया गया है। कृपया एक बार जाँच लें।')));
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('लोकेशन से पता नहीं मिल सका। कृपया पता स्वयं भरें।')));
-    }
-  }
-
-  Future<void> _changeCartQuantity(String productId, int quantity) async {
-    try {
-      await cart.updateQuantity(productId: productId, quantity: quantity);
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))));
-    }
-  }
-
-  Future<void> checkout(
-      List<QueryDocumentSnapshot<Map<String, dynamic>>> docs) async {
-    final pin = pinCode.text.trim();
-    if (customerName.text.trim().length < 2 || customerPhone.text.replaceAll(RegExp(r'\D'), '').length < 10 || fullAddress.trim().length < 15 || !RegExp(r'^\d{6}$').hasMatch(pin)) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('पूरा पता, 6 अंकों का PIN, नाम और 10 अंकों का मोबाइल नंबर भरें।')));
-      return;
-    }
-    final lat = checkoutPosition?.latitude;
-    final lon = checkoutPosition?.longitude;
-
-    final groups = <String, List<Map<String, dynamic>>>{};
-
-    for (final d in docs) {
-      final x = d.data();
-      final shop = (x['shopId'] ?? '').toString();
-      groups.putIfAbsent(shop, () => []).add(
-          {'productId': x['productId'] ?? d.id, 'quantity': x['quantity']});
-    }
-
-    setState(() => busy = true);
-
-    try {
-      // Friendly pre-check; Worker repeats this atomically at order time.
-      for (final item in docs) {
-        final productId = (item.data()['productId'] ?? item.id).toString();
-        final live = await db.collection('products').doc(productId).get();
-        final data = live.data() ?? <String, dynamic>{};
-        final stock = (data['stock'] as num?)?.toInt() ?? 0;
-        final wanted = (item.data()['quantity'] as num?)?.toInt() ?? 0;
-        if (!live.exists || data['active'] != true || stock < wanted) {
-          throw Exception('${data['name'] ?? item.data()['name'] ?? 'एक सामान'} में केवल $stock उपलब्ध हैं। कार्ट में मात्रा बदलें या सामान हटाएँ।');
-        }
-      }
-      final currentUser = FirebaseAuth.instance.currentUser;
-      if (currentUser != null) {
-        await WorkerApi.post('/api/updateCustomerProfile', {
-          'name': customerName.text.trim(), 'phone': customerPhone.text.trim(),
-          'defaultAddress': {'house': house.text.trim(), 'street': street.text.trim(), 'area': area.text.trim(), 'landmark': landmark.text.trim(), 'city': city.text.trim(), 'district': district.text.trim(), 'state': stateName.text.trim(), 'pinCode': pin, 'latitude': lat, 'longitude': lon, 'fullAddress': fullAddress},
-        });
-      }
-      final created = await orders.createMultiShopOrder(
-          groups: groups.entries
-              .map((e) => {'shopId': e.key, 'items': e.value})
-              .toList(),
-          address: fullAddress,
-          customerName: customerName.text.trim(),
-          customerPhone: customerPhone.text.trim(),
-          latitude: lat,
-          longitude: lon,
-          pinCode: pin,
-          paymentMethod: paymentMethod,
-          couponCode: appliedCoupon,
-          useWalletPoints: useWalletPoints);
-
-      final paymentSessionId = (created['paymentSessionId'] ?? '').toString();
-      if (paymentMethod == 'paytm' && paymentSessionId.isNotEmpty) {
-        final payment = await PaymentService().initiatePaytm(paymentSessionId);
-        if (!mounted) return;
-        final paid = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => PaytmCheckoutScreen(
-          checkoutUrl: payment['checkoutUrl'].toString(), sessionId: paymentSessionId,
-        )));
-        if (paid != true) {
-          if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('भुगतान की पुष्टि बाकी है। इसलिए सामान की सूची अभी खाली नहीं की गई है।')));
-          return;
-        }
-      }
-
-      await cart.clearCart();
-      if (mounted) {
-        final orderIds = (created['orderIds'] is List)
-            ? (created['orderIds'] as List).map((e) => e.toString()).toList()
-            : <String>[(created['orderId'] ?? '').toString()].where((e) => e.isNotEmpty).toList();
-        await Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => OrderSuccessScreen(
-          orderIds: orderIds,
-          paymentSuccessful: ((created['paymentMethod'] ?? paymentMethod).toString() == 'wallet') || (paymentMethod == 'paytm' && paymentSessionId.isNotEmpty),
-          paymentMethod: (created['paymentMethod'] ?? paymentMethod).toString(),
-        )));
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('ऑर्डर पूरा नहीं हो सका। ${AppLabels.serverError(e)}')));
-      }
-    } finally {
-      if (mounted) setState(() => busy = false);
-    }
-  }
-
-  @override
-  void dispose() {
-    customerName.dispose(); customerPhone.dispose(); house.dispose(); street.dispose(); area.dispose(); landmark.dispose(); city.dispose(); district.dispose(); stateName.dispose(); pinCode.dispose(); couponController.dispose();
-    super.dispose();
-  }
-
-  void _selectSavedAddress(String id, Map<String, dynamic> a) {
-    customerName.text = (a['customerName'] ?? a['name'] ?? customerName.text).toString();
-    customerPhone.text = (a['phone'] ?? customerPhone.text).toString();
-    house.text = (a['house'] ?? '').toString();
-    street.text = (a['street'] ?? '').toString();
-    area.text = (a['area'] ?? '').toString();
-    landmark.text = (a['landmark'] ?? '').toString();
-    city.text = (a['city'] ?? '').toString();
-    district.text = (a['district'] ?? '').toString();
-    stateName.text = (a['state'] ?? 'Rajasthan').toString();
-    pinCode.text = (a['pinCode'] ?? '').toString();
-    final loc = a['location'];
-    final lat = a['latitude'] ?? (loc is GeoPoint ? loc.latitude : null);
-    final lon = a['longitude'] ?? (loc is GeoPoint ? loc.longitude : null);
-    if (lat is num && lon is num) {
-      checkoutPosition = Position(longitude: lon.toDouble(), latitude: lat.toDouble(), timestamp: DateTime.now(), accuracy: 0, altitude: 0, heading: 0, speed: 0, speedAccuracy: 0, altitudeAccuracy: 0, headingAccuracy: 0);
-      selectedAddressId = id;
-    } else {
-      checkoutPosition = null;
-      selectedAddressId = id;
-    }
-    setState(() {});
-  }
-
-  Future<void> _addAddress() async {
-    await Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerAccountScreen()));
-    if (mounted) setState(() {});
-  }
-
-  Future<void> _checkAndSelectAddress(String id, Map<String, dynamic> address, {double? latitude, double? longitude}) async {
-    setState(() => checkingAddress = true);
-    try {
-      final available = await ServiceAreaService().isLocationServiceable(pinCode: (address['pinCode'] ?? '').toString(), latitude: latitude, longitude: longitude);
-      if (!mounted) return;
-      setState(() => addressDeliveryStatus[id] = available);
-      if (available) {
-        _selectSavedAddress(id, address);
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('इस पते पर अभी सांचौर बाज़ार की डिलीवरी उपलब्ध नहीं है।')));
-      }
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('डिलीवरी क्षेत्र की जाँच नहीं हो सकी। ${AppLabels.serverError(e)}')));
-    } finally {
-      if (mounted) setState(() => checkingAddress = false);
-    }
-  }
-
-  Future<bool> _customerAndShopCodAllowed(List<QueryDocumentSnapshot<Map<String, dynamic>>> docs) async {
-    final user = auth.currentUser;
-    if (user == null) return false;
-    final profile = await db.collection('users').doc(user.uid).get();
-    final customer = profile.data() ?? <String, dynamic>{};
-    if (customer['codEnabled'] == false || customer['codDisabled'] == true) return false;
-    final shopIds = docs.map((d) => (d.data()['shopId'] ?? '').toString()).where((id) => id.isNotEmpty).toSet();
-    for (final shopId in shopIds) {
-      final shop = await db.collection('shops').doc(shopId).get();
-      final data = shop.data() ?? <String, dynamic>{};
-      if (!shop.exists || data['codEnabled'] == false || data['codDisabled'] == true) return false;
-    }
-    return true;
-  }
-
-  Future<void> _continueStep(List<QueryDocumentSnapshot<Map<String, dynamic>>> docs) async {
-    if (checkoutStep == 0) {
-      setState(() => checkoutStep = 1);
-      return;
-    }
-    if (checkoutStep == 1) {
-      setState(() => checkoutStep = 2);
-      return;
-    }
-    if (checkoutStep == 2) {
-      if (fullAddress.trim().length < 10 || !RegExp(r'^\d{6}$').hasMatch(pinCode.text.trim())) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('डिलीवरी के लिए सेव किया हुआ पता चुनें या GPS से पूरा पता भरें।')));
-        return;
-      }
-      setState(() => checkingAddress = true);
-      try {
-        final available = await ServiceAreaService().isLocationServiceable(pinCode: pinCode.text.trim(), latitude: checkoutPosition?.latitude, longitude: checkoutPosition?.longitude);
-        if (!mounted) return;
-        if (!available) {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('इस पते पर अभी डिलीवरी उपलब्ध नहीं है। दूसरा पता चुनें।')));
-          return;
-        }
-        setState(() => checkoutStep = 3);
-      } catch (e) {
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('डिलीवरी क्षेत्र की जाँच नहीं हो सकी। ${AppLabels.serverError(e)}')));
-      } finally {
-        if (mounted) setState(() => checkingAddress = false);
-      }
-      return;
-    }
-    checkout(docs);
-  }
-
-  Widget _stepHeader() {
-    const labels = ['कार्ट', 'कूपन', 'पता', 'भुगतान'];
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-      child: Row(children: List.generate(4, (i) {
-        final active = i <= checkoutStep;
-        return Expanded(child: Row(children: [
-          CircleAvatar(radius: 14, backgroundColor: active ? const Color(0xFF087E58) : const Color(0xFFE6EAE8), child: Text('${i + 1}', style: TextStyle(color: active ? Colors.white : Colors.black54, fontWeight: FontWeight.bold, fontSize: 12))),
-          const SizedBox(width: 5),
-          Flexible(child: Text(labels[i], overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, fontWeight: active ? FontWeight.w800 : FontWeight.w500, color: active ? const Color(0xFF087E58) : Colors.black54))),
-          if (i != 3) Expanded(child: Container(height: 2, margin: const EdgeInsets.symmetric(horizontal: 5), color: i < checkoutStep ? const Color(0xFF087E58) : const Color(0xFFE6EAE8))),
-        ]));
-      })),
-    );
-  }
-
-  Widget _couponCard(String code, Map<String, dynamic> data, double total) {
-    final type = (data['discountType'] ?? '').toString();
-    final value = (data['discountValue'] as num?)?.toDouble() ?? 0;
-    final minimum = (data['minimumOrder'] as num?)?.toDouble() ?? 0;
-    final title = type == 'percentage' ? '${value.toStringAsFixed(0)}% की छूट' : '₹${value.toStringAsFixed(0)} की छूट';
-    final eligible = total >= minimum;
-    return Card(margin: const EdgeInsets.only(bottom: 10), child: Padding(padding: const EdgeInsets.all(13), child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-      Container(width: 44, height: 44, decoration: BoxDecoration(color: const Color(0xFFEAF6EF), borderRadius: BorderRadius.circular(12)), child: const Icon(Icons.local_offer_outlined, color: Color(0xFF087E58))),
-      const SizedBox(width: 10),
-      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)), Text(code, style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF087E58))), Text(minimum > 0 && total < minimum ? '₹${(minimum - total).toStringAsFixed(0)} और जोड़ें, फिर यह ऑफर मिलेगा' : minimum > 0 ? 'कम से कम ₹${minimum.toStringAsFixed(0)} की खरीद पर' : 'सभी योग्य ऑर्डर पर', style: const TextStyle(fontSize: 12, color: Colors.black54))])),
-      TextButton(onPressed: !eligible || couponBusy ? null : () { couponController.text = code; applyCoupon(total); }, child: Text(appliedCoupon == code ? 'लागू है' : 'लागू करें')),
-    ])));
-  }
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(checkoutStep == 0 ? 'आपका कार्ट' : checkoutStep == 1 ? 'कूपन और ऑफर' : checkoutStep == 2 ? 'डिलीवरी का पता' : 'भुगतान का तरीका'),
-      leading: checkoutStep > 0 ? IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => setState(() => checkoutStep--)) : null,
-    ),
-    body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-      stream: cart.getCart(),
-      builder: (context, s) {
-        if (s.hasError) return const Center(child: Text('कार्ट लोड नहीं हुआ'));
-        if (!s.hasData) return const Center(child: CircularProgressIndicator());
-        final docs = s.data!.docs;
-        if (docs.isEmpty) return const Center(child: Text('आपका कार्ट खाली है'));
-        final total = docs.fold<double>(0, (sum, d) {
-          final item = d.data();
-          return sum + ((item['price'] as num?)?.toDouble() ?? 0) * ((item['quantity'] as num?)?.toInt() ?? 0);
-        });
-        final payablePreview = (total - couponDiscount).clamp(0, total).toDouble();
-        final maxWalletDiscount = (payablePreview < total * 0.25 ? payablePreview : total * 0.25);
-        final maxWalletPoints = (maxWalletDiscount * 100).floor();
-        final previewRedeemPoints = walletBalancePoints < maxWalletPoints ? walletBalancePoints : maxWalletPoints;
-        final walletPreviewDiscount = useWalletPoints ? previewRedeemPoints / 100 : 0.0;
-        final displayPayablePreview = (payablePreview - walletPreviewDiscount).clamp(0.0, payablePreview).toDouble();
-        return Column(children: [
-          _stepHeader(),
-          Expanded(child: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 18), children: [
-            if (checkoutStep == 0) ...[
-              Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('आपके चुने हुए सामान', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
-                const SizedBox(height: 8),
-                ...docs.map((d) {
-                  final x = d.data();
-                  final quantity = (x['quantity'] as num?)?.toInt() ?? 1;
-                  final price = (x['price'] as num?)?.toDouble() ?? 0;
-                  final imageUrl = (x['imageUrl'] ?? '').toString();
-                  return Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Row(children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: SizedBox(
-                        width: 62,
-                        height: 62,
-                        child: false && x['imageVerified'] == true && imageUrl.startsWith('https://')
-                            ? Image.network(
-                                imageUrl,
-                                cacheWidth: 124,
-                                cacheHeight: 124,
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) => Center(
-                                  child: ProductVisual(
-                                    value: x['productEmoji']?.toString(),
-                                    name: x['name']?.toString(),
-                                    size: 32,
-                                  ),
-                                ),
-                              )
-                            : ColoredBox(
-                                color: const Color(0xFFEAF6EF),
-                                child: Center(
-                                  child: ProductVisual(
-                                    value: x['productEmoji']?.toString(),
-                                    name: x['name']?.toString(),
-                                    size: 36,
-                                  ),
-                                ),
-                              ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text((x['name'] ?? 'सामान').toString(), style: const TextStyle(fontWeight: FontWeight.w800)), Text('₹${price.toStringAsFixed(2)} × $quantity', style: const TextStyle(color: Colors.black54, fontSize: 12)), Text('₹${(price * quantity).toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w800))])),
-                    IconButton(onPressed: () => _changeCartQuantity(d.id, quantity - 1), icon: const Icon(Icons.remove_circle_outline)),
-                    Text('$quantity', style: const TextStyle(fontWeight: FontWeight.w900)),
-                    IconButton(onPressed: () => _changeCartQuantity(d.id, quantity + 1), icon: const Icon(Icons.add_circle_outline, color: Color(0xFF087E58))),
-                    IconButton(onPressed: () => cart.removeItem(d.id), icon: const Icon(Icons.delete_outline, color: Colors.redAccent)),
-                  ]));
-                }),
-                const Divider(),
-                InkWell(onTap: () => Navigator.pop(context), child: const Padding(padding: EdgeInsets.symmetric(vertical: 9), child: Row(children: [Icon(Icons.add_circle_outline, color: Color(0xFF087E58)), SizedBox(width: 8), Text('और सामान जोड़ें', style: TextStyle(color: Color(0xFF087E58), fontWeight: FontWeight.w900))]))),
-              ]))),
-              Card(child: ListTile(leading: const Icon(Icons.lock_outline, color: Color(0xFF087E58)), title: const Text('सुरक्षित ऑर्डर'), subtitle: const Text('आगे बढ़ने पर ऑफर, पता और भुगतान चुनें।'))),
-            ],
-            if (checkoutStep == 1) ...[
-              Container(padding: const EdgeInsets.all(15), decoration: BoxDecoration(color: const Color(0xFFEAF6EF), borderRadius: BorderRadius.circular(14)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('हर ऑर्डर पर बचत करें', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17)), const SizedBox(height: 4), Text('आपके सामान का कुल ₹${total.toStringAsFixed(2)} है। उपलब्ध कूपन लगाएँ।') ])),
-              const SizedBox(height: 12),
-              Card(child: Padding(padding: const EdgeInsets.all(12), child: Row(children: [Expanded(child: TextField(controller: couponController, textCapitalization: TextCapitalization.characters, decoration: const InputDecoration(isDense: true, hintText: 'कूपन कोड डालें'))), const SizedBox(width: 8), FilledButton(onPressed: couponBusy ? null : () => applyCoupon(total), child: Text(couponBusy ? 'जाँच...' : 'लागू करें'))]))),
-              if (appliedCoupon.isNotEmpty) Card(color: const Color(0xFFEAF6EF), child: ListTile(leading: const Icon(Icons.verified, color: Color(0xFF087E58)), title: Text('$appliedCoupon लागू हो गया'), subtitle: Text('आपकी बचत ₹${couponDiscount.toStringAsFixed(2)}'), trailing: IconButton(onPressed: () => setState(() { appliedCoupon = ''; couponDiscount = 0; couponController.clear(); }), icon: const Icon(Icons.close)))),
-              const SizedBox(height: 8),
-              const Text('आपके लिए उपलब्ध ऑफर', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17)),
-              StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(stream: db.collection('coupons').where('active', isEqualTo: true).snapshots(), builder: (context, coupons) {
-                if (coupons.hasError) return const Padding(padding: EdgeInsets.all(12), child: Text('ऑफर अभी लोड नहीं हो पाए।'));
-                if (!coupons.hasData) return const Padding(padding: EdgeInsets.all(18), child: Center(child: CircularProgressIndicator()));
-                final eligibleCoupons = coupons.data!.docs.where((d) {
-                  final end = d.data()['endAt'];
-                  final start = d.data()['startAt'];
-                  final now = DateTime.now();
-                  final endDate = end is Timestamp ? end.toDate() : end is String ? DateTime.tryParse(end) : null;
-                  final startDate = start is Timestamp ? start.toDate() : start is String ? DateTime.tryParse(start) : null;
-                  return (endDate == null || !now.isAfter(endDate)) && (startDate == null || !now.isBefore(startDate));
-                }).toList();
-                if (eligibleCoupons.isEmpty) return const Card(child: Padding(padding: EdgeInsets.all(16), child: Text('अभी कोई सक्रिय कूपन उपलब्ध नहीं है।')));
-                return Column(children: eligibleCoupons.map((d) => _couponCard(d.id, d.data(), total)).toList());
-              }),
-            ],
-            if (checkoutStep == 2) ...[
-              Card(color: const Color(0xFFEAF6EF), child: const Padding(padding: EdgeInsets.all(13), child: Row(children: [Icon(Icons.location_on, color: Color(0xFF087E58)), SizedBox(width: 9), Expanded(child: Text('वह पता चुनें जहाँ सांचौर बाज़ार डिलीवरी कर सके।', style: TextStyle(fontWeight: FontWeight.w700)))]))),
-              const SizedBox(height: 8),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('सेव किए हुए पते', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900)), TextButton.icon(onPressed: _addAddress, icon: const Icon(Icons.add), label: const Text('नया पता'))]),
-              StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(stream: db.collection('users').doc(auth.currentUser!.uid).collection('addresses').orderBy('createdAt', descending: true).snapshots(), builder: (context, saved) {
-                if (saved.hasError) return const Card(child: Padding(padding: EdgeInsets.all(12), child: Text('सेव किए पते लोड नहीं हो पाए।')));
-                if (!saved.hasData) return const Center(child: CircularProgressIndicator());
-                if (saved.data!.docs.isEmpty) return const Card(child: Padding(padding: EdgeInsets.all(16), child: Text('अभी कोई पता सेव नहीं है। नया पता जोड़ें।')));
-                return Column(children: saved.data!.docs.map((doc) {
-                  final a = doc.data();
-                  final loc = a['location'];
-                  final lat = a['latitude'] ?? (loc is GeoPoint ? loc.latitude : null);
-                  final lon = a['longitude'] ?? (loc is GeoPoint ? loc.longitude : null);
-                  final hasCoords = lat is num && lon is num;
-                  final hasPin = RegExp(r'^\d{6}$').hasMatch((a['pinCode'] ?? '').toString());
-                  final selected = selectedAddressId == doc.id;
-                  final status = addressDeliveryStatus[doc.id];
-                  final label = !hasPin ? '6 अंकों का PIN कोड जोड़ें' : status == null ? 'टैप करके डिलीवरी क्षेत्र जाँचें' : status ? 'डिलीवरी उपलब्ध' : 'इस पते पर डिलीवरी उपलब्ध नहीं';
-                  final statusColor = status == true ? const Color(0xFF087E58) : status == false ? Colors.redAccent : Colors.black54;
-                  return Card(child: InkWell(onTap: hasPin && !checkingAddress ? () => _checkAndSelectAddress(doc.id, a, latitude: hasCoords ? (lat as num).toDouble() : null, longitude: hasCoords ? (lon as num).toDouble() : null) : null, child: Padding(padding: const EdgeInsets.all(12), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Icon(selected ? Icons.radio_button_checked : Icons.radio_button_off, color: selected ? const Color(0xFF087E58) : Colors.black45), const SizedBox(width: 10),
-                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text((a['label'] ?? 'घर').toString(), style: const TextStyle(fontWeight: FontWeight.w900)), const SizedBox(height: 4), Text((a['address'] ?? '').toString(), style: const TextStyle(fontSize: 13)), Text('फोन: ${(a['phone'] ?? customerPhone.text).toString()}', style: const TextStyle(fontSize: 12, color: Colors.black54)), const SizedBox(height: 5), Text(checkingAddress ? 'डिलीवरी क्षेत्र जाँचा जा रहा है…' : label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: statusColor))])),
-                    if (selected) const Icon(Icons.check_circle, color: Color(0xFF087E58)),
-                  ]))));
-                }).toList());
-              }),
-              const SizedBox(height: 8),
-              OutlinedButton.icon(onPressed: busy ? null : useCurrentLocation, icon: const Icon(Icons.my_location), label: const Text('वर्तमान लोकेशन से पता चुनें')),
-              if (fullAddress.isNotEmpty) Card(child: ListTile(leading: const Icon(Icons.location_on_outlined), title: Text(customerName.text), subtitle: Text('$fullAddress\n${customerPhone.text}'))),
-            ],
-            if (checkoutStep == 3) ...[
-              Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('डिलीवरी यहाँ होगी', style: TextStyle(fontWeight: FontWeight.w900)), const SizedBox(height: 6), Text(fullAddress), Text('${customerName.text} • ${customerPhone.text}', style: const TextStyle(color: Colors.black54))]))),
-              const SizedBox(height: 10),
-              StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-                stream: db.collection('users').doc(auth.currentUser!.uid).snapshots(),
-                builder: (context, walletSnapshot) {
-                  final points = (walletSnapshot.data?.data()?['pointsBalance'] as num?)?.toInt() ?? 0;
-                  if (walletBalancePoints != points) {
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      if (mounted && walletBalancePoints != points) setState(() => walletBalancePoints = points);
-                    });
-                  }
-                  final maxWalletDiscount = payablePreview < total * 0.25 ? payablePreview : total * 0.25;
-                  final possiblePoints = (maxWalletDiscount * 100).floor();
-                  final redeemPoints = points < possiblePoints ? points : possiblePoints;
-                  final saving = redeemPoints / 100;
-                  return Card(color: const Color(0xFFF0F8F5), child: CheckboxListTile(
-                    value: useWalletPoints && redeemPoints > 0,
-                    onChanged: redeemPoints <= 0 ? null : (value) => setState(() => useWalletPoints = value == true),
-                    secondary: const Icon(Icons.account_balance_wallet, color: Color(0xFF087E58)),
-                    title: Text('वॉलेट पॉइंट इस्तेमाल करें ($points उपलब्ध)', style: const TextStyle(fontWeight: FontWeight.w900)),
-                    subtitle: Text(redeemPoints > 0
-                        ? '$redeemPoints पॉइंट से ₹${saving.toStringAsFixed(2)} तक की छूट मिलेगी। प्रति ऑर्डर सामान के मूल्य की अधिकतम 25% छूट मिलेगी।'
-                        : 'अभी इस्तेमाल करने के लिए पॉइंट नहीं हैं।'),
-                    controlAffinity: ListTileControlAffinity.trailing,
-                  ));
-                },
-              ),
-              const SizedBox(height: 8),
-              const Text('भुगतान का तरीका चुनें', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
-              StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(stream: db.collection('settings').doc('payment').snapshots(), builder: (context, paymentSnapshot) {
-                final globalCodEnabled = paymentSnapshot.data?.data()?['codEnabled'] != false;
-                return FutureBuilder<bool>(future: _customerAndShopCodAllowed(docs), builder: (context, eligibility) {
-                  final codEnabled = globalCodEnabled && eligibility.data == true;
-                  if (!codEnabled && paymentMethod == 'cod') paymentMethod = 'paytm';
-                  return Column(children: [
-                    if (eligibility.connectionState == ConnectionState.waiting) const LinearProgressIndicator(),
-                    if (codEnabled) Card(child: RadioListTile<String>(value: 'cod', groupValue: paymentMethod, onChanged: (v) => setState(() => paymentMethod = v!), title: const Text('सामान मिलने पर नकद भुगतान'), subtitle: const Text('सामान मिलने पर नकद भुगतान'), secondary: const Icon(Icons.payments_outlined, color: Color(0xFF087E58)))),
-                    if (!codEnabled && eligibility.connectionState != ConnectionState.waiting) const Card(child: ListTile(leading: Icon(Icons.info_outline), title: Text('इस ऑर्डर पर COD उपलब्ध नहीं है'), subtitle: Text('एडमिन की सेटिंग के अनुसार ऑनलाइन भुगतान चुनें।'))),
-                    Card(child: RadioListTile<String>(value: 'paytm', groupValue: paymentMethod, onChanged: (v) => setState(() => paymentMethod = v!), title: const Text('UPI या ऑनलाइन भुगतान'), subtitle: const Text('PhonePe, Google Pay, Paytm UPI और अन्य उपलब्ध भुगतान तरीके'), secondary: const Icon(Icons.account_balance_wallet_outlined, color: Color(0xFF087E58)))),
-                    if (paymentMethod == 'paytm') Card(child: Padding(padding: const EdgeInsets.all(13), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('सुरक्षित पेमेंट गेटवे', style: TextStyle(fontWeight: FontWeight.w900)), const SizedBox(height: 10), Wrap(spacing: 8, runSpacing: 8, children: const [Chip(avatar: Icon(Icons.qr_code, size: 17), label: Text('UPI / QR')), Chip(avatar: Icon(Icons.credit_card, size: 17), label: Text('डेबिट / क्रेडिट कार्ड')), Chip(avatar: Icon(Icons.account_balance, size: 17), label: Text('नेट बैंकिंग'))]), const Text('अगली स्क्रीन पर आपके पेमेंट गेटवे में उपलब्ध विकल्प दिखेंगे। PhonePe या अन्य UPI ऐप की उपलब्धता गेटवे कॉन्फ़िगरेशन पर निर्भर है।', style: TextStyle(fontSize: 12, color: Colors.black54))]))),
-                  ]);
-                });
-              }),
-              const SizedBox(height: 12),
-              Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(children: [
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('सामान का कुल'), Text('₹${total.toStringAsFixed(2)}')]),
-                if (couponDiscount > 0) Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('कूपन की बचत'), Text('- ₹${couponDiscount.toStringAsFixed(2)}', style: const TextStyle(color: Color(0xFF087E58), fontWeight: FontWeight.w800))]),
-                if (walletPreviewDiscount > 0) Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('वॉलेट की छूट'), Text('- ₹${walletPreviewDiscount.toStringAsFixed(2)}', style: const TextStyle(color: Color(0xFF087E58), fontWeight: FontWeight.w800))]),
-                const Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text('डिलीवरी / प्लेटफॉर्म शुल्क'), Text('अंतिम गणना अगले चरण में')]),
-                const Divider(),
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('अभी का अनुमानित कुल', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16)), Text('₹${displayPayablePreview.toStringAsFixed(2)}+', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20, color: Color(0xFF087E58)))]),
-                const Text('अंतिम रकम में लागू डिलीवरी/प्लेटफॉर्म शुल्क सर्वर की गणना के अनुसार जुड़ेंगे।', style: TextStyle(fontSize: 11, color: Colors.black54)),
-              ]))),
-            ],
-          ])),
-          SafeArea(top: false, child: Container(padding: const EdgeInsets.fromLTRB(16, 10, 16, 12), decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, boxShadow: const [BoxShadow(color: Color(0x18000000), blurRadius: 12, offset: Offset(0, -3))]), child: Row(children: [
-            Expanded(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [Text('${docs.fold<int>(0, (a, d) => a + ((d.data()['quantity'] as num?)?.toInt() ?? 0))} आइटम', style: const TextStyle(fontSize: 12, color: Colors.black54)), Text('₹${displayPayablePreview.toStringAsFixed(2)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900))])),
-            Expanded(flex: 2, child: FilledButton(onPressed: busy || checkingAddress ? null : () => _continueStep(docs), style: FilledButton.styleFrom(backgroundColor: const Color(0xFF087E58), foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))), child: Text(busy || checkingAddress ? 'जाँच हो रही है…' : checkoutStep == 0 ? 'आगे बढ़ें' : checkoutStep == 3 ? (paymentMethod == 'paytm' ? 'भुगतान करें और ऑर्डर दें' : 'ऑर्डर दें') : 'आगे बढ़ें', style: const TextStyle(fontWeight: FontWeight.w900)))),
-          ]))),
-        ]);
-      },
-    ),
-  );
-}
-
-class ShopkeeperPanel extends StatefulWidget {
-  const ShopkeeperPanel({super.key});
-
-  @override
-  State<ShopkeeperPanel> createState() => _ShopkeeperPanelState();
-}
-
-class _ShopkeeperPanelState extends State<ShopkeeperPanel> {
-  final service = ShopkeeperService();
-
-  Future<void> _requestNewShop() async {
-    final name = TextEditingController();
-    final category = TextEditingController();
-    final address = TextEditingController();
-    final phone = TextEditingController();
-    final owner = TextEditingController();
-    final photo = TextEditingController();
-    final formKey = GlobalKey<FormState>();
-    final data = await showDialog<Map<String, String>>(context: context, builder: (ctx) => AlertDialog(
-      title: const Text('नई दुकान जोड़ने की रिक्वेस्ट'),
-      content: SizedBox(width: 420, child: SingleChildScrollView(child: Form(key: formKey, child: Column(mainAxisSize: MainAxisSize.min, children: [
-        TextFormField(controller: name, decoration: const InputDecoration(labelText: 'दुकान का नाम *'), validator: (v) => (v ?? '').trim().length < 2 ? 'दुकान का नाम भरें' : null),
-        TextFormField(controller: category, decoration: const InputDecoration(labelText: 'दुकान की श्रेणी *'), validator: (v) => (v ?? '').trim().length < 2 ? 'श्रेणी भरें' : null),
-        TextFormField(controller: address, decoration: const InputDecoration(labelText: 'पूरा पता / क्षेत्र *'), maxLines: 2, validator: (v) => (v ?? '').trim().length < 5 ? 'पूरा पता भरें' : null),
-        TextFormField(controller: phone, keyboardType: TextInputType.phone, decoration: const InputDecoration(labelText: 'दुकान का मोबाइल नंबर *'), validator: (v) => (v ?? '').replaceAll(RegExp(r'\D'), '').length < 8 ? 'सही मोबाइल नंबर भरें' : null),
-        TextFormField(controller: owner, decoration: const InputDecoration(labelText: 'मालिक का नाम *'), validator: (v) => (v ?? '').trim().length < 2 ? 'मालिक का नाम भरें' : null),
-        TextFormField(controller: photo, decoration: const InputDecoration(labelText: 'दुकान की फोटो URL (वैकल्पिक)')),
-        const SizedBox(height: 8), const Text('दुकान Admin की मंजूरी के बाद ही जुड़ेगी।', style: TextStyle(fontSize: 12, color: Colors.black54)),
-      ])))),
-      actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('रद्द करें')), FilledButton(onPressed: () { if (formKey.currentState?.validate() == true) Navigator.pop(ctx, {'name': name.text, 'category': category.text, 'address': address.text, 'phone': phone.text, 'ownerName': owner.text, 'photoUrl': photo.text}); }, child: const Text('रिक्वेस्ट भेजें'))],
-    ));
-    name.dispose(); category.dispose(); address.dispose(); phone.dispose(); owner.dispose(); photo.dispose();
-    if (data == null) return;
-    try {
-      await service.addShop(name: data['name']!, category: data['category']!, address: data['address']!, phone: data['phone']!, ownerName: data['ownerName']!, photoUrl: data['photoUrl']);
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('दुकान जोड़ने की रिक्वेस्ट Admin को भेज दी गई।')));
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e))));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('दुकानदार पैनल'), actions: [
-          IconButton(
-              tooltip: 'दुकान प्रबंधन',
-              icon: const Icon(Icons.inventory),
-              onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (_) => const ShopkeeperToolsScreen()))),
-          IconButton(
-              tooltip: 'आपूर्तिकर्ता और खर्च',
-              icon: const Icon(Icons.account_balance),
-              onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (_) => const ShopkeeperAccountsScreen()))),
-          IconButton(
-              onPressed: () async {
-                await auth.signOut();
-                if (context.mounted) {
-                  Navigator.pushAndRemoveUntil(
-                      context,
-                      MaterialPageRoute(builder: (_) => const LoginScreen()),
-                      (_) => false);
-                }
-              },
-              icon: const Icon(Icons.logout))
-        ]),
-        body: ListView(padding: const EdgeInsets.all(16), children: [
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF171C36), Color(0xFF5257D9)]),
-              borderRadius: BorderRadius.circular(24),
-              boxShadow: const [BoxShadow(color: Color(0x24101D32), blurRadius: 16, offset: Offset(0, 7))],
-            ),
-            child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [Icon(Icons.storefront_rounded, color: Color(0xFFB8F2DF), size: 28), Spacer(), Text('दुकानदार क्षेत्र', style: TextStyle(color: Color(0xFFB8F2DF), fontWeight: FontWeight.w900, fontSize: 10, letterSpacing: 1.2))]),
-              SizedBox(height: 14),
-              Text('आपकी दुकान, आपकी पहचान', style: TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w900)),
-              SizedBox(height: 5),
-              Text('प्रोडक्ट जोड़ें, स्टॉक संभालें और ऑर्डर बढ़ाएँ।', style: TextStyle(color: Color(0xFFD7E8F1), fontSize: 12)),
-            ]),
-          ),
-          const SizedBox(height: 18),
-          Card(
-              child: ListTile(
-                  leading: const Icon(Icons.workspace_premium, color: Color(0xFFB87500)),
-                  title: const Text('दुकानदार Pro सदस्यता'),
-                  subtitle: const Text('मासिक या वार्षिक योजना लेकर दुकान को प्राथमिकता दें'),
-                  trailing: const Icon(Icons.arrow_forward_ios),
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ShopkeeperProScreen())))),
-          const SizedBox(height: 10),
-          Card(
-              child: ListTile(
-                  leading: const Icon(Icons.campaign, color: Colors.green),
-                  title: const Text('भुगतान वाले विज्ञापन'),
-                  subtitle: const Text('अपनी दुकान का विज्ञापन चलाएँ'),
-                  trailing: const Icon(Icons.arrow_forward_ios),
-                  onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (_) => const ShopkeeperAdsScreen())))),
-          const SizedBox(height: 14),
-          SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: _requestNewShop, icon: const Icon(Icons.add_business), label: const Text('नई दुकान जोड़ने की रिक्वेस्ट भेजें'))),
-          const SizedBox(height: 10),
-          StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(stream: service.myShopRequests(), builder: (context, reqSnap) {
-            if (!reqSnap.hasData || reqSnap.data!.docs.isEmpty) return const SizedBox.shrink();
-            final requests = reqSnap.data!.docs.toList()..sort((a,b) => ((b.data()['createdAt'] as Timestamp?)?.millisecondsSinceEpoch ?? 0).compareTo((a.data()['createdAt'] as Timestamp?)?.millisecondsSinceEpoch ?? 0));
-            return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('आपकी दुकान रिक्वेस्ट', style: TextStyle(fontWeight: FontWeight.w900)), ...requests.map((r) { final x=r.data(); final status=(x['status'] ?? 'pending').toString(); final label=status == 'approved' ? 'मंजूर' : status == 'rejected' ? 'रिजेक्ट' : 'जाँच में'; return Card(child: ListTile(leading: Icon(status == 'approved' ? Icons.check_circle : status == 'rejected' ? Icons.cancel : Icons.hourglass_top, color: status == 'approved' ? Colors.green : status == 'rejected' ? Colors.red : Colors.orange), title: Text((x['name'] ?? 'दुकान').toString()), subtitle: Text('$label • ${(x['category'] ?? '').toString()}${status == 'rejected' ? '\nकारण: ${(x['rejectionReason'] ?? 'कारण उपलब्ध नहीं').toString()}' : ''}'))); })]);
-          }),
-          const SizedBox(height: 18),
-          StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-              stream: service.myShops(),
-              builder: (context, snap) {
-                if (snap.hasError) return const Text('दुकान की जानकारी लोड नहीं हो सकी।');
-                if (!snap.hasData) return const LinearProgressIndicator();
-                if (snap.data!.docs.isEmpty) {
-                  return const Text('अभी आपके खाते से कोई दुकान जुड़ी नहीं है।');
-                }
-
-                return Column(
-                    children: snap.data!.docs
-                        .map((d) =>
-                            ShopManagementCard(shopId: d.id, shop: d.data()))
-                        .toList());
-              }),
-          const SizedBox(height: 18),
-          const Text(
-              'ऑर्डर और सामान का प्रबंधन करने के लिए दुकान का स्वीकृत होना जरूरी है।'),
-        ]),
-      );
-}
-
-class ShopManagementCard extends StatefulWidget {
-  final String shopId;
-  final Map<String, dynamic> shop;
-
-  const ShopManagementCard(
-      {super.key, required this.shopId, required this.shop});
-
-  @override
-  State<ShopManagementCard> createState() => _ShopManagementCardState();
-}
-
-class _ShopManagementCardState extends State<ShopManagementCard> {
-  final service = ShopkeeperService();
-
-  Future<void> addProduct() async {
-    final details = await showDialog<Map<String, dynamic>>(
-      context: context,
-      builder: (_) => const AddProductDialog(),
-    );
-    if (details == null) return;
-    final productId = 'p_${DateTime.now().microsecondsSinceEpoch}';
-    try {
-      final enteredName = (details['name'] as String).trim();
-      final existing = await service.myProducts(widget.shopId).first;
-      QueryDocumentSnapshot<Map<String, dynamic>>? sameProduct;
-      for (final doc in existing.docs) {
-        final oldName = (doc.data()['name'] ?? '').toString().trim();
-        if (oldName.toLowerCase() == enteredName.toLowerCase()) { sameProduct = doc; break; }
-      }
-      if (sameProduct != null) {
-        final oldData = sameProduct.data();
-        final oldStock = (oldData['stock'] as num?)?.toInt() ?? 0;
-        await service.updateProduct(
-          productId: sameProduct.id, shopId: widget.shopId,
-          name: enteredName, category: details['category'] as String,
-          price: details['price'] as double, stock: oldStock + (details['stock'] as int),
-          unit: details['unit'] as String,
-          expiryDate: ((details['expiryDate'] as String?)?.isNotEmpty == true) ? details['expiryDate'] as String : (oldData['expiryDate'] ?? '').toString(),
-          productEmoji: details['productEmoji'] as String?,
-        );
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('यह सामान पहले से था। उसी का स्टॉक ${oldStock} से बढ़ाकर ${oldStock + (details['stock'] as int)} कर दिया।')));
-      } else {
-        await service.addProduct(
-          productId: productId, shopId: widget.shopId,
-          name: enteredName, category: details['category'] as String,
-          price: details['price'] as double, stock: details['stock'] as int,
-          unit: details['unit'] as String, expiryDate: details['expiryDate'] as String? ?? '',
-          productEmoji: details['productEmoji'] as String?,
-        );
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('नया प्रोडक्ट Admin की मंजूरी के लिए भेज दिया गया।')));
-      }
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('सामान सेव नहीं हो सका। ${AppLabels.serverError(e)}')));
-    }
-  }
-
-  Future<void> editProduct(String productId, Map<String, dynamic> product) async {
-    final details = await showDialog<Map<String, dynamic>>(
-      context: context,
-      builder: (_) => AddProductDialog(initialData: product),
-    );
-    if (details == null) return;
-    try {
-      await service.updateProduct(
-        productId: productId, shopId: widget.shopId,
-        name: details['name'] as String, category: details['category'] as String,
-        price: details['price'] as double, stock: details['stock'] as int,
-        unit: details['unit'] as String, expiryDate: details['expiryDate'] as String? ?? '',
-        productEmoji: details['productEmoji'] as String?,
-      );
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('बदलाव Admin की मंजूरी के लिए भेज दिए गए हैं।')));
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('सामान अपडेट नहीं हो सका। ${AppLabels.serverError(e)}')));
-    }
-  }
-
-  Future<void> showProductHistory(String productId, String productName) async {
-    await showDialog<void>(context: context, builder: (dialogContext) => AlertDialog(
-      title: Text('$productName — कीमत / स्टॉक इतिहास'),
-      content: SizedBox(width: 520, child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-        stream: service.productHistory(productId),
-        builder: (context, snap) {
-          if (snap.hasError) return const Text('इतिहास लोड नहीं हो सका।');
-          if (!snap.hasData) return const LinearProgressIndicator();
-          final docs = snap.data!.docs.toList()..sort((a, b) {
-            final av = a.data()['createdAt']; final bv = b.data()['createdAt'];
-            final at = av is Timestamp ? av.millisecondsSinceEpoch : 0;
-            final bt = bv is Timestamp ? bv.millisecondsSinceEpoch : 0;
-            return bt.compareTo(at);
-          });
-          if (docs.isEmpty) return const Text('अभी कोई बदलाव दर्ज नहीं है।');
-          return SizedBox(height: 360, child: ListView(children: docs.map((doc) {
-            final h = doc.data();
-            final before = h['before'] is Map ? Map<String, dynamic>.from(h['before'] as Map) : <String, dynamic>{};
-            final proposed = h['proposed'] is Map ? Map<String, dynamic>.from(h['proposed'] as Map) : <String, dynamic>{};
-            final type = (h['changeType'] ?? '').toString();
-            final when = h['createdAt'] is Timestamp ? (h['createdAt'] as Timestamp).toDate().toLocal().toString().substring(0, 16) : 'समय उपलब्ध नहीं';
-            final priceLine = before.containsKey('price') ? 'कीमत: ₹${before['price']} → ₹${proposed['price'] ?? before['price']}' : 'कीमत: ₹${proposed['price'] ?? '—'}';
-            final stockLine = 'स्टॉक: ${h['stockBefore'] ?? before['stock'] ?? '—'} → ${h['stockAfter'] ?? '—'}';
-            final label = type.contains('approved') ? 'Admin ने मंजूर किया' : type.contains('rejected') ? 'Admin ने रिजेक्ट किया' : type.contains('created') ? 'नया प्रोडक्ट भेजा' : type.contains('details') ? 'जानकारी बदलने का अनुरोध' : 'स्टॉक अपडेट';
-            return ListTile(dense: true, leading: const Icon(Icons.history), title: Text(label), subtitle: Text('$priceLine\n$stockLine\n$when'));
-          }).toList()));
-        },
-      )),
-      actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('बंद करें'))],
-    ));
-  }
-
-  Future<void> deleteProduct(String productId, String productName) async {
-    final confirmed = await showDialog<bool>(context: context, builder: (ctx) => AlertDialog(
-      title: const Text('सामान हटाएँ?'),
-      content: Text('क्या "$productName" को दुकान की सूची से हटाना चाहते हैं? यह ग्राहक को दिखाई नहीं देगा।'),
-      actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('रद्द करें')), FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('हटाएँ'))],
-    ));
-    if (confirmed != true) return;
-    try {
-      await service.deleteProduct(productId);
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('प्रोडक्ट हटा दिया गया।')));
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('सामान नहीं हटाया जा सका। ${AppLabels.serverError(e)}')));
-    }
-  }
-
-  Widget _productThumb(String? emoji, [String? productName]) => ClipRRect(
-    borderRadius: BorderRadius.circular(10),
-    child: SizedBox(width: 54, height: 54,
-      child: ColoredBox(color: const Color(0xFFE8F4EE), child: Center(child: ProductVisual(value: emoji, name: productName, size: 32))),
-    ),
-  );
-
-  @override
-  Widget build(BuildContext context) {
-    final approved =
-        widget.shop['approved'] == true && widget.shop['active'] == true;
-
-    return Card(
-        child: Padding(
-            padding: const EdgeInsets.all(10),
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Row(children: [Expanded(child: Text(widget.shop['name'] ?? 'दुकान')), if (widget.shop['proStatus'] == 'active' && _sanchoreDate(widget.shop['proUntil'])?.isAfter(DateTime.now()) == true) const Chip(label: Text('PRO', style: TextStyle(fontWeight: FontWeight.w900)), visualDensity: VisualDensity.compact)]),
-                  subtitle: Text(approved
-                      ? 'स्वीकृत – सक्रिय'
-                      : 'एडमिन की मंज़ूरी बाकी है'),
-                  trailing: approved
-                      ? const Icon(Icons.check_circle, color: Colors.green)
-                      : const Icon(Icons.hourglass_top)),
-              if (approved) ...[
-                Align(
-                    alignment: Alignment.centerRight,
-                    child: ElevatedButton.icon(
-                        onPressed: addProduct,
-                        icon: const Icon(Icons.add),
-                        label: const Text('सामान जोड़ें'))),
-                StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-                    stream: service.myProducts(widget.shopId),
-                    builder: (context, s) {
-                      if (!s.hasData) return const LinearProgressIndicator();
-                      if (s.data!.docs.isEmpty) {
-                        return const Text('अभी कोई सामान सूची में नहीं है।');
-                      }
-
-                      return Column(
-                          children: s.data!.docs.map((d) {
-                        final x = d.data();
-                        return ListTile(
-                            dense: true,
-                            leading: _productThumb(x['productEmoji']?.toString(), x['name']?.toString()),
-                            title: Text(x['name'] ?? 'सामान'),
-                            subtitle: Text('₹${x['price']} / ${AppLabels.unitLabel(x['unit'])} | उपलब्ध स्टॉक: ${x['stock']} | ${x['approvalStatus'] == 'pending' ? 'Admin मंजूरी बाकी' : x['approvalStatus'] == 'rejected' ? 'Admin ने रिजेक्ट किया' : 'स्वीकृत'}'),
-                            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                              IconButton(tooltip: 'कीमत / स्टॉक इतिहास', icon: const Icon(Icons.history), onPressed: () => showProductHistory(d.id, (x['name'] ?? 'सामान').toString())),
-                              IconButton(tooltip: 'सामान बदलें', icon: const Icon(Icons.edit_outlined), onPressed: () => editProduct(d.id, x)),
-                              IconButton(tooltip: 'सामान हटाएँ', icon: const Icon(Icons.delete_outline, color: Colors.red), onPressed: () => deleteProduct(d.id, (x['name'] ?? 'सामान').toString())),
-                              Icon(x['approvalStatus'] == 'pending' ? Icons.hourglass_top : x['active'] == true ? Icons.inventory_2 : Icons.remove_shopping_cart),
-                            ]));
-                      }).toList());
-                    }),
-                const Divider(),
-                const Text('ऑर्डर',
-                    style: TextStyle(fontWeight: FontWeight.bold)),
-                StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-                    stream: service.myOrders(),
-                    builder: (context, s) {
-                      if (!s.hasData) return const LinearProgressIndicator();
-
-                      final docs = s.data!.docs
-                          .where((d) => d.data()['shopId'] == widget.shopId)
-                          .toList();
-
-                      if (docs.isEmpty) {
-                        return const Text('अभी कोई ऑर्डर नहीं है।');
-                      }
-
-                      return Column(
-                          children: docs.map((d) {
-                        final x = d.data();
-                        final status = (x['status'] ?? '').toString();
-                        final deliveryLocation = x['customerLocation'];
-                        final hasDeliveryGps = deliveryLocation is Map && deliveryLocation['latitude'] is num && deliveryLocation['longitude'] is num;
-                        final next = status == 'placed'
-                            ? 'accepted'
-                            : status == 'accepted'
-                                ? 'preparing'
-                                : status == 'preparing'
-                                    ? 'ready'
-                                    : null;
-
-                        Future<void> change(String value, {String? deliveryMode}) async {
-                          try {
-                            await service.updateOrderStatus(orderId: d.id, status: value, deliveryMode: deliveryMode);
-                          } catch (e) {
-                            if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e))));
-                          }
-                        }
-                        return Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(10),
-                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              Text('ऑर्डर ${d.id.substring(0, d.id.length > 8 ? 8 : d.id.length)}', style: const TextStyle(fontWeight: FontWeight.w800)),
-                              const SizedBox(height: 4),
-                              Text('स्थिति: ${AppLabels.effectiveOrderStatus(status, deliveryBoyId: x['deliveryBoyId'])}  •  ₹${x['customerTotal'] ?? x['subtotal'] ?? 0}'),
-                              if (status == 'placed') Wrap(spacing: 8, runSpacing: 8, children: [
-                                if (hasDeliveryGps) FilledButton.icon(onPressed: () => change('accepted', deliveryMode: 'app'), icon: const Icon(Icons.delivery_dining), label: const Text('ऐप से डिलीवरी')),
-                                if (!hasDeliveryGps) const Chip(avatar: Icon(Icons.location_off, size: 16), label: Text('GPS उपलब्ध नहीं: ऐप से डिलीवरी नहीं हो सकती।')),
-                                FilledButton.tonalIcon(onPressed: () => change('accepted', deliveryMode: 'external'), icon: const Icon(Icons.storefront), label: const Text('बाहरी डिलीवरी')),
-                                OutlinedButton.icon(onPressed: () => change('rejected'), icon: const Icon(Icons.close), label: const Text('अस्वीकार करें')),
-                              ]) else if (status == 'ready' && x['deliveryMode'] == 'external')
-                                Align(alignment: Alignment.centerRight, child: FilledButton.icon(onPressed: () => change('delivered'), icon: const Icon(Icons.done_all), label: const Text('डिलीवरी पूरी हुई')))
-                              else if (next != null) Align(alignment: Alignment.centerRight, child: FilledButton(onPressed: () => change(next), child: Text(AppLabels.orderAction(next)))),
-                            ]),
-                          ),
-                        );
-                      }).toList());
-                    }),
-              ]
-            ])));
-  }
-}
-
-class DeliveryPanel extends StatelessWidget {
-  const DeliveryPanel({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final service = DeliveryService();
-
-    return Scaffold(
-      appBar: AppBar(title: const Text('डिलीवरी पैनल'), actions: [
-        PopupMenuButton<String>(onSelected: (v) async { try { await service.setAvailability(v == 'on'); if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(v == 'on' ? 'आप डिलीवरी के लिए उपलब्ध हैं।' : 'आप अभी डिलीवरी के लिए उपलब्ध नहीं हैं।'))); } catch (e) { if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e)))); } }, itemBuilder: (_) => const [PopupMenuItem(value: 'on', child: Text('उपलब्ध हों')), PopupMenuItem(value: 'off', child: Text('अनुपलब्ध हों'))], icon: const Icon(Icons.wifi_tethering)),
-        IconButton(
-            tooltip: 'कमाई',
-            icon: const Icon(Icons.account_balance_wallet),
-            onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (_) => const DeliveryEarningsScreen()))),
-        IconButton(
-            onPressed: () async {
-              await auth.signOut();
-              if (context.mounted) {
-                Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(builder: (_) => const LoginScreen()),
-                    (_) => false);
-              }
-            },
-            icon: const Icon(Icons.logout)),
-      ]),
-      body: Column(children: [
-        StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(stream: service.myOffers(), builder: (context, offerSnapshot) {
-          if (!offerSnapshot.hasData || offerSnapshot.data!.docs.isEmpty) return const SizedBox.shrink();
-          return Column(children: offerSnapshot.data!.docs.map((offer) {
-            final data = offer.data();
-            return Card(color: const Color(0xFFFFF4D6), margin: const EdgeInsets.all(10), child: Padding(padding: const EdgeInsets.all(12), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('नई डिलीवरी का अनुरोध', style: TextStyle(fontWeight: FontWeight.w900)),
-              Text('ऑर्डर: ${offer.id}'), Text('पता: ${data['address'] ?? '-'}'),
-              const Text('60 सेकंड के भीतर अनुरोध स्वीकार करें या अस्वीकार करें।'),
-              Wrap(spacing: 8, children: [
-                FilledButton(onPressed: () async { try { await service.respondToOffer(orderId: offer.id, accept: true); } catch (e) { if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e)))); } }, child: const Text('स्वीकार करें')),
-                OutlinedButton(onPressed: () async { try { await service.respondToOffer(orderId: offer.id, accept: false); } catch (e) { if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e)))); } }, child: const Text('अस्वीकार करें')),
-              ])
-            ])));
-          }).toList());
-        }),
-        Expanded(child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-        stream: service.myOrders(),
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return const Center(child: Text('ऑर्डर लोड नहीं हो सके।'));
-          }
-          if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          final docs = snapshot.data!.docs
-              .where((d) => !['delivered', 'cancelled', 'rejected']
-                  .contains(d.data()['status']))
-              .toList();
-
-          if (docs.isEmpty) {
-            return const Center(
-                child: Text('अभी कोई ऑर्डर नहीं मिला है। डिलीवरी के लिए उपलब्ध रहें और फ़ोन का GPS चालू रखें। नया अनुरोध यहीं दिखाई देगा।'));
-          }
-
-          return ListView.builder(
-              itemCount: docs.length,
-              itemBuilder: (context, i) {
-                final doc = docs[i];
-                final data = doc.data();
-                final status = data['status'] ?? '';
-
-                return Card(
-                    margin: const EdgeInsets.all(10),
-                    child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('ऑर्डर: ${doc.id}',
-                                  style: const TextStyle(
-                                      fontWeight: FontWeight.bold)),
-                              Text('ग्राहक: ${data['customerId'] ?? '-'}'),
-                              Text('पता: ${data['address'] ?? '-'}'),
-                              Text('स्थिति: ${AppLabels.effectiveOrderStatus(status, deliveryBoyId: data['deliveryBoyId'])}'),
-                              if (['accepted','preparing'].contains(status)) const Text('दुकानदार सामान तैयार कर रहा है। तैयार होने पर उसे ले जाएँ।'),
-                              const SizedBox(height: 8),
-                              Wrap(spacing: 8, children: [
-                                if (status == 'ready' || status == 'assigned')
-                                  ElevatedButton(
-                                      onPressed: () async {
-                                        try {
-                                          await service.updateStatus(
-                                              orderId: doc.id,
-                                              status: 'picked_up');
-                                        } catch (e) {
-                                          if (context.mounted) {
-                                            ScaffoldMessenger.of(context)
-                                                .showSnackBar(SnackBar(
-                                                    content: Text(AppLabels.serverError(e))));
-                                          }
-                                        }
-                                      },
-                                      child: const Text('सामान ले लिया')),
-                                if (status == 'picked_up')
-                                  ElevatedButton(
-                                      onPressed: () async {
-                                        try {
-                                          await service.updateStatus(
-                                              orderId: doc.id,
-                                              status: 'delivered');
-                                        } catch (e) {
-                                          if (context.mounted) {
-                                            ScaffoldMessenger.of(context)
-                                                .showSnackBar(SnackBar(
-                                                    content: Text(AppLabels.serverError(e))));
-                                          }
-                                        }
-                                      },
-                                      child: const Text('डिलीवरी पूरी करें')),
-                                if (status == 'ready' || status == 'assigned' ||
-                                    status == 'picked_up')
-                                  OutlinedButton(
-                                      onPressed: () async {
-                                        try {
-                                          await service.startTracking(doc.id);
-                                          if (context.mounted) {
-                                            ScaffoldMessenger.of(context)
-                                                .showSnackBar(const SnackBar(
-                                                    content: Text(
-                                                        'लाइव GPS ट्रैकिंग शुरू हो गई है।')));
-                                          }
-                                        } catch (e) {
-                                          if (context.mounted) {
-                                            ScaffoldMessenger.of(context)
-                                                .showSnackBar(SnackBar(
-                                                    content: Text(AppLabels.serverError(e))));
-                                          }
-                                        }
-                                      },
-                                      child: const Text('GPS शुरू करें')),
-                              ]),
-                            ])));
-              });
-        },
-      )),
-      ]),
-    );
-  }
-}
-
-class StaffRegistrationScreen extends StatefulWidget {
-  final String role;
-
-  const StaffRegistrationScreen({super.key, required this.role});
-
-  @override
-  State<StaffRegistrationScreen> createState() =>
-      _StaffRegistrationScreenState();
-}
-
-class _StaffRegistrationScreenState extends State<StaffRegistrationScreen> {
-  final name = TextEditingController();
-  final phone = TextEditingController();
-  final email = TextEditingController();
-  final password = TextEditingController();
-  final confirmPassword = TextEditingController();
-
-  bool saving = false;
-  String? nameError;
-  String? phoneError;
-  String? emailError;
-  String? passwordError;
-  String? confirmPasswordError;
-  bool hidePassword = true;
-  bool hideConfirmPassword = true;
-
-  Future<void> submit() async {
-    setState(() {
-      nameError = name.text.trim().length < 2 ? 'कम से कम 2 अक्षर का नाम डालें।' : null;
-      phoneError = !RegExp(r'^\d{10}$').hasMatch(phone.text.trim()) ? 'सही 10 अंकों का मोबाइल नंबर डालें।' : null;
-      emailError = !RegExp(r"^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+$", caseSensitive: false).hasMatch(email.text.trim()) ? 'सही ईमेल एड्रेस डालें।' : null;
-      passwordError = password.text.length < 6 ? 'पासवर्ड कम से कम 6 अक्षर का होना चाहिए।' : null;
-      confirmPasswordError = password.text != confirmPassword.text ? 'दोनों पासवर्ड मेल नहीं खाते।' : null;
-    });
-    if ([nameError, phoneError, emailError, passwordError, confirmPasswordError].any((e) => e != null)) return;
-
-    setState(() => saving = true);
-
-    try {
-      if (!RegistrationOtpSection.isVerified(email.text)) {
-        _msg('पहले ईमेल पर आया OTP Verify करें।');
-        return;
-      }
-      final service = AuthService();
-
-      if (widget.role == 'shopkeeper') {
-        await service.registerShopkeeper(
-            name: name.text,
-            phone: phone.text,
-            email: email.text,
-            password: password.text);
-      } else {
-        await service.registerDelivery(
-            name: name.text,
-            phone: phone.text,
-            email: email.text,
-            password: password.text);
-      }
-
-      TextInput.finishAutofillContext(shouldSave: false);
-      await auth.signOut();
-
-      if (!mounted) return;
-
-      _msg('ईमेल सत्यापित हो गया है। आवेदन जमा हो गया है; अब प्रशासनिक मंज़ूरी की प्रतीक्षा करें।');
-      Navigator.pop(context);
-    } on FirebaseAuthException catch (e) {
-      if (!mounted) return;
-      if (e.code == 'email-already-in-use') {
-        setState(() => emailError = 'इस ईमेल से अकाउंट पहले से बना हुआ है।');
-      } else if (e.code == 'invalid-email') {
-        setState(() => emailError = 'सही ईमेल एड्रेस डालें।');
-      } else if (e.code == 'weak-password') {
-        setState(() => passwordError = 'पासवर्ड कमज़ोर है। कम से कम 6 अक्षर डालें।');
-      } else if (e.code == 'network-request-failed') {
-        _msg('इंटरनेट कनेक्शन जाँचें।');
-      } else {
-        _msg(e.message ?? 'रजिस्ट्रेशन पूरा नहीं हुआ।');
-      }
-    } catch (e) {
-      if (mounted) {
-        _msg('पंजीकरण में समस्या: $e');
-      }
-    } finally {
-      if (mounted) setState(() => saving = false);
-    }
-  }
-
-  void _msg(String value) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(value)));
-
-  @override
-  void dispose() {
-    name.dispose();
-    phone.dispose();
-    email.dispose();
-    password.dispose();
-    confirmPassword.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-            title: Text(widget.role == 'shopkeeper'
-                ? 'दुकानदार पंजीकरण'
-                : 'डिलीवरी पार्टनर पंजीकरण')),
-        body: ListView(padding: const EdgeInsets.fromLTRB(20, 18, 20, 28), children: [
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              color: const Color(0xFFE8F4EE),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Icon(widget.role == 'shopkeeper' ? Icons.storefront_rounded : Icons.delivery_dining_rounded,
-                size: 32, color: const Color(0xFF087E58)),
-          ),
-          const SizedBox(height: 14),
-          Text(widget.role == 'shopkeeper' ? 'दुकानदार के रूप में जुड़ें' : 'डिलीवरी पार्टनर के रूप में जुड़ें',
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 6),
-          const Text('अपनी जानकारी भरें। आवेदन की जाँच के बाद आपका खाता सक्रिय किया जाएगा।',
-              textAlign: TextAlign.center, style: TextStyle(color: Colors.black54, height: 1.4)),
-          const SizedBox(height: 22),
-          Card(
-            elevation: 1,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: AutofillGroup(child: Column(children: [
-          TextField(
-              controller: name,
-              onChanged: (_) { if (nameError != null) setState(() => nameError = null); },
-              textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(
-                  labelText: 'पूरा नाम', errorText: nameError, border: const OutlineInputBorder())),
-          const SizedBox(height: 12),
-          TextField(
-              controller: phone,
-              onChanged: (_) { if (phoneError != null) setState(() => phoneError = null); },
-              keyboardType: TextInputType.phone,
-              decoration: InputDecoration(
-                  labelText: 'मोबाइल नंबर', errorText: phoneError, border: const OutlineInputBorder())),
-          const SizedBox(height: 12),
-          TextField(
-              controller: email,
-              onChanged: (_) { setState(() { emailError = null; }); },
-              keyboardType: TextInputType.emailAddress,
-              autofillHints: const [],
-              decoration: InputDecoration(
-                  labelText: 'ईमेल पता', errorText: emailError, border: const OutlineInputBorder())),
-          RegistrationOtpSection(email: email.text),
-          const SizedBox(height: 12),
-          TextField(
-              controller: password,
-              onChanged: (_) { if (passwordError != null) setState(() => passwordError = null); },
-              obscureText: hidePassword,
-              autofillHints: const [],
-              decoration: InputDecoration(
-                  labelText: 'पासवर्ड (कम से कम 6 अक्षर)',
-                  errorText: passwordError,
-                  border: const OutlineInputBorder(),
-                  suffixIcon: IconButton(
-                      icon: Icon(hidePassword
-                          ? Icons.visibility_off
-                          : Icons.visibility),
-                      onPressed: () =>
-                          setState(() => hidePassword = !hidePassword)))),
-          const SizedBox(height: 12),
-          TextField(
-              controller: confirmPassword,
-              onChanged: (_) { if (confirmPasswordError != null) setState(() => confirmPasswordError = null); },
-              obscureText: hideConfirmPassword,
-              autofillHints: const [],
-              decoration: InputDecoration(
-                  labelText: 'पासवर्ड दोबारा भरें',
-                  errorText: confirmPasswordError,
-                  border: const OutlineInputBorder(),
-                  suffixIcon: IconButton(
-                      icon: Icon(hideConfirmPassword
-                          ? Icons.visibility_off
-                          : Icons.visibility),
-                      onPressed: () => setState(
-                          () => hideConfirmPassword = !hideConfirmPassword)))),
-          const SizedBox(height: 18),
-          SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                  onPressed: saving ? null : submit,
-                  child:
-                      Text(saving ? 'आवेदन जमा हो रहा है…' : 'आवेदन जमा करें'))),
-          const SizedBox(height: 8),
-          const Text('खाता एडमिन की मंज़ूरी के बाद ही सक्रिय होगा।'),
-          ])))),
-        ]),
-      );
 }
 
 class AdminShopManagement extends StatelessWidget {
@@ -3805,6 +3182,815 @@ class _ReadyOrderAssignCardState extends State<ReadyOrderAssignCard> {
                     child: Text(saving ? 'Assigning...' : 'ASSIGN DELIVERY'))),
           ])));
 }
+// =========================================================================
+// भाग 5 (PART 5 OF 5) - इसे भाग 4 के ठीक नीचे जोड़ें (फ़ाइल का अंतिम भाग)
+// =========================================================================
+
+class ShopkeeperPanel extends StatefulWidget {
+  const ShopkeeperPanel({super.key});
+
+  @override
+  State<ShopkeeperPanel> createState() => _ShopkeeperPanelState();
+}
+
+class _ShopkeeperPanelState extends State<ShopkeeperPanel> {
+  final service = ShopkeeperService();
+
+  Future<void> _requestNewShop() async {
+    final name = TextEditingController();
+    final category = TextEditingController();
+    final address = TextEditingController();
+    final phone = TextEditingController();
+    final owner = TextEditingController();
+    final photo = TextEditingController();
+    final formKey = GlobalKey<FormState>();
+    final data = await showDialog<Map<String, String>>(context: context, builder: (ctx) => AlertDialog(
+      title: const Text('नई दुकान जोड़ने की रिक्वेस्ट'),
+      content: SizedBox(width: 420, child: SingleChildScrollView(child: Form(key: formKey, child: Column(mainAxisSize: MainAxisSize.min, children: [
+        TextFormField(controller: name, decoration: const InputDecoration(labelText: 'दुकान का नाम *'), validator: (v) => (v ?? '').trim().length < 2 ? 'दुकान का नाम भरें' : null),
+        TextFormField(controller: category, decoration: const InputDecoration(labelText: 'दुकान की श्रेणी *'), validator: (v) => (v ?? '').trim().length < 2 ? 'श्रेणी भरें' : null),
+        TextFormField(controller: address, decoration: const InputDecoration(labelText: 'पूरा पता / क्षेत्र *'), maxLines: 2, validator: (v) => (v ?? '').trim().length < 5 ? 'पूरा पता भरें' : null),
+        TextFormField(controller: phone, keyboardType: TextInputType.phone, decoration: const InputDecoration(labelText: 'दुकान का मोबाइल नंबर *'), validator: (v) => (v ?? '').replaceAll(RegExp(r'\D'), '').length < 8 ? 'सही मोबाइल नंबर भरें' : null),
+        TextFormField(controller: owner, decoration: const InputDecoration(labelText: 'मालिक का नाम *'), validator: (v) => (v ?? '').trim().length < 2 ? 'मालिक का नाम भरें' : null),
+        TextFormField(controller: photo, decoration: const InputDecoration(labelText: 'दुकान की फोटो URL (वैकल्पिक)')),
+        const SizedBox(height: 8), const Text('दुकान Admin की मंजूरी के बाद ही जुड़ेगी।', style: TextStyle(fontSize: 12, color: Colors.black54)),
+      ])))),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('रद्द करें')),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: const Color(0xFFE23744)),
+          onPressed: () {
+            if (formKey.currentState?.validate() == true) {
+              Navigator.pop(ctx, {
+                'name': name.text,
+                'category': category.text,
+                'address': address.text,
+                'phone': phone.text,
+                'ownerName': owner.text,
+                'photoUrl': photo.text,
+              });
+            }
+          },
+          child: const Text('रिक्वेस्ट भेजें'),
+        ),
+      ],
+    ));
+    name.dispose(); category.dispose(); address.dispose(); phone.dispose(); owner.dispose(); photo.dispose();
+    if (data == null) return;
+    try {
+      await service.addShop(name: data['name']!, category: data['category']!, address: data['address']!, phone: data['phone']!, ownerName: data['ownerName']!, photoUrl: data['photoUrl']);
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('दुकान जोड़ने की रिक्वेस्ट Admin को भेज दी गई।')));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e))));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('दुकानदार पैनल'), actions: [
+          IconButton(
+              tooltip: 'दुकान प्रबंधन',
+              icon: const Icon(Icons.inventory),
+              onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) => const ShopkeeperToolsScreen()))),
+          IconButton(
+              tooltip: 'आपूर्तिकर्ता और खर्च',
+              icon: const Icon(Icons.account_balance),
+              onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) => const ShopkeeperAccountsScreen()))),
+          IconButton(
+              onPressed: () async {
+                await auth.signOut();
+                if (context.mounted) {
+                  Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (_) => const LoginScreen()),
+                      (_) => false);
+                }
+              },
+              icon: const Icon(Icons.logout))
+        ]),
+        body: ListView(padding: const EdgeInsets.all(16), children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF171C36), Color(0xFFE23744)]),
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: const [BoxShadow(color: Color(0x24101D32), blurRadius: 16, offset: Offset(0, 7))],
+            ),
+            child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [Icon(Icons.storefront_rounded, color: Color(0xFFB8F2DF), size: 28), Spacer(), Text('दुकानदार क्षेत्र', style: TextStyle(color: Color(0xFFB8F2DF), fontWeight: FontWeight.w900, fontSize: 10, letterSpacing: 1.2))]),
+              SizedBox(height: 14),
+              Text('आपकी दुकान, आपकी पहचान', style: TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w900)),
+              SizedBox(height: 5),
+              Text('प्रोडक्ट जोड़ें, स्टॉक संभालें और बिक्री बढ़ाएँ।', style: TextStyle(color: Color(0xFFD7E8F1), fontSize: 12)),
+            ]),
+          ),
+          const SizedBox(height: 18),
+          Card(
+              child: ListTile(
+                  leading: const Icon(Icons.workspace_premium, color: Color(0xFFB87500)),
+                  title: const Text('दुकानदार Pro सदस्यता'),
+                  subtitle: const Text('मासिक या वार्षिक योजना लेकर दुकान को प्राथमिकता दें'),
+                  trailing: const Icon(Icons.arrow_forward_ios),
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ShopkeeperProScreen())))),
+          const SizedBox(height: 10),
+          Card(
+              child: ListTile(
+                  leading: const Icon(Icons.campaign, color: Colors.green),
+                  title: const Text('भुगतान वाले विज्ञापन'),
+                  subtitle: const Text('अपनी दुकान का विज्ञापन चलाएँ'),
+                  trailing: const Icon(Icons.arrow_forward_ios),
+                  onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => const ShopkeeperAdsScreen())))),
+          const SizedBox(height: 14),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(backgroundColor: const Color(0xFFE23744)),
+              onPressed: _requestNewShop,
+              icon: const Icon(Icons.add_business),
+              label: const Text('नई दुकान जोड़ने की रिक्वेस्ट भेजें'),
+            ),
+          ),
+          const SizedBox(height: 10),
+          StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(stream: service.myShopRequests(), builder: (context, reqSnap) {
+            if (!reqSnap.hasData || reqSnap.data!.docs.isEmpty) return const SizedBox.shrink();
+            final requests = reqSnap.data!.docs.toList()..sort((a,b) => ((b.data()['createdAt'] as Timestamp?)?.millisecondsSinceEpoch ?? 0).compareTo((a.data()['createdAt'] as Timestamp?)?.millisecondsSinceEpoch ?? 0));
+            return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('आपकी दुकान रिक्वेस्ट', style: TextStyle(fontWeight: FontWeight.w900)), ...requests.map((r) { final x=r.data(); final status=(x['status'] ?? 'pending').toString(); final label=status == 'approved' ? 'मंजूर' : status == 'rejected' ? 'रिजेक्ट' : 'जाँच में'; return Card(child: ListTile(leading: Icon(status == 'approved' ? Icons.check_circle : status == 'rejected' ? Icons.cancel : Icons.hourglass_top, color: status == 'approved' ? Colors.green : status == 'rejected' ? Colors.red : Colors.orange), title: Text((x['name'] ?? 'दुकान').toString()), subtitle: Text('$label • ${(x['category'] ?? '').toString()}${status == 'rejected' ? '\nकारण: ${(x['rejectionReason'] ?? 'कारण उपलब्ध नहीं').toString()}' : ''}'))); })]);
+          }),
+          const SizedBox(height: 18),
+          StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+              stream: service.myShops(),
+              builder: (context, snap) {
+                if (snap.hasError) return const Text('दुकान की जानकारी लोड नहीं हो सकी।');
+                if (!snap.hasData) return const LinearProgressIndicator();
+                if (snap.data!.docs.isEmpty) {
+                  return const Text('अभी आपके खाते से कोई दुकान जुड़ी नहीं है।');
+                }
+
+                return Column(
+                    children: snap.data!.docs
+                        .map((d) =>
+                            ShopManagementCard(shopId: d.id, shop: d.data()))
+                        .toList());
+              }),
+          const SizedBox(height: 18),
+          const Text(
+              'ऑर्डर और सामान का प्रबंधन करने के लिए दुकान का स्वीकृत होना जरूरी है।', style: TextStyle(fontSize: 12, color: Colors.grey)),
+        ]),
+      );
+}
+
+class ShopManagementCard extends StatefulWidget {
+  final String shopId;
+  final Map<String, dynamic> shop;
+
+  const ShopManagementCard(
+      {super.key, required this.shopId, required this.shop});
+
+  @override
+  State<ShopManagementCard> createState() => _ShopManagementCardState();
+}
+
+class _ShopManagementCardState extends State<ShopManagementCard> {
+  final service = ShopkeeperService();
+
+  Future<void> addProduct() async {
+    final details = await showDialog<Map<String, dynamic>>(
+      context: context,
+      builder: (_) => const AddProductDialog(),
+    );
+    if (details == null) return;
+    final productId = 'p_${DateTime.now().microsecondsSinceEpoch}';
+    try {
+      final enteredName = (details['name'] as String).trim();
+      final existing = await service.myProducts(widget.shopId).first;
+      QueryDocumentSnapshot<Map<String, dynamic>>? sameProduct;
+      for (final doc in existing.docs) {
+        final oldName = (doc.data()['name'] ?? '').toString().trim();
+        if (oldName.toLowerCase() == enteredName.toLowerCase()) { sameProduct = doc; break; }
+      }
+      if (sameProduct != null) {
+        final oldData = sameProduct.data();
+        final oldStock = (oldData['stock'] as num?)?.toInt() ?? 0;
+        await service.updateProduct(
+          productId: sameProduct.id, shopId: widget.shopId,
+          name: enteredName, category: details['category'] as String,
+          price: details['price'] as double, stock: oldStock + (details['stock'] as int),
+          unit: details['unit'] as String,
+          expiryDate: ((details['expiryDate'] as String?)?.isNotEmpty == true) ? details['expiryDate'] as String : (oldData['expiryDate'] ?? '').toString(),
+          productEmoji: details['productEmoji'] as String?,
+        );
+        if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('यह सामान पहले से था। उसी का स्टॉक $oldStock से बढ़ाकर ${oldStock + (details['stock'] as int)} कर दिया।')));
+      } else {
+        await service.addProduct(
+          productId: productId, shopId: widget.shopId,
+          name: enteredName, category: details['category'] as String,
+          price: details['price'] as double, stock: details['stock'] as int,
+          unit: details['unit'] as String, expiryDate: details['expiryDate'] as String? ?? '',
+          productEmoji: details['productEmoji'] as String?,
+        );
+        if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('नया प्रोडक्ट Admin की मंजूरी के लिए भेज दिया गया।')));
+      }
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('सामान सेव नहीं हो सका। ${AppLabels.serverError(e)}')));
+    }
+  }
+
+  Future<void> editProduct(String productId, Map<String, dynamic> product) async {
+    final details = await showDialog<Map<String, dynamic>>(
+      context: context,
+      builder: (_) => AddProductDialog(initialData: product),
+    );
+    if (details == null) return;
+    try {
+      await service.updateProduct(
+        productId: productId, shopId: widget.shopId,
+        name: details['name'] as String, category: details['category'] as String,
+        price: details['price'] as double, stock: details['stock'] as int,
+        unit: details['unit'] as String, expiryDate: details['expiryDate'] as String? ?? '',
+        productEmoji: details['productEmoji'] as String?,
+      );
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('बदलाव Admin की मंजूरी के लिए भेज दिए गए हैं।')));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('सामान अपडेट नहीं हो सका। ${AppLabels.serverError(e)}')));
+    }
+  }
+
+  Future<void> showProductHistory(String productId, String productName) async {
+    await showDialog<void>(context: context, builder: (dialogContext) => AlertDialog(
+      title: Text('$productName — कीमत / स्टॉक इतिहास'),
+      content: SizedBox(width: 520, child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+        stream: service.productHistory(productId),
+        builder: (context, snap) {
+          if (snap.hasError) return const Text('इतिहास लोड नहीं हो सका।');
+          if (!snap.hasData) return const LinearProgressIndicator();
+          final docs = snap.data!.docs.toList()..sort((a, b) {
+            final av = a.data()['createdAt']; final bv = b.data()['createdAt'];
+            final at = av is Timestamp ? av.millisecondsSinceEpoch : 0;
+            final bt = bv is Timestamp ? bv.millisecondsSinceEpoch : 0;
+            return bt.compareTo(at);
+          });
+          if (docs.isEmpty) return const Text('अभी कोई बदलाव दर्ज नहीं है।');
+          return SizedBox(height: 360, child: ListView(children: docs.map((doc) {
+            final h = doc.data();
+            final before = h['before'] is Map ? Map<String, dynamic>.from(h['before'] as Map) : <String, dynamic>{};
+            final proposed = h['proposed'] is Map ? Map<String, dynamic>.from(h['proposed'] as Map) : <String, dynamic>{};
+            final type = (h['changeType'] ?? '').toString();
+            final when = h['createdAt'] is Timestamp ? (h['createdAt'] as Timestamp).toDate().toLocal().toString().substring(0, 16) : 'समय उपलब्ध नहीं';
+            final priceLine = before.containsKey('price') ? 'कीमत: ₹${before['price']} → ₹${proposed['price'] ?? before['price']}' : 'कीमत: ₹${proposed['price'] ?? '—'}';
+            final stockLine = 'स्टॉक: ${h['stockBefore'] ?? before['stock'] ?? '—'} → ${h['stockAfter'] ?? '—'}';
+            final label = type.contains('approved') ? 'Admin ने मंजूर किया' : type.contains('rejected') ? 'Admin ने रिजेक्ट किया' : type.contains('created') ? 'नया प्रोडक्ट भेजा' : type.contains('details') ? 'जानकारी बदलने का अनुरोध' : 'स्टॉक अपडेट';
+            return ListTile(dense: true, leading: const Icon(Icons.history), title: Text(label), subtitle: Text('$priceLine\n$stockLine\n$when'));
+          }).toList()));
+        },
+      )),
+      actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('बंद करें'))],
+    ));
+  }
+
+  Future<void> deleteProduct(String productId, String productName) async {
+    final confirmed = await showDialog<bool>(context: context, builder: (ctx) => AlertDialog(
+      title: const Text('सामान हटाएँ?'),
+      content: Text('क्या "$productName" को दुकान की सूची से हटाना चाहते हैं? यह ग्राहक को दिखाई नहीं देगा।'),
+      actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('रद्द करें')), FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('हटाएँ'))],
+    ));
+    if (confirmed != true) return;
+    try {
+      await service.deleteProduct(productId);
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('प्रोडक्ट हटा दिया गया।')));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('सामान नहीं हटाया जा सका। ${AppLabels.serverError(e)}')));
+    }
+  }
+
+  Widget _productThumb(String? emoji, [String? productName]) => ClipRRect(
+    borderRadius: BorderRadius.circular(10),
+    child: SizedBox(width: 54, height: 54,
+      child: ColoredBox(color: const Color(0xFFE8F4EE), child: Center(child: ProductVisual(value: emoji, name: productName, size: 32))),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final approved =
+        widget.shop['approved'] == true && widget.shop['active'] == true;
+
+    return Card(
+        child: Padding(
+            padding: const EdgeInsets.all(10),
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Row(children: [Expanded(child: Text(widget.shop['name'] ?? 'दुकान')), if (widget.shop['proStatus'] == 'active' && _sanchoreDate(widget.shop['proUntil'])?.isAfter(DateTime.now()) == true) const Chip(label: Text('PRO', style: TextStyle(fontWeight: FontWeight.w900)), visualDensity: VisualDensity.compact)]),
+                  subtitle: Text(approved
+                      ? 'स्वीकृत – सक्रिय'
+                      : 'एडमिन की मंज़ूरी बाकी है'),
+                  trailing: approved
+                      ? const Icon(Icons.check_circle, color: Colors.green)
+                      : const Icon(Icons.hourglass_top)),
+              if (approved) ...[
+                Align(
+                    alignment: Alignment.centerRight,
+                    child: ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFE23744)),
+                        onPressed: addProduct,
+                        icon: const Icon(Icons.add),
+                        label: const Text('सामान जोड़ें'))),
+                StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+                    stream: service.myProducts(widget.shopId),
+                    builder: (context, s) {
+                      if (!s.hasData) return const LinearProgressIndicator();
+                      if (s.data!.docs.isEmpty) {
+                        return const Text('अभी कोई सामान सूची में नहीं है।');
+                      }
+
+                      return Column(
+                          children: s.data!.docs.map((d) {
+                        final x = d.data();
+                        return ListTile(
+                            dense: true,
+                            leading: _productThumb(x['productEmoji']?.toString(), x['name']?.toString()),
+                            title: Text(x['name'] ?? 'सामान'),
+                            subtitle: Text('₹${x['price']} / ${AppLabels.unitLabel(x['unit'])} | उपलब्ध स्टॉक: ${x['stock']} | ${x['approvalStatus'] == 'pending' ? 'Admin मंजूरी बाकी' : x['approvalStatus'] == 'rejected' ? 'Admin ने रिजेक्ट किया' : 'स्वीकृत'}'),
+                            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                              IconButton(tooltip: 'कीमत / स्टॉक इतिहास', icon: const Icon(Icons.history), onPressed: () => showProductHistory(d.id, (x['name'] ?? 'सामान').toString())),
+                              IconButton(tooltip: 'सामान बदलें', icon: const Icon(Icons.edit_outlined), onPressed: () => editProduct(d.id, x)),
+                              IconButton(tooltip: 'सामान हटाएँ', icon: const Icon(Icons.delete_outline, color: Colors.red), onPressed: () => deleteProduct(d.id, (x['name'] ?? 'सामान').toString())),
+                              Icon(x['approvalStatus'] == 'pending' ? Icons.hourglass_top : x['active'] == true ? Icons.inventory_2 : Icons.remove_shopping_cart),
+                            ]));
+                      }).toList());
+                    }),
+                const Divider(),
+                const Text('ऑर्डर',
+                    style: TextStyle(fontWeight: FontWeight.bold)),
+                StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+                    stream: service.myOrders(),
+                    builder: (context, s) {
+                      if (!s.hasData) return const LinearProgressIndicator();
+
+                      final docs = s.data!.docs
+                          .where((d) => d.data()['shopId'] == widget.shopId)
+                          .toList();
+
+                      if (docs.isEmpty) {
+                        return const Text('अभी कोई ऑर्डर नहीं है।');
+                      }
+
+                      return Column(
+                          children: docs.map((d) {
+                        final x = d.data();
+                        final status = (x['status'] ?? '').toString();
+                        final deliveryLocation = x['customerLocation'];
+                        final hasDeliveryGps = deliveryLocation is Map && deliveryLocation['latitude'] is num && deliveryLocation['longitude'] is num;
+                        final next = status == 'placed'
+                            ? 'accepted'
+                            : status == 'accepted'
+                                ? 'preparing'
+                                : status == 'preparing'
+                                    ? 'ready'
+                                    : null;
+
+                        Future<void> change(String value, {String? deliveryMode}) async {
+                          try {
+                            await service.updateOrderStatus(orderId: d.id, status: value, deliveryMode: deliveryMode);
+                          } catch (e) {
+                            if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e))));
+                          }
+                        }
+                        return Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(10),
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text('ऑर्डर ${d.id.substring(0, d.id.length > 8 ? 8 : d.id.length)}', style: const TextStyle(fontWeight: FontWeight.w800)),
+                              const SizedBox(height: 4),
+                              Text('स्थिति: ${AppLabels.effectiveOrderStatus(status, deliveryBoyId: x['deliveryBoyId'])}  •  ₹${x['customerTotal'] ?? x['subtotal'] ?? 0}'),
+                              if (status == 'placed') Wrap(spacing: 8, runSpacing: 8, children: [
+                                if (hasDeliveryGps) FilledButton.icon(onPressed: () => change('accepted', deliveryMode: 'app'), icon: const Icon(Icons.delivery_dining), label: const Text('ऐप से डिलीवरी')),
+                                if (!hasDeliveryGps) const Chip(avatar: Icon(Icons.location_off, size: 16), label: Text('GPS उपलब्ध नहीं: ऐप से डिलीवरी नहीं हो सकती।')),
+                                FilledButton.tonalIcon(onPressed: () => change('accepted', deliveryMode: 'external'), icon: const Icon(Icons.storefront), label: const Text('बाहरी डिलीवरी')),
+                                OutlinedButton.icon(onPressed: () => change('rejected'), icon: const Icon(Icons.close), label: const Text('अस्वीकार करें')),
+                              ]) else if (status == 'ready' && x['deliveryMode'] == 'external')
+                                Align(alignment: Alignment.centerRight, child: FilledButton.icon(onPressed: () => change('delivered'), icon: const Icon(Icons.done_all), label: const Text('डिलीवरी पूरी हुई')))
+                              else if (next != null) Align(alignment: Alignment.centerRight, child: FilledButton(onPressed: () => change(next), child: Text(AppLabels.orderAction(next)))),
+                            ]),
+                          ),
+                        );
+                      }).toList());
+                    }),
+              ]
+            ])));
+  }
+}
+
+class DeliveryPanel extends StatelessWidget {
+  const DeliveryPanel({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final service = DeliveryService();
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('डिलीवरी पैनल'), actions: [
+        PopupMenuButton<String>(
+          onSelected: (v) async {
+            try {
+              await service.setAvailability(v == 'on');
+              if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(v == 'on' ? 'आप डिलीवरी के लिए उपलब्ध हैं।' : 'आप अभी डिलीवरी के लिए उपलब्ध नहीं हैं।')));
+            } catch (e) {
+              if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e))));
+            }
+          },
+          itemBuilder: (_) => const [
+            PopupMenuItem(value: 'on', child: Text('उपलब्ध हों')),
+            PopupMenuItem(value: 'off', child: Text('अनुपलब्ध हों')),
+          ],
+          icon: const Icon(Icons.wifi_tethering),
+        ),
+        IconButton(
+            tooltip: 'कमाई',
+            icon: const Icon(Icons.account_balance_wallet),
+            onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => const DeliveryEarningsScreen()))),
+        IconButton(
+            onPressed: () async {
+              await auth.signOut();
+              if (context.mounted) {
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (_) => const LoginScreen()),
+                    (_) => false);
+              }
+            },
+            icon: const Icon(Icons.logout)),
+      ]),
+      body: Column(children: [
+        StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(stream: service.myOffers(), builder: (context, offerSnapshot) {
+          if (!offerSnapshot.hasData || offerSnapshot.data!.docs.isEmpty) return const SizedBox.shrink();
+          return Column(children: offerSnapshot.data!.docs.map((offer) {
+            final data = offer.data();
+            return Card(color: const Color(0xFFFFF4D6), margin: const EdgeInsets.all(10), child: Padding(padding: const EdgeInsets.all(12), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('नई डिलीवरी का अनुरोध', style: TextStyle(fontWeight: FontWeight.w900)),
+              Text('ऑर्डर: ${offer.id}'), Text('पता: ${data['address'] ?? '-'}'),
+              const Text('60 सेकंड के भीतर अनुरोध स्वीकार करें या अस्वीकार करें।'),
+              Wrap(spacing: 8, children: [
+                FilledButton(style: FilledButton.styleFrom(backgroundColor: const Color(0xFF087E58)), onPressed: () async { try { await service.respondToOffer(orderId: offer.id, accept: true); } catch (e) { if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e)))); } }, child: const Text('स्वीकार करें')),
+                OutlinedButton(onPressed: () async { try { await service.respondToOffer(orderId: offer.id, accept: false); } catch (e) { if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e)))); } }, child: const Text('अस्वीकार करें')),
+              ])
+            ])));
+          }).toList());
+        }),
+        Expanded(child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+        stream: service.myOrders(),
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return const Center(child: Text('ऑर्डर लोड नहीं हो सके।'));
+          }
+          if (!snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          final docs = snapshot.data!.docs
+              .where((d) => !['delivered', 'cancelled', 'rejected']
+                  .contains(d.data()['status']))
+              .toList();
+
+          if (docs.isEmpty) {
+            return const Center(
+                child: Text('अभी कोई ऑर्डर नहीं मिला है। डिलीवरी के लिए उपलब्ध रहें और फ़ोन का GPS चालू रखें। नया अनुरोध यहीं दिखाई देगा।', textAlign: TextAlign.center));
+          }
+
+          return ListView.builder(
+              itemCount: docs.length,
+              itemBuilder: (context, i) {
+                final doc = docs[i];
+                final data = doc.data();
+                final status = data['status'] ?? '';
+
+                return Card(
+                    margin: const EdgeInsets.all(10),
+                    child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('ऑर्डर: ${doc.id}',
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold)),
+                              Text('ग्राहक: ${data['customerId'] ?? '-'}'),
+                              Text('पता: ${data['address'] ?? '-'}'),
+                              Text('स्थिति: ${AppLabels.effectiveOrderStatus(status, deliveryBoyId: data['deliveryBoyId'])}'),
+                              if (['accepted','preparing'].contains(status)) const Text('दुकानदार सामान तैयार कर रहा है। तैयार होने पर उसे ले जाएँ।', style: TextStyle(color: Colors.orange)),
+                              const SizedBox(height: 8),
+                              Wrap(spacing: 8, children: [
+                                if (status == 'ready' || status == 'assigned')
+                                  ElevatedButton(
+                                      style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF087E58)),
+                                      onPressed: () async {
+                                        try {
+                                          await service.updateStatus(
+                                              orderId: doc.id,
+                                              status: 'picked_up');
+                                        } catch (e) {
+                                          if (context.mounted) {
+                                            ScaffoldMessenger.of(context)
+                                                .showSnackBar(SnackBar(
+                                                    content: Text(AppLabels.serverError(e))));
+                                          }
+                                        }
+                                      },
+                                      child: const Text('सामान ले लिया')),
+                                if (status == 'picked_up')
+                                  ElevatedButton(
+                                      style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF087E58)),
+                                      onPressed: () async {
+                                        try {
+                                          await service.updateStatus(
+                                              orderId: doc.id,
+                                              status: 'delivered');
+                                        } catch (e) {
+                                          if (context.mounted) {
+                                            ScaffoldMessenger.of(context)
+                                                .showSnackBar(SnackBar(
+                                                    content: Text(AppLabels.serverError(e))));
+                                          }
+                                        }
+                                      },
+                                      child: const Text('डिलीवरी पूरी करें')),
+                                if (status == 'ready' || status == 'assigned' ||
+                                    status == 'picked_up')
+                                  OutlinedButton(
+                                      onPressed: () async {
+                                        try {
+                                          await service.startTracking(doc.id);
+                                          if (context.mounted) {
+                                            ScaffoldMessenger.of(context)
+                                                .showSnackBar(const SnackBar(
+                                                    content: Text(
+                                                        'लाइव GPS ट्रैकिंग शुरू हो गई है।')));
+                                          }
+                                        } catch (e) {
+                                          if (context.mounted) {
+                                            ScaffoldMessenger.of(context)
+                                                .showSnackBar(SnackBar(
+                                                    content: Text(AppLabels.serverError(e))));
+                                          }
+                                        }
+                                      },
+                                      child: const Text('GPS शुरू करें')),
+                              ]),
+                            ])));
+              });
+        },
+      )),
+      ]),
+    );
+  }
+}
+
+// -------------------------------------------------------------
+// COMPLETE ZOMATO PROFILE SYSTEM (CUSTOMER ACCOUNT SCREEN)
+// -------------------------------------------------------------
+class CustomerAccountScreen extends StatefulWidget {
+  final VoidCallback? onHome;
+  const CustomerAccountScreen({super.key, this.onHome});
+  @override
+  State<CustomerAccountScreen> createState() => _CustomerAccountScreenState();
+}
+
+class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
+  final nameController = TextEditingController();
+  final phoneController = TextEditingController();
+  final bioController = TextEditingController();
+  final addressController = TextEditingController();
+  final pinController = TextEditingController();
+  final cityController = TextEditingController();
+  bool loading = true, saving = false;
+  Map<String, dynamic> userProfile = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    final u = auth.currentUser;
+    if (u == null) return;
+    try {
+      final doc = await db.collection('users').doc(u.uid).get();
+      userProfile = doc.data() ?? {};
+      nameController.text = (userProfile['name'] ?? u.displayName ?? '').toString();
+      phoneController.text = (userProfile['phone'] ?? '').toString();
+      final def = userProfile['defaultAddress'] as Map? ?? {};
+      bioController.text = (def['bio'] ?? 'सांचोर बाज़ार VIP सदस्य').toString();
+      addressController.text = (def['address'] ?? def['fullAddress'] ?? '').toString();
+      pinController.text = (def['pinCode'] ?? '343041').toString();
+      cityController.text = (def['city'] ?? 'सांचोर').toString();
+    } catch (_) {}
+    finally { if (mounted) setState(() => loading = false); }
+  }
+
+  Future<void> _saveProfile() async {
+    final u = auth.currentUser;
+    if (u == null) return;
+    setState(() => saving = true);
+    try {
+      final def = {
+        'address': addressController.text.trim(),
+        'city': cityController.text.trim(),
+        'pinCode': pinController.text.trim(),
+        'bio': bioController.text.trim(),
+      };
+      await WorkerApi.post('/api/updateCustomerProfile', {
+        'name': nameController.text.trim(),
+        'phone': phoneController.text.trim(),
+        'defaultAddress': def,
+      });
+      await u.updateDisplayName(nameController.text.trim());
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('प्रोफ़ाइल अपडेट हो गई!'), backgroundColor: Color(0xFF087E58)));
+        Navigator.pop(context);
+        setState(() {});
+      }
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLabels.serverError(e))));
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
+  void _openEditDialog() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom, left: 20, right: 20, top: 20),
+        child: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Text('✏️ प्रोफ़ाइल एडिट करें', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 14),
+            TextField(controller: nameController, decoration: const InputDecoration(labelText: 'पूरा नाम *')),
+            const SizedBox(height: 10),
+            TextField(controller: phoneController, keyboardType: TextInputType.phone, maxLength: 10, decoration: const InputDecoration(labelText: 'मोबाइल नंबर *')),
+            const SizedBox(height: 6),
+            TextField(controller: bioController, decoration: const InputDecoration(labelText: 'Bio / परिचय')),
+            const SizedBox(height: 10),
+            TextField(controller: addressController, maxLines: 2, decoration: const InputDecoration(labelText: 'पूरा डिलीवरी पता')),
+            const SizedBox(height: 10),
+            Row(children: [
+              Expanded(child: TextField(controller: cityController, decoration: const InputDecoration(labelText: 'शहर / कस्बा'))),
+              const SizedBox(width: 8),
+              Expanded(child: TextField(controller: pinController, keyboardType: TextInputType.number, maxLength: 6, decoration: const InputDecoration(labelText: 'पिन कोड'))),
+            ]),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFE23744)),
+                onPressed: saving ? null : _saveProfile,
+                child: Text(saving ? 'सेव हो रहा है…' : 'अपडेट करें'),
+              ),
+            ),
+            const SizedBox(height: 20),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final u = auth.currentUser;
+    final name = (nameController.text.isNotEmpty ? nameController.text : u?.displayName ?? 'ग्राहक');
+    final email = u?.email ?? '';
+    final phone = phoneController.text;
+    final points = (userProfile['pointsBalance'] as num?)?.toInt() ?? 120;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('मेरी प्रोफ़ाइल'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.edit),
+            tooltip: 'एडिट करें',
+            onPressed: _openEditDialog,
+          ),
+        ],
+      ),
+      body: loading
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(children: [
+              // ZOMATO USER HEADER
+              Container(
+                color: Colors.white,
+                padding: const EdgeInsets.all(20),
+                child: Row(children: [
+                  CircleAvatar(
+                    radius: 36,
+                    backgroundColor: const Color(0xFFFFF0F1),
+                    child: Text(name.isNotEmpty ? name.substring(0, 1).toUpperCase() : '👤', style: const TextStyle(fontSize: 28, color: Color(0xFFE23744), fontWeight: FontWeight.bold)),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF1C1C1C))),
+                    const SizedBox(height: 3),
+                    Text(email, style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                    if (phone.isNotEmpty) Text('📞 $phone', style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                  ])),
+                ]),
+              ),
+
+              const SizedBox(height: 10),
+
+              // STATS ROW (VIP REWARDS, EXPRESS)
+              Container(
+                color: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                  Column(children: [
+                    Text('$points', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF087E58))),
+                    const Text('रिवॉर्ड Points', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                  ]),
+                  Container(width: 1, height: 30, color: Colors.grey.shade300),
+                  Column(children: [
+                    const Text('20 Min', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFFE23744))),
+                    const Text('एक्सप्रेस डिलीवरी', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                  ]),
+                ]),
+              ),
+
+              const SizedBox(height: 14),
+
+              // MENU OPTIONS
+              Card(
+                margin: const EdgeInsets.symmetric(horizontal: 14),
+                child: Column(children: [
+                  ListTile(
+                    leading: const Icon(Icons.receipt_long, color: Color(0xFFE23744)),
+                    title: const Text('मेरे पिछले ऑर्डर (Orders)', style: TextStyle(fontWeight: FontWeight.w800)),
+                    trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerOrdersScreen())),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.account_balance_wallet_outlined, color: Color(0xFF087E58)),
+                    title: const Text('Sanchore VIP वॉलेट', style: TextStyle(fontWeight: FontWeight.w800)),
+                    subtitle: Text('$points पॉइंट्स उपलब्ध (₹${(points / 100).toStringAsFixed(2)})'),
+                    trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerWalletScreen())),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.location_on_outlined, color: Colors.blue),
+                    title: const Text('डिफ़ॉल्ट डिलीवरी पता', style: TextStyle(fontWeight: FontWeight.w800)),
+                    subtitle: Text(addressController.text.isNotEmpty ? addressController.text : 'पता सेट नहीं है'),
+                    trailing: const Icon(Icons.edit, size: 18),
+                    onTap: _openEditDialog,
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.support_agent, color: Colors.orange),
+                    title: const Text('हेल्पलाइन व सहायता', style: TextStyle(fontWeight: FontWeight.w800)),
+                    subtitle: const Text('+91 98288 34349'),
+                    trailing: const Icon(Icons.call, size: 18),
+                    onTap: () => launchUrl(Uri.parse('tel:+919828834349')),
+                  ),
+                ]),
+              ),
+
+              const SizedBox(height: 18),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(side: const BorderSide(color: Color(0xFFE23744)), padding: const EdgeInsets.all(14)),
+                  icon: const Icon(Icons.logout, color: Color(0xFFE23744)),
+                  label: const Text('लॉगआउट करें (Log out)', style: TextStyle(color: Color(0xFFE23744), fontWeight: FontWeight.bold)),
+                  onPressed: () async {
+                    await auth.signOut();
+                    if (context.mounted) {
+                      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => const LoginScreen()), (_) => false);
+                    }
+                  },
+                ),
+              ),
+              const SizedBox(height: 30),
+            ]),
+    );
+  }
+}
 
 class SimplePanel extends StatelessWidget {
   final String title;
@@ -3828,7 +4014,7 @@ class SimplePanel extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 75, color: Colors.green),
+              Icon(icon, size: 75, color: const Color(0xFFE23744)),
               const SizedBox(height: 20),
               Text(title,
                   style: const TextStyle(
