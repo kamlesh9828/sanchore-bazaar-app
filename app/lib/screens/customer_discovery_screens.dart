@@ -27,6 +27,31 @@ class _CustomerProductSearchScreenState
   String _category = 'सभी';
   String _filterMode = 'all';
   String _sortMode = 'default';
+  final Map<String, String> _shopNames = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadShopNames();
+  }
+
+  Future<void> _loadShopNames() async {
+    try {
+      final snap = await FirebaseFirestore.instance
+          .collection('shops')
+          .where('approved', isEqualTo: true)
+          .where('active', isEqualTo: true)
+          .get();
+      if (!mounted) return;
+      setState(() {
+        for (final shop in snap.docs) {
+          _shopNames[shop.id] = (shop.data()['name'] ?? 'दुकान').toString();
+        }
+      });
+    } catch (_) {
+      // Product browsing remains available if shop names cannot be loaded.
+    }
+  }
 
   @override
   void dispose() {
@@ -132,7 +157,7 @@ class _CustomerProductSearchScreenState
               final p = d.data();
               final name = (p['name'] ?? '').toString().toLowerCase();
               final category = (p['category'] ?? '').toString();
-              final shop = (p['shopName'] ?? p['storeName'] ?? '').toString().toLowerCase();
+              final shop = (p['shopName'] ?? p['storeName'] ?? _shopNames[(p['shopId'] ?? '').toString()] ?? '').toString().toLowerCase();
               final matchesQuery = query.isEmpty ||
                   name.contains(query) ||
                   category.toLowerCase().contains(query) ||
@@ -260,7 +285,7 @@ class _CustomerProductSearchScreenState
                             final p = doc.data();
                             final shopId = (p['shopId'] ?? '').toString();
                             final shopName =
-                                (p['shopName'] ?? p['storeName'] ?? 'दुकान')
+                                (p['shopName'] ?? p['storeName'] ?? _shopNames[shopId] ?? 'दुकान')
                                     .toString();
                             final stock =
                                 (p['stock'] as num?)?.toInt() ?? 0;
@@ -281,6 +306,7 @@ class _CustomerProductSearchScreenState
                                 subtitle: Text(
                                   '₹${p['price'] ?? 0} / ${p['unit'] ?? 'नग'}'
                                   ' • ${p['category'] ?? 'अन्य'}'
+                                  ' • $shopName'
                                   ' • ${stock > 0 ? 'स्टॉक उपलब्ध' : 'स्टॉक समाप्त'}',
                                 ),
                                 isThreeLine: true,
