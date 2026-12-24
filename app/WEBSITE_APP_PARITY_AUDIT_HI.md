@@ -20,6 +20,14 @@ Keep the existing native Flutter app. Bring the website's customer-facing workfl
 - VIP/reward wallet entry point.
 - Legal/help pages: privacy, terms, refund, shipping, FAQ and contact.
 
+## Initial confirmed gaps from source inspection
+
+- The website exposes a product search field, quick filters (express, bestseller, budget, rating) and a sort control. No matching search/filter UI was found in the current Flutter customer home source.
+- The website exposes a Wishlist drawer and favorite actions. The Flutter project has FavoritesService/CustomerService data methods, but no Wishlist/Favorites UI wiring was found in the inspected customer home and extended screen sources.
+- Website account editing includes avatar/cover selection and email-change OTP. The Flutter account screen has profile/address editing; full avatar/cover and email-change parity still needs a direct control-by-control check.
+
+These are source-level findings, not device-test results. Other items below remain to be verified before labeling complete.
+
 ## Existing Flutter areas to preserve and verify
 
 - Customer browsing, cart/checkout, orders, account, support, wallet and tracking screens.
