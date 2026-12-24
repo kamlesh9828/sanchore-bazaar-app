@@ -1665,36 +1665,124 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
   Future<void> changeEmail() async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) return;
-    final controller = TextEditingController();
-    final nextEmail = await showDialog<String>(
+    final emailController = TextEditingController();
+    final otpController = TextEditingController();
+    bool sending = false;
+    bool verifying = false;
+    bool otpSent = false;
+    String? notice;
+    String? newEmail;
+
+    final changed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('ईमेल बदलें'),
-        content: TextField(
-          controller: controller,
-          keyboardType: TextInputType.emailAddress,
-          decoration: const InputDecoration(labelText: 'नया ईमेल पता'),
+      barrierDismissible: false,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) => AlertDialog(
+          title: const Text('ईमेल OTP से बदलें'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: emailController,
+                  enabled: !otpSent && !sending,
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: const InputDecoration(
+                    labelText: 'नया ईमेल पता',
+                    hintText: 'name@example.com',
+                  ),
+                ),
+                if (otpSent) ...[
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: otpController,
+                    keyboardType: TextInputType.number,
+                    maxLength: 6,
+                    decoration: const InputDecoration(
+                      labelText: 'ईमेल पर आया 6 अंकों का OTP',
+                      counterText: '',
+                    ),
+                  ),
+                ],
+                if (notice != null) ...[
+                  const SizedBox(height: 8),
+                  Text(notice!, style: TextStyle(
+                    color: notice!.startsWith('✓') ? Colors.green : Theme.of(context).colorScheme.error,
+                  )),
+                ],
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: sending || verifying ? null : () => Navigator.pop(dialogContext, false),
+              child: const Text('रद्द करें'),
+            ),
+            if (!otpSent)
+              FilledButton(
+                onPressed: sending ? null : () async {
+                  final value = emailController.text.trim().toLowerCase();
+                  if (!RegExp(r'^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$').hasMatch(value)) {
+                    setDialogState(() => notice = 'सही नया ईमेल पता भरें।');
+                    return;
+                  }
+                  if (value == (user.email ?? '').toLowerCase()) {
+                    setDialogState(() => notice = 'यह ईमेल पहले से आपके खाते में है।');
+                    return;
+                  }
+                  setDialogState(() { sending = true; notice = null; });
+                  try {
+                    await WorkerApi.post('/api/customer/sendEmailChangeOtp', {'newEmail': value});
+                    newEmail = value;
+                    setDialogState(() {
+                      otpSent = true;
+                      notice = '✓ OTP भेज दिया गया है। अपना ईमेल Inbox/Spam जाँचें।';
+                    });
+                  } catch (e) {
+                    setDialogState(() => notice = AppLabels.serverError(e));
+                  } finally {
+                    setDialogState(() => sending = false);
+                  }
+                },
+                child: Text(sending ? 'OTP भेज रहे हैं…' : 'OTP भेजें'),
+              )
+            else
+              FilledButton(
+                onPressed: verifying ? null : () async {
+                  final code = otpController.text.trim();
+                  if (!RegExp(r'^\\d{6}$').hasMatch(code)) {
+                    setDialogState(() => notice = '6 अंकों का सही OTP भरें।');
+                    return;
+                  }
+                  setDialogState(() { verifying = true; notice = null; });
+                  try {
+                    final result = await WorkerApi.post('/api/customer/verifyAndChangeEmail', {
+                      'newEmail': newEmail,
+                      'otp': code,
+                    });
+                    await user.reload();
+                    if (!dialogContext.mounted) return;
+                    Navigator.pop(dialogContext, true);
+                    if (mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('✓ ${result['message'] ?? 'ईमेल सफलतापूर्वक बदल दिया गया।'}')),
+                      );
+                    }
+                  } catch (e) {
+                    setDialogState(() => notice = AppLabels.serverError(e));
+                  } finally {
+                    if (dialogContext.mounted) setDialogState(() => verifying = false);
+                  }
+                },
+                child: Text(verifying ? 'सत्यापन हो रहा है…' : 'Verify और ईमेल बदलें'),
+              ),
+          ],
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('रद्द करें')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, controller.text.trim()), child: const Text('सत्यापन लिंक भेजें')),
-        ],
       ),
     );
-    controller.dispose();
-    if (nextEmail == null || nextEmail.isEmpty) return;
-    try {
-      await user.verifyBeforeUpdateEmail(nextEmail);
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('नए ईमेल पर सत्यापन लिंक भेज दिया है। लिंक खोलने के बाद ईमेल अपडेट होगा।')),
-      );
-    } on FirebaseAuthException catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.code == 'requires-recent-login'
-          ? 'सुरक्षा के लिए दोबारा लॉगिन करें, फिर ईमेल बदलें।'
-          : (e.message ?? 'ईमेल बदलने का अनुरोध पूरा नहीं हुआ।'))),
-      );
-    }
+    emailController.dispose();
+    otpController.dispose();
+    if (changed == true && mounted) setState(() {});
   }
 
   void startAddressEdit(String id, Map<String, dynamic> data) {
