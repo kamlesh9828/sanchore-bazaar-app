@@ -1,35 +1,41 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 1. इंटरनेट व नेटवर्क परमिशन्स -->
+    <!-- 1. इंटरनेट व नेटवर्क स्थिति -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
 
-    <!-- 2. GPS व सटीक लोकेशन (ग्राहक व डिलीवरी राइडर के लिए) -->
+    <!-- 2. GPS व सटीक लोकेशन (ग्राहक व डिलीवरी राइडर दोनों के लिए) -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
 
-    <!-- 3. कैमरा व गैलरी से फ़ोटो चुनने की परमिशन्स -->
-    <uses-permission android:name="android.permission.CAMERA"/>
-    <!-- Android 13+ के लिए मीडिया इमेज परमिशन -->
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
-    <!-- Android 12 और पुराने फ़ोनों के लिए स्टोरेज परमिशन -->
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <!-- 3. बैकग्राउंड डिलीवरी ट्रैकिंग (Android 14+ क्रैश से बचाने के लिए अनिवार्य) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 
-    <!-- 4. ऑर्डर अलर्ट, घंटी व वाइब्रेशन -->
+    <!-- 4. कैमरा व गैलरी फ़ोटो एक्सेस (प्रोफ़ाइल व सामान फ़ोटो हेतु) -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
+
+    <!-- 5. ऑर्डर अलर्ट, घंटी व वाइब्रेशन (Android 13+ नोटिफिकेशन) -->
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <uses-permission android:name="android.permission.WAKE_LOCK"/>
 
-    <!-- 5. हार्डवेयर लचीलापन (ताकि सभी प्रकार के फ़ोनों में ऐप डाउनलोड हो सके) -->
+    <!-- 6. हार्डवेयर अनुकूलता (ताकि सभी प्रकार के फोन में ऐप इंस्टॉल हो सके) -->
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
     <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
     <uses-feature android:name="android.hardware.location.network" android:required="false"/>
 
-    <!-- 6. Android 11+ (API 30+) के लिए Queries (कॉलिंग, WhatsApp, Maps और Paytm/UPI खोलने हेतु) -->
+    <!-- 7. Android 11+ (API 30+) Queries: कॉलिंग, WhatsApp, Maps व UPI पेमेंट्स -->
     <queries>
-        <!-- वेब लिंक्स (वेबसाइट खोलने के लिए) -->
+        <!-- वेब ब्राउज़र लिंक्स -->
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="https"/>
@@ -39,39 +45,56 @@
             <data android:scheme="http"/>
         </intent>
 
-        <!-- फ़ोन कॉल्स (+91 98288 34349 पर कॉल लगाने के लिए) -->
+        <!-- फ़ोन डायलर कॉलिंग (+91 98288 34349) -->
         <intent>
             <action android:name="android.intent.action.DIAL"/>
             <data android:scheme="tel"/>
         </intent>
 
-        <!-- Google Maps नेविगेशन (डिलीवरी लोकेशन रूट देखने के लिए) -->
+        <!-- Google Maps / GPS नेविगेशन रूट -->
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="geo"/>
         </intent>
 
-        <!-- UPI / Paytm ऑनलाइन पेमेंट ऐप्स (PhonePe, GPay, Paytm आदि) -->
+        <!-- सामान्य UPI पेमेंट इंटेंट -->
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="upi"/>
         </intent>
 
-        <!-- WhatsApp डायरेक्ट सहायता चैट -->
+        <!-- ईमेल क्लाइंट -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
+        </intent>
+
+        <!-- WhatsApp व बिजनेस WhatsApp चैट -->
         <package android:name="com.whatsapp"/>
         <package android:name="com.whatsapp.w4b"/>
+
+        <!-- लोकप्रिय UPI पेमेंट ऐप्स (Paytm, PhonePe, Google Pay) -->
+        <package android:name="net.one97.paytm"/>
+        <package android:name="com.phonepe.app"/>
+        <package android:name="com.google.android.apps.nbu.paisa.user"/>
     </queries>
 
     <application
         android:label="Sanchore Bazaar"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="true"
+        android:requestLegacyExternalStorage="true">
 
-        <!-- AdMob Application ID -->
+        <!-- Google AdMob Application ID -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-6141339446909248~2029595989"/>
+
+        <!-- Firebase Notification Default Channel -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="sanchore_bazaar_orders"/>
 
         <activity
             android:name=".MainActivity"
@@ -90,7 +113,24 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+
+            <!-- App Deep Linking: https://sanchorebazaar.bg5.net से सीधा ऐप में खुलने हेतु -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="https"
+                    android:host="sanchorebazaar.bg5.net"/>
+            </intent-filter>
         </activity>
+
+        <!-- डिलीवरी बॉय के बैकग्राउंड GPS ट्रैकिंग के लिए सर्विस (Android 14+ क्रैश से सुरक्षा) -->
+        <service
+            android:name="com.baseflow.geolocator.GeolocatorLocationService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="location"/>
 
         <meta-data
             android:name="flutterEmbedding"
