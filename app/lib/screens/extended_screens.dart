@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:flutter_map/flutter_map.dart';
@@ -1604,6 +1605,15 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
   final district = TextEditingController();
   final stateName = TextEditingController(text: 'Rajasthan');
   final pinCode = TextEditingController();
+  final bio = TextEditingController();
+  final alternatePhone = TextEditingController();
+  final dob = TextEditingController();
+  String gender = '';
+  String? avatarDataUrl;
+  String? coverDataUrl;
+  String? currentPhotoUrl;
+  String? currentCoverUrl;
+  Map<String, dynamic> currentDefaultAddress = {};
   final couponCode = TextEditingController();
   final couponValue = TextEditingController(text: '10');
   final couponMinimum = TextEditingController(text: '199');
@@ -1635,66 +1645,181 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
     } catch (e) { if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('GPS से पता नहीं मिल सका। ${AppLabels.serverError(e)}'))); }
   }
 
-  Future<void> saveProfile() async {
-    setState(() => saving = true);
-
+  Future<void> pickProfileImage({required bool cover}) async {
     try {
-      await CustomerService().updateProfile(
-        name: name.text,
-        phone: phone.text,
+      final file = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 76,
+        maxWidth: cover ? 1200 : 600,
+        maxHeight: cover ? 900 : 600,
       );
+      if (file == null) return;
+      final bytes = await file.readAsBytes();
+      if (bytes.length > 2 * 1024 * 1024) {
+        throw Exception('फोटो 2 MB से छोटी चुनें।');
+      }
+      final mime = file.mimeType ?? 'image/jpeg';
+      final dataUrl = 'data:$mime;base64,${base64Encode(bytes)}';
+      if (!mounted) return;
+      setState(() {
+        if (cover) { coverDataUrl = dataUrl; } else { avatarDataUrl = dataUrl; }
+      });
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('फोटो चुन नहीं पाए: ${AppLabels.serverError(e)}')),
+      );
+    }
+  }
 
+  Future<void> saveProfile() async {
+    if (name.text.trim().length < 2 ||
+        phone.text.replaceAll(RegExp(r'\D'), '').length != 10) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('नाम और 10 अंकों का मोबाइल नंबर सही भरें।')),
+      );
+      return;
+    }
+    setState(() => saving = true);
+    try {
+      final defaultAddress = <String, dynamic>{
+        ...currentDefaultAddress,
+        'bio': bio.text.trim().substring(0, bio.text.trim().length > 150 ? 150 : bio.text.trim().length),
+        'coverPhotoUrl': coverDataUrl ?? currentCoverUrl ?? currentDefaultAddress['coverPhotoUrl'] ?? '',
+      };
+      await WorkerApi.post('/api/updateCustomerProfile', {
+        'name': name.text.trim(),
+        'phone': phone.text.replaceAll(RegExp(r'\D'), ''),
+        'alternatePhone': alternatePhone.text.replaceAll(RegExp(r'\D'), ''),
+        'gender': gender,
+        'dob': dob.text.trim(),
+        if (avatarDataUrl != null) 'photoUrl': avatarDataUrl,
+        'defaultAddress': defaultAddress,
+      });
+      await FirebaseAuth.instance.currentUser?.updateDisplayName(name.text.trim());
       if (mounted) {
+        setState(() {
+          currentPhotoUrl = avatarDataUrl ?? currentPhotoUrl;
+          currentCoverUrl = coverDataUrl ?? currentCoverUrl;
+          currentDefaultAddress = defaultAddress;
+          avatarDataUrl = null;
+          coverDataUrl = null;
+        });
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('प्रोफ़ाइल सहेज दी गई है।')),
         );
       }
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLabels.serverError(e))),
-        );
-      }
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLabels.serverError(e))),
+      );
     } finally {
-      if (mounted) {
-        setState(() => saving = false);
-      }
+      if (mounted) setState(() => saving = false);
     }
   }
 
   Future<void> changeEmail() async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) return;
-    final controller = TextEditingController();
-    final nextEmail = await showDialog<String>(
+    final emailController = TextEditingController();
+    final otpController = TextEditingController();
+    bool sending = false, verifying = false, otpSent = false;
+    String? notice, newEmail;
+    final changed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('ईमेल बदलें'),
-        content: TextField(
-          controller: controller,
-          keyboardType: TextInputType.emailAddress,
-          decoration: const InputDecoration(labelText: 'नया ईमेल पता'),
+      barrierDismissible: false,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) => AlertDialog(
+          title: const Text('ईमेल OTP से बदलें'),
+          content: SingleChildScrollView(child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: emailController,
+                enabled: !otpSent && !sending,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(labelText: 'नया ईमेल पता'),
+              ),
+              if (otpSent) ...[
+                const SizedBox(height: 12),
+                TextField(
+                  controller: otpController,
+                  keyboardType: TextInputType.number,
+                  maxLength: 6,
+                  decoration: const InputDecoration(labelText: 'ईमेल पर आया 6 अंकों का OTP', counterText: ''),
+                ),
+              ],
+              if (notice != null) ...[
+                const SizedBox(height: 8),
+                Text(notice!, style: TextStyle(
+                  color: notice!.startsWith('✓') ? Colors.green : Theme.of(context).colorScheme.error,
+                )),
+              ],
+            ],
+          )),
+          actions: [
+            TextButton(
+              onPressed: sending || verifying ? null : () => Navigator.pop(dialogContext, false),
+              child: const Text('रद्द करें'),
+            ),
+            if (!otpSent)
+              FilledButton(
+                onPressed: sending ? null : () async {
+                  final value = emailController.text.trim().toLowerCase();
+                  if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(value)) {
+                    setDialogState(() => notice = 'सही नया ईमेल पता भरें।');
+                    return;
+                  }
+                  if (value == (user.email ?? '').toLowerCase()) {
+                    setDialogState(() => notice = 'यह ईमेल पहले से आपके खाते में है।');
+                    return;
+                  }
+                  setDialogState(() { sending = true; notice = null; });
+                  try {
+                    await WorkerApi.post('/api/customer/sendEmailChangeOtp', {'newEmail': value});
+                    newEmail = value;
+                    setDialogState(() { otpSent = true; notice = '✓ OTP भेज दिया गया है। Inbox/Spam जाँचें।'; });
+                  } catch (e) {
+                    setDialogState(() => notice = AppLabels.serverError(e));
+                  } finally {
+                    setDialogState(() => sending = false);
+                  }
+                },
+                child: Text(sending ? 'OTP भेज रहे हैं…' : 'OTP भेजें'),
+              )
+            else
+              FilledButton(
+                onPressed: verifying ? null : () async {
+                  final code = otpController.text.trim();
+                  if (!RegExp(r'^\d{6}$').hasMatch(code)) {
+                    setDialogState(() => notice = '6 अंकों का सही OTP भरें।');
+                    return;
+                  }
+                  setDialogState(() { verifying = true; notice = null; });
+                  try {
+                    final result = await WorkerApi.post('/api/customer/verifyAndChangeEmail', {
+                      'newEmail': newEmail, 'otp': code,
+                    });
+                    await user.reload();
+                    if (!dialogContext.mounted) return;
+                    Navigator.pop(dialogContext, true);
+                    if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('✓ ${result['message'] ?? 'ईमेल सफलतापूर्वक बदल दिया गया।'}')),
+                    );
+                  } catch (e) {
+                    setDialogState(() => notice = AppLabels.serverError(e));
+                  } finally {
+                    if (dialogContext.mounted) setDialogState(() => verifying = false);
+                  }
+                },
+                child: Text(verifying ? 'सत्यापन हो रहा है…' : 'Verify और ईमेल बदलें'),
+              ),
+          ],
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('रद्द करें')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, controller.text.trim()), child: const Text('सत्यापन लिंक भेजें')),
-        ],
       ),
     );
-    controller.dispose();
-    if (nextEmail == null || nextEmail.isEmpty) return;
-    try {
-      await user.verifyBeforeUpdateEmail(nextEmail);
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('नए ईमेल पर सत्यापन लिंक भेज दिया है। लिंक खोलने के बाद ईमेल अपडेट होगा।')),
-      );
-    } on FirebaseAuthException catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.code == 'requires-recent-login'
-          ? 'सुरक्षा के लिए दोबारा लॉगिन करें, फिर ईमेल बदलें।'
-          : (e.message ?? 'ईमेल बदलने का अनुरोध पूरा नहीं हुआ।'))),
-      );
-    }
+    emailController.dispose();
+    otpController.dispose();
+    if (changed == true && mounted) setState(() {});
   }
 
   void startAddressEdit(String id, Map<String, dynamic> data) {
@@ -1761,6 +1886,15 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
   }
 
   @override
+  void dispose() {
+    name.dispose(); phone.dispose(); label.dispose(); house.dispose(); street.dispose();
+    area.dispose(); landmark.dispose(); city.dispose(); district.dispose(); stateName.dispose();
+    pinCode.dispose(); bio.dispose(); alternatePhone.dispose(); dob.dispose();
+    couponCode.dispose(); couponValue.dispose(); couponMinimum.dispose(); couponMaximum.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
           title: const Text('मेरा खाता और पते'),
@@ -1805,7 +1939,14 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
                   if (phone.text.isEmpty) {
                     phone.text = (d['phone'] ?? '').toString();
                   }
+                  if (alternatePhone.text.isEmpty) alternatePhone.text = (d['alternatePhone'] ?? '').toString();
+                  if (dob.text.isEmpty) dob.text = (d['dob'] ?? '').toString();
+                  if (bio.text.isEmpty) bio.text = (d['defaultAddress'] is Map ? (d['defaultAddress']['bio'] ?? '') : '').toString();
+                  if (gender.isEmpty) gender = (d['gender'] ?? '').toString();
+                  currentPhotoUrl ??= (d['photoUrl'] ?? '').toString();
                   final defaultAddress = d['defaultAddress'];
+                  if (defaultAddress is Map) currentDefaultAddress = Map<String, dynamic>.from(defaultAddress);
+                  if (defaultAddress is Map && currentCoverUrl == null) currentCoverUrl = (defaultAddress['coverPhotoUrl'] ?? d['coverPhotoUrl'] ?? '').toString();
                   if (defaultAddress is Map && house.text.isEmpty) {
                     house.text = (defaultAddress['house'] ?? '').toString();
                     street.text = (defaultAddress['street'] ?? '').toString();
@@ -1831,6 +1972,50 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
                       keyboardType: TextInputType.phone,
                       decoration: const InputDecoration(labelText: 'मोबाइल नंबर'),
                     ),
+                    TextField(
+                      controller: alternatePhone,
+                      keyboardType: TextInputType.phone,
+                      decoration: const InputDecoration(labelText: 'वैकल्पिक मोबाइल नंबर'),
+                    ),
+                    DropdownButtonFormField<String>(
+                      value: gender.isEmpty ? null : gender,
+                      decoration: const InputDecoration(labelText: 'Gender'),
+                      items: const [
+                        DropdownMenuItem(value: 'male', child: Text('Male')),
+                        DropdownMenuItem(value: 'female', child: Text('Female')),
+                        DropdownMenuItem(value: 'other', child: Text('Other')),
+                      ],
+                      onChanged: (value) => setState(() => gender = value ?? ''),
+                    ),
+                    TextField(
+                      controller: dob,
+                      readOnly: true,
+                      decoration: const InputDecoration(labelText: 'Date of Birth', suffixIcon: Icon(Icons.calendar_month)),
+                      onTap: () async {
+                        final initial = DateTime.tryParse(dob.text) ?? DateTime(2000, 1, 1);
+                        final picked = await showDatePicker(context: context, initialDate: initial, firstDate: DateTime(1900), lastDate: DateTime.now());
+                        if (picked != null) setState(() => dob.text = '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}');
+                      },
+                    ),
+                    TextField(
+                      controller: bio,
+                      maxLength: 150,
+                      decoration: const InputDecoration(labelText: 'Bio / Description'),
+                    ),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        OutlinedButton.icon(onPressed: saving ? null : () => pickProfileImage(cover: false), icon: const Icon(Icons.add_a_photo_outlined), label: const Text('प्रोफ़ाइल फोटो')),
+                        OutlinedButton.icon(onPressed: saving ? null : () => pickProfileImage(cover: true), icon: const Icon(Icons.wallpaper_outlined), label: const Text('कवर फोटो')),
+                        if (currentPhotoUrl?.isNotEmpty == true || avatarDataUrl != null)
+                          TextButton(onPressed: () => setState(() { avatarDataUrl = ''; currentPhotoUrl = ''; }), child: const Text('प्रोफ़ाइल फोटो हटाएँ')),
+                        if (currentCoverUrl?.isNotEmpty == true || coverDataUrl != null)
+                          TextButton(onPressed: () => setState(() { coverDataUrl = ''; currentCoverUrl = ''; }), child: const Text('कवर फोटो हटाएँ')),
+                      ],
+                    ),
+                    if (avatarDataUrl?.isNotEmpty == true)
+                      CircleAvatar(radius: 32, backgroundImage: MemoryImage(base64Decode(avatarDataUrl!.split(',').last))),
                     const SizedBox(height: 8),
                     FilledButton(
                       onPressed: saving ? null : saveProfile,
