@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:flutter_map/flutter_map.dart';
@@ -1604,6 +1605,15 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
   final district = TextEditingController();
   final stateName = TextEditingController(text: 'Rajasthan');
   final pinCode = TextEditingController();
+  final bio = TextEditingController();
+  final alternatePhone = TextEditingController();
+  final dob = TextEditingController();
+  String gender = '';
+  String? avatarDataUrl;
+  String? coverDataUrl;
+  String? currentPhotoUrl;
+  String? currentCoverUrl;
+  Map<String, dynamic> currentDefaultAddress = {};
   final couponCode = TextEditingController();
   final couponValue = TextEditingController(text: '10');
   final couponMinimum = TextEditingController(text: '199');
@@ -1635,30 +1645,78 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
     } catch (e) { if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('GPS से पता नहीं मिल सका। ${AppLabels.serverError(e)}'))); }
   }
 
-  Future<void> saveProfile() async {
-    setState(() => saving = true);
-
+  Future<void> pickProfileImage({required bool cover}) async {
     try {
-      await CustomerService().updateProfile(
-        name: name.text,
-        phone: phone.text,
+      final file = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 76,
+        maxWidth: cover ? 1200 : 600,
+        maxHeight: cover ? 900 : 600,
       );
+      if (file == null) return;
+      final bytes = await file.readAsBytes();
+      if (bytes.length > 2 * 1024 * 1024) {
+        throw Exception('फोटो 2 MB से छोटी चुनें।');
+      }
+      final mime = file.mimeType ?? 'image/jpeg';
+      final dataUrl = 'data:$mime;base64,${base64Encode(bytes)}';
+      if (!mounted) return;
+      setState(() {
+        if (cover) {
+          coverDataUrl = dataUrl;
+        } else {
+          avatarDataUrl = dataUrl;
+        }
+      });
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('फोटो चुन नहीं पाए: ${AppLabels.serverError(e)}')),
+      );
+    }
+  }
 
+  Future<void> saveProfile() async {
+    if (name.text.trim().length < 2 ||
+        phone.text.replaceAll(RegExp(r'\\D'), '').length != 10) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('नाम और 10 अंकों का मोबाइल नंबर सही भरें।')),
+      );
+      return;
+    }
+    setState(() => saving = true);
+    try {
+      final defaultAddress = <String, dynamic>{
+        ...currentDefaultAddress,
+        'bio': bio.text.trim().substring(0, bio.text.trim().length > 150 ? 150 : bio.text.trim().length),
+        if (coverDataUrl != null) 'coverPhotoUrl': coverDataUrl,
+      };
+      await WorkerApi.post('/api/updateCustomerProfile', {
+        'name': name.text.trim(),
+        'phone': phone.text.replaceAll(RegExp(r'\\D'), ''),
+        'alternatePhone': alternatePhone.text.replaceAll(RegExp(r'\\D'), ''),
+        'gender': gender,
+        'dob': dob.text.trim(),
+        if (avatarDataUrl != null) 'photoUrl': avatarDataUrl,
+        'defaultAddress': defaultAddress,
+      });
       if (mounted) {
+        setState(() {
+          currentPhotoUrl = avatarDataUrl ?? currentPhotoUrl;
+          currentCoverUrl = coverDataUrl ?? currentCoverUrl;
+          currentDefaultAddress = defaultAddress;
+          avatarDataUrl = null;
+          coverDataUrl = null;
+        });
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('प्रोफ़ाइल सहेज दी गई है।')),
         );
       }
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLabels.serverError(e))),
-        );
-      }
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLabels.serverError(e))),
+      );
     } finally {
-      if (mounted) {
-        setState(() => saving = false);
-      }
+      if (mounted) setState(() => saving = false);
     }
   }
 
@@ -1893,7 +1951,14 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
                   if (phone.text.isEmpty) {
                     phone.text = (d['phone'] ?? '').toString();
                   }
+                  if (alternatePhone.text.isEmpty) alternatePhone.text = (d['alternatePhone'] ?? '').toString();
+                  if (dob.text.isEmpty) dob.text = (d['dob'] ?? '').toString();
+                  if (bio.text.isEmpty) bio.text = (d['defaultAddress'] is Map ? (d['defaultAddress']['bio'] ?? '') : '').toString();
+                  if (gender.isEmpty) gender = (d['gender'] ?? '').toString();
+                  currentPhotoUrl ??= (d['photoUrl'] ?? '').toString();
                   final defaultAddress = d['defaultAddress'];
+                  if (defaultAddress is Map) currentDefaultAddress = Map<String, dynamic>.from(defaultAddress);
+                  if (defaultAddress is Map && currentCoverUrl == null) currentCoverUrl = (defaultAddress['coverPhotoUrl'] ?? d['coverPhotoUrl'] ?? '').toString();
                   if (defaultAddress is Map && house.text.isEmpty) {
                     house.text = (defaultAddress['house'] ?? '').toString();
                     street.text = (defaultAddress['street'] ?? '').toString();
@@ -1919,6 +1984,70 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
                       keyboardType: TextInputType.phone,
                       decoration: const InputDecoration(labelText: 'मोबाइल नंबर'),
                     ),
+                    TextField(
+                      controller: alternatePhone,
+                      keyboardType: TextInputType.phone,
+                      decoration: const InputDecoration(labelText: 'वैकल्पिक मोबाइल नंबर'),
+                    ),
+                    DropdownButtonFormField<String>(
+                      value: gender.isEmpty ? null : gender,
+                      decoration: const InputDecoration(labelText: 'Gender'),
+                      items: const [
+                        DropdownMenuItem(value: 'male', child: Text('Male')),
+                        DropdownMenuItem(value: 'female', child: Text('Female')),
+                        DropdownMenuItem(value: 'other', child: Text('Other')),
+                      ],
+                      onChanged: (value) => setState(() => gender = value ?? ''),
+                    ),
+                    TextField(
+                      controller: dob,
+                      readOnly: true,
+                      decoration: const InputDecoration(labelText: 'Date of Birth', suffixIcon: Icon(Icons.calendar_month)),
+                      onTap: () async {
+                        final initial = DateTime.tryParse(dob.text) ?? DateTime(2000, 1, 1);
+                        final picked = await showDatePicker(
+                          context: context,
+                          initialDate: initial,
+                          firstDate: DateTime(1900),
+                          lastDate: DateTime.now(),
+                        );
+                        if (picked != null) setState(() => dob.text = '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}');
+                      },
+                    ),
+                    TextField(
+                      controller: bio,
+                      maxLength: 150,
+                      decoration: const InputDecoration(labelText: 'Bio / Description'),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: saving ? null : () => pickProfileImage(cover: false),
+                          icon: const Icon(Icons.add_a_photo_outlined),
+                          label: const Text('प्रोफ़ाइल फोटो'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: saving ? null : () => pickProfileImage(cover: true),
+                          icon: const Icon(Icons.wallpaper_outlined),
+                          label: const Text('कवर फोटो'),
+                        ),
+                        if (currentPhotoUrl?.isNotEmpty == true || avatarDataUrl != null)
+                          TextButton(
+                            onPressed: () => setState(() { avatarDataUrl = ''; currentPhotoUrl = ''; }),
+                            child: const Text('प्रोफ़ाइल फोटो हटाएँ'),
+                          ),
+                        if (currentCoverUrl?.isNotEmpty == true || coverDataUrl != null)
+                          TextButton(
+                            onPressed: () => setState(() { coverDataUrl = ''; currentCoverUrl = ''; }),
+                            child: const Text('कवर फोटो हटाएँ'),
+                          ),
+                      ],
+                    ),
+                    if (avatarDataUrl?.isNotEmpty == true)
+                      CircleAvatar(radius: 32, backgroundImage: MemoryImage(base64Decode(avatarDataUrl!.split(',').last))),
                     const SizedBox(height: 8),
                     FilledButton(
                       onPressed: saving ? null : saveProfile,
