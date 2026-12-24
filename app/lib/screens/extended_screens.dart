@@ -1688,7 +1688,7 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
       final defaultAddress = <String, dynamic>{
         ...currentDefaultAddress,
         'bio': bio.text.trim().substring(0, bio.text.trim().length > 150 ? 150 : bio.text.trim().length),
-        if (coverDataUrl != null) 'coverPhotoUrl': coverDataUrl,
+        'coverPhotoUrl': coverDataUrl ?? currentCoverUrl ?? currentDefaultAddress['coverPhotoUrl'] ?? '',
       };
       await WorkerApi.post('/api/updateCustomerProfile', {
         'name': name.text.trim(),
