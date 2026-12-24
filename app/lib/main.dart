@@ -30,6 +30,7 @@ import 'screens/paytm_checkout_screen.dart';
 import 'screens/order_success_screen.dart';
 import 'screens/customer_wallet_screen.dart';
 import 'screens/customer_discovery_screens.dart';
+import 'screens/website_experience_screen.dart';
 import 'screens/extended_screens.dart';
 import 'services/admob_service.dart';
 import 'widgets/admob_banner.dart';
@@ -806,6 +807,11 @@ class CustomerHome extends StatelessWidget {
         ),
         actions: guestMode ? [
           IconButton(
+            tooltip: 'वेबसाइट की सभी सुविधाएँ',
+            icon: const Icon(Icons.language),
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const WebsiteExperienceScreen())),
+          ),
+          IconButton(
             tooltip: 'सामान खोजें',
             icon: const Icon(Icons.search),
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CustomerProductSearchScreen(
@@ -826,6 +832,11 @@ class CustomerHome extends StatelessWidget {
             icon: const Icon(Icons.login), label: const Text('लॉगिन'),
           ),
         ] : [
+          IconButton(
+            tooltip: 'वेबसाइट की सभी सुविधाएँ',
+            icon: const Icon(Icons.language),
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const WebsiteExperienceScreen())),
+          ),
           IconButton(
             tooltip: 'सामान खोजें',
             icon: const Icon(Icons.search),
