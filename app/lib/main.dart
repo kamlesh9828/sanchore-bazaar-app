@@ -29,6 +29,7 @@ import 'services/payment_service.dart';
 import 'screens/paytm_checkout_screen.dart';
 import 'screens/order_success_screen.dart';
 import 'screens/customer_wallet_screen.dart';
+import 'screens/customer_discovery_screens.dart';
 import 'screens/extended_screens.dart';
 import 'services/admob_service.dart';
 import 'widgets/admob_banner.dart';
@@ -804,11 +805,35 @@ class CustomerHome extends StatelessWidget {
           child: const Text('सांचौर बाज़ार'),
         ),
         actions: guestMode ? [
+          IconButton(
+            tooltip: 'सामान खोजें',
+            icon: const Icon(Icons.search),
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CustomerProductSearchScreen(
+              onLogin: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())),
+              onOpenShop: (shopId, shopName) => Navigator.push(context, MaterialPageRoute(builder: (_) => ShopProductsScreen(shopId: shopId, shopName: shopName))),
+            ))),
+          ),
           TextButton.icon(
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())),
             icon: const Icon(Icons.login), label: const Text('लॉगिन'),
           ),
         ] : [
+          IconButton(
+            tooltip: 'सामान खोजें',
+            icon: const Icon(Icons.search),
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CustomerProductSearchScreen(
+              onLogin: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())),
+              onOpenShop: (shopId, shopName) => Navigator.push(context, MaterialPageRoute(builder: (_) => ShopProductsScreen(shopId: shopId, shopName: shopName))),
+            ))),
+          ),
+          IconButton(
+            tooltip: 'मेरी Wishlist',
+            icon: const Icon(Icons.favorite_border),
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CustomerWishlistScreen(
+              onLogin: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())),
+              onOpenShop: (shopId, shopName) => Navigator.push(context, MaterialPageRoute(builder: (_) => ShopProductsScreen(shopId: shopId, shopName: shopName))),
+            ))),
+          ),
           IconButton(tooltip: 'मेरा वॉलेट', icon: const Icon(Icons.account_balance_wallet_outlined), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerWalletScreen()))),
           IconButton(tooltip: 'मेरा कार्ट', icon: const Icon(Icons.shopping_cart_outlined), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CartCheckoutScreen()))),
           IconButton(tooltip: 'मेरे ऑर्डर', icon: const Icon(Icons.receipt_long), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerOrdersScreen()))),
