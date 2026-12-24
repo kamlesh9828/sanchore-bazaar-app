@@ -813,6 +813,14 @@ class CustomerHome extends StatelessWidget {
               onOpenShop: (shopId, shopName) => Navigator.push(context, MaterialPageRoute(builder: (_) => ShopProductsScreen(shopId: shopId, shopName: shopName))),
             ))),
           ),
+          IconButton(
+            tooltip: 'मेरी Wishlist',
+            icon: const Icon(Icons.favorite_border),
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CustomerWishlistScreen(
+              onLogin: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())),
+              onOpenShop: (shopId, shopName) => Navigator.push(context, MaterialPageRoute(builder: (_) => ShopProductsScreen(shopId: shopId, shopName: shopName))),
+            ))),
+          ),
           TextButton.icon(
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())),
             icon: const Icon(Icons.login), label: const Text('लॉगिन'),
