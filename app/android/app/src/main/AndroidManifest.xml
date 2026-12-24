@@ -1,15 +1,72 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- 1. इंटरनेट व नेटवर्क परमिशन्स -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+    <!-- 2. GPS व सटीक लोकेशन (ग्राहक व डिलीवरी राइडर के लिए) -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
+
+    <!-- 3. कैमरा व गैलरी से फ़ोटो चुनने की परमिशन्स -->
     <uses-permission android:name="android.permission.CAMERA"/>
+    <!-- Android 13+ के लिए मीडिया इमेज परमिशन -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <!-- Android 12 और पुराने फ़ोनों के लिए स्टोरेज परमिशन -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+
+    <!-- 4. ऑर्डर अलर्ट, घंटी व वाइब्रेशन -->
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+
+    <!-- 5. हार्डवेयर लचीलापन (ताकि सभी प्रकार के फ़ोनों में ऐप डाउनलोड हो सके) -->
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+    <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
+    <uses-feature android:name="android.hardware.location.network" android:required="false"/>
+
+    <!-- 6. Android 11+ (API 30+) के लिए Queries (कॉलिंग, WhatsApp, Maps और Paytm/UPI खोलने हेतु) -->
+    <queries>
+        <!-- वेब लिंक्स (वेबसाइट खोलने के लिए) -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="http"/>
+        </intent>
+
+        <!-- फ़ोन कॉल्स (+91 98288 34349 पर कॉल लगाने के लिए) -->
+        <intent>
+            <action android:name="android.intent.action.DIAL"/>
+            <data android:scheme="tel"/>
+        </intent>
+
+        <!-- Google Maps नेविगेशन (डिलीवरी लोकेशन रूट देखने के लिए) -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="geo"/>
+        </intent>
+
+        <!-- UPI / Paytm ऑनलाइन पेमेंट ऐप्स (PhonePe, GPay, Paytm आदि) -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="upi"/>
+        </intent>
+
+        <!-- WhatsApp डायरेक्ट सहायता चैट -->
+        <package android:name="com.whatsapp"/>
+        <package android:name="com.whatsapp.w4b"/>
+    </queries>
 
     <application
         android:label="Sanchore Bazaar"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true">
 
         <!-- AdMob Application ID -->
         <meta-data
