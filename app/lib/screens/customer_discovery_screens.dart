@@ -25,6 +25,8 @@ class _CustomerProductSearchScreenState
     extends State<CustomerProductSearchScreen> {
   final _search = TextEditingController();
   String _category = 'सभी';
+  String _filterMode = 'all';
+  String _sortMode = 'default';
 
   @override
   void dispose() {
@@ -130,18 +132,37 @@ class _CustomerProductSearchScreenState
               final p = d.data();
               final name = (p['name'] ?? '').toString().toLowerCase();
               final category = (p['category'] ?? '').toString();
-              final shop = (p['shopName'] ?? '').toString().toLowerCase();
+              final shop = (p['shopName'] ?? p['storeName'] ?? '').toString().toLowerCase();
               final matchesQuery = query.isEmpty ||
                   name.contains(query) ||
                   category.toLowerCase().contains(query) ||
                   shop.contains(query);
               final matchesCategory =
                   _category == 'सभी' || category == _category;
-              return matchesQuery && matchesCategory;
+              final price = (p['price'] as num?)?.toDouble() ?? 0;
+              final rating = (p['rating'] as num?)?.toDouble() ?? 0;
+              final minutes = int.tryParse((p['time'] ?? '20').toString()) ?? 20;
+              final matchesFilter = switch (_filterMode) {
+                'express' => minutes <= 15,
+                'bestseller' => p['isBestseller'] == true,
+                'budget' => price <= 50,
+                'rating' => rating >= 4.6,
+                _ => true,
+              };
+              return matchesQuery && matchesCategory && matchesFilter;
             }).toList()
-              ..sort((a, b) => (a.data()['name'] ?? '')
-                  .toString()
-                  .compareTo((b.data()['name'] ?? '').toString()));
+              ..sort((a, b) {
+                final ap = (a.data()['price'] as num?)?.toDouble() ?? 0;
+                final bp = (b.data()['price'] as num?)?.toDouble() ?? 0;
+                final ar = (a.data()['rating'] as num?)?.toDouble() ?? 0;
+                final br = (b.data()['rating'] as num?)?.toDouble() ?? 0;
+                switch (_sortMode) {
+                  case 'price-low': return ap.compareTo(bp);
+                  case 'price-high': return bp.compareTo(ap);
+                  case 'rating': return br.compareTo(ar);
+                  default: return (a.data()['name'] ?? '').toString().compareTo((b.data()['name'] ?? '').toString());
+                }
+              });
 
             return Column(
               children: [
@@ -183,6 +204,49 @@ class _CustomerProductSearchScreenState
                         onSelected: (_) => setState(() => _category = value),
                       );
                     },
+                  ),
+                ),
+                SizedBox(
+                  height: 48,
+                  child: ListView(
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      for (final item in const [
+                        ('all', 'सभी सामान'),
+                        ('express', '15 मिनट'),
+                        ('bestseller', 'बेस्टसेलर'),
+                        ('budget', '₹50 तक'),
+                        ('rating', 'रेटिंग 4.6+'),
+                      ])
+                        Padding(
+                          padding: const EdgeInsets.only(right: 7),
+                          child: ChoiceChip(
+                            label: Text(item.$2),
+                            selected: _filterMode == item.$1,
+                            onSelected: (_) => setState(() => _filterMode = item.$1),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 0, 14, 6),
+                  child: Row(
+                    children: [
+                      Expanded(child: Text('${products.length} सामान उपलब्ध')),
+                      DropdownButton<String>(
+                        value: _sortMode,
+                        underline: const SizedBox.shrink(),
+                        items: const [
+                          DropdownMenuItem(value: 'default', child: Text('नाम')),
+                          DropdownMenuItem(value: 'price-low', child: Text('कम कीमत')),
+                          DropdownMenuItem(value: 'price-high', child: Text('ज्यादा कीमत')),
+                          DropdownMenuItem(value: 'rating', child: Text('रेटिंग')),
+                        ],
+                        onChanged: (v) => setState(() => _sortMode = v ?? 'default'),
+                      ),
+                    ],
                   ),
                 ),
                 Expanded(
