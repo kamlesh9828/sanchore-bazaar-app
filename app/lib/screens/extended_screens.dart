@@ -1699,6 +1699,7 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
         if (avatarDataUrl != null) 'photoUrl': avatarDataUrl,
         'defaultAddress': defaultAddress,
       });
+      await FirebaseAuth.instance.currentUser?.updateDisplayName(name.text.trim());
       if (mounted) {
         setState(() {
           currentPhotoUrl = avatarDataUrl ?? currentPhotoUrl;
