@@ -1907,6 +1907,29 @@ class _CustomerAccountScreenState extends State<CustomerAccountScreen> {
   }
 
   @override
+  void dispose() {
+    name.dispose();
+    phone.dispose();
+    label.dispose();
+    house.dispose();
+    street.dispose();
+    area.dispose();
+    landmark.dispose();
+    city.dispose();
+    district.dispose();
+    stateName.dispose();
+    pinCode.dispose();
+    bio.dispose();
+    alternatePhone.dispose();
+    dob.dispose();
+    couponCode.dispose();
+    couponValue.dispose();
+    couponMinimum.dispose();
+    couponMaximum.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
           title: const Text('मेरा खाता और पते'),
